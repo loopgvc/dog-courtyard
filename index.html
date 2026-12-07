@@ -592,7 +592,7 @@
           </div>
           <p class="note" id="dataMsg"></p>
           <h3 class="sub">收音机 / 电视 / 天气的现状</h3>
-          <p class="note">收音机和电视是<b>浏览器直连</b>：收音机直接连网易云、QQ、酷狗、酷我、iTunes 五个公开接口搜歌试播（只放在线原版，没有合成曲顶替），电视直连 39 个点播源和每日扫描的直播列表，都不用服务器。每个源通不通、为什么失败，会在面板的源状态里如实显示；被接口跨域或风控挡住的源不会假装搜到东西。天气由浏览器直接取石狮实时天气：<b>主源是中国天气网石狮站（101230510）的实况观测</b>，Open-Meteo 只作备用和交叉核对——两边对下没下雨说法不一致时以实况为准，不让院里下不存在的雨；每 5 分钟自动刷新一次，两个源都取不到就如实显示取不到，不编天气。挖掘机和其它玩具不在小院里，它们在 Muse 里单独的「玩具空间」里玩，这个静态版跳不过去，所以这边没有放假入口。</p>
+          <p class="note">收音机和电视是<b>浏览器直连</b>：收音机直接连网易云、QQ、酷狗、酷我、iTunes 五个公开接口搜歌试播（只放在线原版，没有合成曲顶替），电视直连 39 个点播源和每日扫描的直播列表，都不用服务器。每个源通不通、为什么失败，会在面板的源状态里如实显示；被接口跨域或风控挡住的源不会假装搜到东西。天气由同目录的 weather.json 取石狮实时天气：<b>主源是中国天气网石狮站（101230510）的实况观测</b>，由 GitHub Actions 每 10 分钟在服务端取好写进 weather.json（浏览器直连中国天气网会被它的 Referer 检查拦住拿 403，所以改成读这个定时文件），Open-Meteo 只作备用和交叉核对——两边对下没下雨说法不一致时以实况为准，不让院里下不存在的雨；每 5 分钟自动刷新一次，三个源都取不到就如实显示取不到，不编天气。挖掘机和其它玩具不在小院里，它们在 Muse 里单独的「玩具空间」里玩，这个静态版跳不过去，所以这边没有放假入口。</p>
         </div>
       </section>
 
@@ -993,7 +993,7 @@
     });
 
     /* ================= 设置：版本 / 导入导出 ================= */
-    var EMBED_VER={ version:'v1.3.0', notes:'同步原版小院 v83，重点是建模对齐：两只狗（笨蛋浅金毛大圆头垂耳白胸白爪黑鼻头嘴周灰黑毛三段尾巴白尾尖、狗蛋全黑戴黑项圈，毛发纹理）、小华（红毛衣全套细节）、小华的小屋（敞开正面+全套家具）、别墅、狗屋、日记桌、身高杆、圣诞树、雪人、鱼塘（五种鱼）和钓鱼台、糖果条纹围栏（缺口按塘位现算）、悬浮电视墙+精装电视柜、红棕双人沙发、亭子、院子家具、茶几套装、树和灌木，全部照原版的形状比例颜色重做，位置朝向也按原版摆；默认镜头回原版开场视角（转角 0.55、极角 57°、距离 12），一打开就是完整小院；光线、天空分档、雪地质感按原版。挖掘机整套删除（玩具在单独的玩具空间里，静态版跳不过去，设置里有说明）。天气换成原版做法：中国天气网石狮站 101230510 实况为主源、Open-Meteo 备用交叉核对（下没下雨不一致以实况为准），整页每 5 分钟自动刷新。天气角标缩回左上角小角标，名牌顶部让开顶栏不重叠。其余不变：日记/成长/健康存 localStorage，收音机/电视浏览器直连公开接口。' };
+    var EMBED_VER={ version:'v1.3.1', notes:'天气取不到的根因修了：中国天气网会按 Referer/Origin 拦浏览器跨域请求，静态页直连永远 403；改成读同目录 weather.json，由 GitHub Actions 每 10 分钟在服务端带正确 Referer 取好写死（.github/workflows/weather.yml），页面 5 分钟刷新一次读它；直连中国天气网和 Open-Meteo 仍作后备，过期的 weather.json 也留着当最后兜底。其余与 v1.3.0 一致：同步原版小院 v83，建模对齐，挖掘机已移出。' };
     function checkVersion(){
       $('verNow').textContent='检查中…';
       fetch('data:application/json;base64,eyJub3RlcyI6IuWQjOatpeWOn+eJiOWwj+mZoiB2ODPvvIzph43ngrnmmK/lu7rmqKHlr7npvZDvvJrkuKTlj6rni5fvvIjnrKjom4vmtYXph5Hmr5vlpKflnIblpLTlnoLogLPnmb3og7jnmb3niKrpu5HpvLvlpLTlmLTlkajngbDpu5Hmr5vkuInmrrXlsL7lt7Tnmb3lsL7lsJbjgIHni5fom4vlhajpu5HmiLTpu5HpobnlnIjvvIzluKbmr5vlj5HnurnnkIbvvInjgIHlsI/ljY7jgIHlsI/ljY7nmoTlsI/lsYvvvIjmlZ7lvIDmraPpnaIr5YWo5aWX5a625YW377yJ44CB5Yir5aKF44CB54uX5bGL44CB5pel6K6w5qGM44CB6Lqr6auY5p2G44CB5Zyj6K+e5qCR44CB6Zuq5Lq644CB6bG85aGY77yI6ZSm6bKkL+mHkemxvC/ng63luKbpsbwv6bK26bG8L+myqOmxvO+8ieWSjOmSk+mxvOWPsOOAgeezluaenOadoee6ueWbtOagj++8iOe8uuWPo+aMieWhmOS9jeeOsOeul+OAgeafseWtkOeri+WcqOaymeWcn+WciOS4iu+8ieOAgeaCrOa1rueUteinhuWimSvnsr7oo4XnlLXop4bmn5zjgIHnuqLmo5Xlj4zkurrmspnlj5HjgIHkuq3lrZDjgIHpmaLlrZDlrrblhbfjgIHojLblh6DlpZfoo4XjgIHmoJHlkozngYzmnKjvvIzlhajpg6jnhafljp/niYjnmoTlvaLnirbjgIHlpKflsI/mr5TkvovjgIHpopzoibLjgIHmnZDotKjlkozlnKPor57oo4XppbDph43lgZrvvIzmkYbmlL7kvY3nva7lkozmnJ3lkJHkuZ/mjInljp/niYjvvJvpu5jorqTplZzlpLTlm57ljp/niYjlvIDlnLrop4bop5LvvIjovazop5IgMC41NeOAgeaegeinkue6piA1N8Kw44CB6Led56a7IDEy77yJ77yM5LiA5omT5byA5bCx6IO95a6M5pW055yL6KeB5pW05Liq5bCP6Zmi44CB55S16KeG5aKZ5q2j5a+56ZWc5aS044CB5Lit5aSu6I2J5Z2q56m65Ye65p2l77yb5YWJ57q/44CB5aSp56m65oyJ5aSp5rCU5YiG5qGj44CB5Zyw6Z2i6Zuq57q555CG6YO96Lef5Y6f54mI5LiA6Ie044CC5oyW5o6Y5py65pW05aWX5Yig6Zmk77yI6L2m5L2T44CB5ZCN54mM44CB5pGH5p2G44CB5Zub5Liq5Yqo5L2c5oyJ6ZKu5ZKM6am+6am25Luj56CB6YO95Yig5bmy5YeA77yb546p5YW35ZyoIE11c2Ug6YeM5Y2V54us55qE546p5YW356m66Ze077yM6Z2Z5oCB54mI6Lez5LiN6L+H5Y6777yM6K6+572u6YeM5aaC5a6e6K+05piO77yM5rKh5pyJ5YGH5YWl5Y+j77yJ44CC5aSp5rCU5o2i5oiQ5Y6f54mI5YGa5rOV77ya5Lit5Zu95aSp5rCU572R55+z54uu56uZ77yIMTAxMjMwNTEw77yJ5a6e5Ya15Li65Li75rqQ77yMT3Blbi1NZXRlbyDlpIfnlKjlubbkuqTlj4nmoLjlr7nvvIzkuKTmupDlr7nkuIvmsqHkuIvpm6jor7Tms5XkuI3kuIDoh7Tml7bku6Xlrp7lhrXkuLrlh4bvvJvliLfmlrDmj5DliLDmlbTpobXnuqfliKvvvIzmr48gNSDliIbpkp/oh6rliqjlj5bkuIDmrKHvvIzol4/lnLrmma/jgIHnnIvml6XorrAv5oiQ6ZW/L+WBpeW6t+aXtuS5n+S4jeWBnOOAguWkqeawlOinkuagh+e8qeWbnuW3puS4iuinkuWwj+inkuagh++8jOS4jeWGjeebluS9j+WcuuaZr++8m+WQjeeJjOmhtumDqOiuqeW8gOmhtuagj+aMiemSruOAgeS4jemHjeWPoOOAgei0tOi+ueiHquWKqOW+gOmHjOaUtuOAguaJk+W8gOWFiOWHuueUu+mdouWGjeihpeaVsOaNruOAguWFtuS9meS/neaMge+8muW4g+WxgOOAgeeUteinhuWimeOAgeWbtOagj+OAgeS6reWtkOOAgemdouadv+agh+etvumhteOAgeaymeWPkS/kuq3lrZAv6Zmi5a2Q5a625YW35Y+M5Ye75Y+v5oyq44CB57yp5pS+5LiN57OK44CB546755KD5qih57OK6ZmN5qGj44CB5oyJ5L2P6K+06K+d5bey5YWz5o6J77yb5pel6K6wL+aIkOmVvy/lgaXlurfku43lrZggbG9jYWxTdG9yYWdl77yM5pS26Z+z5py6L+eUteinhuS7jeaYr+a1j+iniOWZqOebtOi/nuWFrOW8gOaOpeWPo+OAgiIsInJlcG8iOiJsb29wZ3ZjL2RvZy1jb3VydHlhcmQiLCJ2ZXJzaW9uIjoidjEuMy4wIn0=', { cache:'no-store' })
@@ -4191,7 +4191,7 @@
       if(!WX){
         $('wxTemp').textContent='--°';
         $('wxCond').textContent='天气取不到';
-        $('wxSub').textContent='中国天气网和 Open-Meteo 都没连上，场景保持原样，不编天气。';
+        $('wxSub').textContent='天气源都没连上，场景保持原样，不编天气。';
         return;
       }
       $('wxTemp').textContent=Math.round(WX.temp)+'°';
@@ -4212,52 +4212,70 @@
       if(window.__setShelter) window.__setShelter(WX.kind==='rain'||WX.kind==='thunder');
     }
     /* 主源：中国天气网石狮站实况（d1.weather.com.cn/sk_2d/101230510.html，返回 var dataSK={...}）。
-       浏览器 fetch 没法自带 UA/Referer，但这个接口对浏览器开放跨域（Access-Control-Allow-Origin: *），
-       浏览器自己的 UA 就能取到；取不到时还有 Open-Meteo 兜底，不会编天气。 */
-    function fetchWxCN(){
+       注意：这个接口会按 Referer/Origin 拦浏览器跨域请求，静态页在 github.io 上直连永远拿 403，
+       所以主入口改成读同目录的 weather.json——由 GitHub Actions 每 10 分钟在服务端带正确
+       Referer 取好写死，同源一定能取到；直连只作天气文件还没生成或过期时的后备。 */
+    function wxFromSK(sk){
+      var temp=parseFloat(sk.temp);
+      if(!isFinite(temp)) throw new Error('主源数据不对');
+      var hum=parseInt(String(sk.SD||'').replace('%',''),10);
+      var wind=parseFloat(String(sk.wse||'').replace('km/h',''));
+      return {
+        temp:temp,
+        hum:isFinite(hum)?hum:null,
+        wind:isFinite(wind)?Math.round(wind):null,
+        cond:String(sk.weather||'').trim()||'—',
+        kind:wxKindFromText(sk.weather),
+        isDay:!String(sk.weathercode||'').startsWith('n'),
+        src:'中国天气网'
+      };
+    }
+    function fetchWxCN(file){
+      if(file && file.dataSK) return Promise.resolve(wxFromSK(file.dataSK));
       return fetchText('https://d1.weather.com.cn/sk_2d/101230510.html', 9000).then(function(t){
         var jt=String(t).replace(/^\s*var\s+dataSK\s*=\s*/, '').replace(/;\s*$/, '');
-        var sk=JSON.parse(jt);
-        var temp=parseFloat(sk.temp);
-        if(!isFinite(temp)) throw new Error('主源数据不对');
-        var hum=parseInt(String(sk.SD||'').replace('%',''),10);
-        var wind=parseFloat(String(sk.wse||'').replace('km/h',''));
-        return {
-          temp:temp,
-          hum:isFinite(hum)?hum:null,
-          wind:isFinite(wind)?Math.round(wind):null,
-          cond:String(sk.weather||'').trim()||'—',
-          kind:wxKindFromText(sk.weather),
-          isDay:!String(sk.weathercode||'').startsWith('n'),
-          src:'中国天气网'
-        };
+        return wxFromSK(JSON.parse(jt));
       });
     }
+    function wxFromOM(d){
+      var c=d.current;
+      if(!c||typeof c.temperature_2m!=='number') throw new Error('备用源数据不对');
+      var m=wxMapCode(c.weather_code);
+      return {
+        temp:c.temperature_2m,
+        hum:typeof c.relative_humidity_2m==='number'?c.relative_humidity_2m:null,
+        wind:typeof c.wind_speed_10m==='number'?Math.round(c.wind_speed_10m):null,
+        cond:m.text, kind:m.kind, isDay:c.is_day!==0, src:'Open-Meteo'
+      };
+    }
     /* 备用源：Open-Meteo（石狮经纬度），模式插值，天气变了会拖着老现象不放，只作兜底和交叉核对 */
-    function fetchWxOM(){
-      return fetchJSON('https://api.open-meteo.com/v1/forecast?latitude=24.728&longitude=118.708&current=temperature_2m,weather_code,is_day,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FShanghai', 9000).then(function(d){
-        var c=d.current;
-        if(!c||typeof c.temperature_2m!=='number') throw new Error('备用源数据不对');
-        var m=wxMapCode(c.weather_code);
-        return {
-          temp:c.temperature_2m,
-          hum:typeof c.relative_humidity_2m==='number'?c.relative_humidity_2m:null,
-          wind:typeof c.wind_speed_10m==='number'?Math.round(c.wind_speed_10m):null,
-          cond:m.text, kind:m.kind, isDay:c.is_day!==0, src:'Open-Meteo'
-        };
-      });
+    function fetchWxOM(file){
+      if(file && file.openMeteo) return Promise.resolve(wxFromOM(file.openMeteo));
+      return fetchJSON('https://api.open-meteo.com/v1/forecast?latitude=24.728&longitude=118.708&current=temperature_2m,weather_code,is_day,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FShanghai', 9000).then(wxFromOM);
     }
     var wxLastGood=null;
     async function loadWeather(){
+      /* 先读同目录 weather.json（Actions 每 10 分钟更新，带 fetchedAt）；
+         新鲜（90 分钟内）才当主源用；过期了也不扔，留着当最后兜底。 */
+      var file=null, fileFresh=null;
+      try{
+        file=JSON.parse(await fetchText('weather.json?'+Date.now(), 9000));
+        if(file && file.fetchedAt && (Date.now()-Date.parse(file.fetchedAt) < 90*60*1000)) fileFresh=file;
+      }catch(e){ file=null; }
       var res=await Promise.all([
-        fetchWxCN().catch(function(){ return null; }),
-        fetchWxOM().catch(function(){ return null; })
+        fetchWxCN(fileFresh).catch(function(){ return null; }),
+        fetchWxOM(fileFresh).catch(function(){ return null; })
       ]);
       var cn=res[0], om=res[1], picked=null;
       /* 交叉核对：两源都拿到时用主源（实况）；只有主源现象认不出来时才借备用源的现象；
          对「下没下雨」说法不一致时以实况为准，不让院里下不存在的雨。主源拿不到才用备用源兜底。 */
       if(cn && om) picked=(cn.kind==='unknown' && om.kind!=='unknown')?om:cn;
       else picked=cn||om;
+      /* 两个活源都拿不到时，用过期的 weather.json 顶一下，总比「取不到」强 */
+      if(!picked && file){
+        try{ if(file.dataSK) picked=wxFromSK(file.dataSK); }catch(e){}
+        if(!picked && file.openMeteo){ try{ picked=wxFromOM(file.openMeteo); }catch(e){} }
+      }
       if(picked){ WX=picked; wxLastGood=picked; }
       else if(wxLastGood){ WX=wxLastGood; }
       else { WX=null; }

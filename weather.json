@@ -1,0 +1,28 @@
+{
+  "fetchedAt": "2026-12-07T16:06:43+08:00",
+  "dataSK": {
+    "nameen": "shishi",
+    "cityname": "石狮",
+    "city": "101230510",
+    "temp": "27.4",
+    "tempf": "81.3",
+    "WD": "南风",
+    "wde": "S",
+    "WS": "3级",
+    "wse": "14km/h",
+    "SD": "71%",
+    "sd": "71%",
+    "qy": "1000",
+    "njd": "29km",
+    "time": "15:50",
+    "rain": "0",
+    "rain24h": "0",
+    "aqi": "23",
+    "aqi_pm25": "23",
+    "weather": "多云",
+    "weathere": "Cloudy",
+    "weathercode": "d01",
+    "limitnumber": "",
+    "date": "12月07日(星期一)"
+  }
+}
