@@ -51,9 +51,20 @@
       .scene-box canvas{ display:block; width:100%; height:100%; touch-action:none; }
       .scene-shell.fs{ position:fixed; inset:0; top:0; z-index:90; border-radius:0; }
       .scene-shell.fs .scene-box{ height:100dvh; }
+      #btnExitFs{ display:none; }
+      .scene-shell.fs #btnExitFs{ display:block; background:var(--candy); color:#fff; border-color:transparent; }
+      .scene-shell.fs #btnFs{ display:none; }
+      #sceneShowBar{ display:none; margin:0 0 10px; }
+      #sceneShowBar.open{ display:block; }
       .scene-topbar{
         position:absolute; top:8px; left:8px; right:8px;
-        display:flex; gap:8px; align-items:center; pointer-events:none;
+        display:flex; gap:8px; align-items:center; pointer-events:none; flex-wrap:nowrap;
+      }
+      /* 窄屏：顶栏按钮收紧成一行，免得换行后被天气角标压住点不到 */
+      @media (max-width:640px){
+        .scene-topbar{ gap:5px; }
+        .scene-topbar .chip-btn{ padding:6px 9px; font-size:12.5px; min-height:34px; }
+        .scene-topbar .bubble{ max-width:30%; font-size:12px; padding:6px 9px; }
       }
       .scene-topbar .spacer{ flex:1; }
       .glass{
@@ -368,6 +379,80 @@
       .mini-bar button.main{ background:var(--pine); color:#fff; border-color:transparent; }
       body.has-mini .wrap{ padding-bottom:86px; }
       footer{ text-align:center; font-size:12.5px; color:var(--ink-soft); margin-top:20px; line-height:1.7; }
+
+      /* ---------- 日记心情 / 照片 / 档案照片 ---------- */
+      .mood-row{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+      .mood-row button{
+        border:1px solid var(--line); background:var(--field); color:var(--ink); border-radius:999px;
+        padding:7px 14px; font-size:13.5px; font-weight:600; cursor:pointer; min-height:36px;
+      }
+      .mood-row button.on{ background:var(--pine); color:#fff; border-color:transparent; }
+      .photo-preview{ margin-top:8px; display:none; align-items:center; gap:10px; }
+      .photo-preview.open{ display:flex; }
+      .photo-preview img{ width:76px; height:76px; object-fit:cover; border-radius:12px; border:1px solid var(--line); }
+      .item img.diary-photo{ display:block; max-width:100%; max-height:260px; border-radius:12px; margin-top:8px; }
+      .avatar img{ width:100%; height:100%; object-fit:cover; border-radius:20px; }
+      .form-err{ color:var(--danger); font-size:13.5px; font-weight:700; margin-top:8px; display:none; }
+      .form-err.open{ display:block; }
+
+      /* ---------- 时间表 / 兽医核对 / 免疫证 ---------- */
+      .sched-group{ font-size:15px; font-weight:800; margin:14px 0 2px; color:var(--pine-deep); }
+      @media (prefers-color-scheme: dark){ .sched-group{ color:var(--pine); } }
+      .sched-item, .vet-item{
+        border:1px solid var(--line); background:var(--card); border-radius:14px; padding:10px 14px; margin-bottom:8px;
+        display:flex; gap:10px; align-items:flex-start;
+      }
+      .sched-item .grow, .vet-item .grow{ flex:1; min-width:0; }
+      .sched-item .lb, .vet-item .lb{ font-weight:700; font-size:14.5px; }
+      .sched-item .dt, .vet-item .dt{ font-size:13px; color:var(--ink-soft); margin-top:2px; line-height:1.55; }
+      .sched-item.overdue{ border-color:var(--candy); }
+      .sched-item.vetneed{ border-color:var(--gold); }
+      .badge{
+        flex:none; font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px; color:#fff; background:var(--pine);
+      }
+      .badge.red{ background:var(--danger); }
+      .badge.orange{ background:var(--warn); }
+      .badge.grey{ background:var(--field); color:var(--ink); border:1px solid var(--line); }
+      .cert{
+        position:relative; border:2px solid #8a5a33; background:#fffdf4; color:#3d2b1a; border-radius:14px;
+        padding:14px 16px; margin-bottom:12px; box-shadow:inset 0 0 0 3px #fffdf4, inset 0 0 0 5px rgba(138,90,51,.45);
+      }
+      .cert .cert-head{ display:flex; align-items:center; gap:8px; }
+      .cert .cross{ position:relative; width:20px; height:20px; flex:none; }
+      .cert .cross i{ position:absolute; background:#c0392b; border-radius:2px; }
+      .cert .cross i.v{ left:50%; top:0; width:7px; height:20px; transform:translateX(-50%); }
+      .cert .cross i.h{ left:0; top:50%; width:20px; height:7px; transform:translateY(-50%); }
+      .cert .cert-title{ font-size:18px; font-weight:900; }
+      .cert .stamp{
+        margin-left:auto; transform:rotate(-6deg); border:2px solid rgba(192,57,43,.75); color:rgba(192,57,43,.9);
+        border-radius:999px; padding:2px 9px; font-size:12px; font-weight:800; flex:none;
+      }
+      .cert dl{ display:grid; grid-template-columns:auto 1fr; gap:3px 12px; font-size:14px; margin:10px 0 0; }
+      .cert dt{ color:#7d6a4f; } .cert dd{ margin:0; font-weight:600; }
+
+      /* ---------- 歌单 / 设置音量行 ---------- */
+      .fav-row{
+        display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+        border:1px solid var(--line); background:var(--card); border-radius:12px;
+        padding:9px 12px; margin-bottom:8px; color:var(--ink); font-family:inherit;
+      }
+      .fav-row .grow{ flex:1; min-width:0; }
+      .fav-row .t{ font-weight:700; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .fav-row .a{ font-size:12.5px; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .fav-row button{
+        border:1px solid var(--line); background:var(--field); color:var(--ink); border-radius:9px;
+        padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer; min-height:36px; flex:none;
+      }
+      .sfx-row{ display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+      .sfx-row .nm{ width:64px; font-size:14px; font-weight:700; flex:none; }
+      .sfx-row input[type="range"]{ flex:1; min-width:110px; accent-color:var(--pine); min-height:28px; }
+      .sfx-row button{
+        border:1px solid var(--line); background:var(--field); color:var(--ink); border-radius:9px;
+        padding:7px 13px; font-size:13px; font-weight:700; cursor:pointer; min-height:38px; flex:none;
+      }
+      .sfx-row button.off{ background:var(--danger); color:#fff; border-color:transparent; }
+      .set-row{ display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+      .set-row .nm{ font-size:14.5px; font-weight:700; flex:1; min-width:120px; }
     </style>
   </head>
   <body>
@@ -380,7 +465,9 @@
             <div class="bubble glass" id="bubble">汪！欢迎来到小院。</div>
             <div class="spacer"></div>
             <button class="chip-btn" id="btnDayNight" type="button">🌙 夜晚</button>
+            <button class="chip-btn" id="btnHideScene" type="button">隐藏场景</button>
             <button class="chip-btn" id="btnFs" type="button">全屏</button>
+            <button class="chip-btn" id="btnExitFs" type="button">退出全屏</button>
           </div>
           <div class="scene-controls">
             <div class="tilt-wrap glass">
@@ -416,7 +503,8 @@
           </div>
         </div>
       </div>
-      <p class="scene-hint">单指拖动平移 · 双指捏合缩放 · 点日记桌看日记、身高杆看成长、鱼塘看健康 · 双击小狗它会开心摇尾巴 · 双击沙发/亭子/院子家具可以挪位置</p>
+      <p class="scene-hint">单指拖动旋转 · 双指拖动平移 · 双指捏合缩放 · 点日记桌看日记、身高杆看成长、鱼塘和宠物医院看健康 · 双击小狗它会开心摇尾巴 · 双击沙发/亭子/院子家具/鱼塘可以挪位置</p>
+      <div id="sceneShowBar"><button class="btn" type="button" id="btnShowScene" style="width:100%">显示小院</button></div>
 
       <!-- 页签 -->
       <nav class="tabbar glass" aria-label="页面切换">
@@ -435,6 +523,7 @@
             <button type="button" data-tab="bendan" class="on">🐶 <span data-dogname="bendan">笨蛋</span></button>
             <button type="button" data-tab="goudan">🐶 <span data-dogname="goudan">狗蛋</span></button>
             <button type="button" data-tab="xiaohua">🧑 小华</button>
+            <button type="button" data-tab="fun">🎉 一起</button>
             <button type="button" data-tab="radio">🎵 收音机</button>
             <button type="button" data-tab="tv">📺 电视</button>
           </div>
@@ -442,6 +531,16 @@
           <div class="pane on" data-pane="bendan"></div>
           <div class="pane" data-pane="goudan"></div>
           <div class="pane" data-pane="xiaohua"></div>
+          <div class="pane" data-pane="fun">
+            <p class="note" style="margin-top:0">两个人一起玩的项目：点哪个，两只狗一起上。</p>
+            <div class="cmd-grid" id="funGrid"></div>
+            <h3 class="sub">往鱼塘里撒饵</h3>
+            <p class="note">三种饵，三种撒法，鱼群的反应各不相同。</p>
+            <div class="cmd-grid" id="baitGrid"></div>
+            <h3 class="sub">鱼缸</h3>
+            <p class="note">钓上来的鱼先住在钓鱼台旁边的鱼缸里，现在缸里有 <b id="funTankCount">0</b> 条鱼。</p>
+            <div class="row-btns"><button class="btn ghost" type="button" id="btnReleaseFish">放生一条鱼</button></div>
+          </div>
           <div class="pane" data-pane="radio">
           <form class="media-search" id="radioSearchForm">
             <input type="text" id="radioKw" placeholder="搜歌名或歌手，如：周杰伦 晴天" autocomplete="off" />
@@ -454,6 +553,17 @@
             <button type="button" data-q="五月天">五月天</button>
             <button type="button" data-q="儿歌">儿歌</button>
           </div>
+          <h3 class="sub">歌单</h3>
+          <div class="chip-row">推荐歌单：
+            <button type="button" data-q="华语热歌">华语热歌</button>
+            <button type="button" data-q="经典老歌">经典老歌</button>
+            <button type="button" data-q="儿歌大全">儿歌大全</button>
+            <button type="button" data-q="轻音乐">轻音乐</button>
+            <button type="button" data-q="粤语金曲">粤语金曲</button>
+            <button type="button" data-q="英文歌">英文歌</button>
+          </div>
+          <p class="note">点歌单名就按这个主题搜歌开播；正在播的歌点下面播放条里的「＋ 加入歌单」，就存进「我的歌单」，下次点歌名直接放。</p>
+          <div id="favList"></div>
           <p class="src-status" id="radioSrcStatus">浏览器直接连五个源搜歌（网易云、QQ、酷狗、酷我、iTunes），搜到后按这个顺序试播，哪个能播用哪个，播不了自动换下一个源；同名歌曲会自动去重。</p>
           <div class="song-list" id="radioResults"></div>
           <div class="player-bar" id="radioBar" style="display:none">
@@ -468,6 +578,7 @@
               <button type="button" id="rbPrev">⏮ 上一首</button>
               <button type="button" id="rbPlay" class="main">▶ 播放</button>
               <button type="button" id="rbNext">⏭ 下一首</button>
+              <button type="button" id="rbFav">＋ 加入歌单</button>
             </div>
             <div class="vol-row">音量 <input type="range" id="rbVol" min="0" max="100" value="85" aria-label="音量" /></div>
             <p class="src-status" id="rbStatus"></p>
@@ -476,6 +587,12 @@
           <audio id="radioAudio" preload="none"></audio>
           </div>
           <div class="pane" data-pane="tv" id="tvCard">
+          <div class="ctl-row" style="margin:0 0 12px">
+            <button type="button" id="tvPowerBtn">⏻ 院里电视：开</button>
+            <span style="font-size:13px;color:var(--ink-soft)">亮度</span>
+            <input type="range" id="tvBright" min="30" max="130" value="100" aria-label="院里电视亮度" style="flex:1;min-width:110px;accent-color:var(--pine);min-height:28px" />
+            <span class="mini-tag" id="tvLampTag">指示灯：绿（开）</span>
+          </div>
           <div class="seg" id="tvSeg">
             <button type="button" data-t="vod" class="on">点播</button>
             <button type="button" data-t="live">电视台</button>
@@ -507,9 +624,20 @@
           <form id="diaryForm">
             <div class="form-grid">
               <label class="f">日期<input type="date" id="dDate" required /></label>
-              <label class="f">标题<input type="text" id="dTitle" placeholder="今天发生了什么" maxlength="40" /></label>
+              <label class="f">标题（必填）<input type="text" id="dTitle" placeholder="今天发生了什么" maxlength="40" required /></label>
             </div>
             <label class="f" style="margin-top:10px">内容<textarea id="dBody" placeholder="写下今天和狗狗们的事…" required></textarea></label>
+            <label class="f" style="margin-top:10px">今天的状态
+              <span class="mood-row" id="dMoods"></span>
+            </label>
+            <label class="f" style="margin-top:10px">配图（选填）
+              <input type="file" id="dPhoto" accept="image/*" />
+            </label>
+            <div class="photo-preview" id="dPhotoPrev">
+              <img id="dPhotoImg" alt="已选的配图" />
+              <button class="btn ghost small" type="button" id="dPhotoRm">移除照片</button>
+            </div>
+            <p class="form-err" id="dErr"></p>
             <div class="row-btns">
               <button class="btn" type="submit" id="dSubmit">写进日记</button>
               <button class="btn ghost" type="button" id="dCancel" style="display:none">取消修改</button>
@@ -529,12 +657,13 @@
           </div>
           <div class="chart-box" id="growthChart" style="margin-top:14px"></div>
           <p class="note" id="growthSummary"></p>
-          <h3 class="sub">记一次</h3>
-          <form id="growthForm">
+          <div class="row-btns"><button class="btn ghost" type="button" id="growthToggle">＋ 记一次</button></div>
+          <form id="growthForm" style="display:none;margin-top:12px">
             <div class="form-grid">
               <label class="f">日期<input type="date" id="gDate" required /></label>
               <label class="f">体重（kg）<input type="number" id="gWeight" step="0.1" min="0" max="200" placeholder="如 8.0" required /></label>
               <label class="f">肩高（cm）<input type="number" id="gHeight" step="0.5" min="0" max="200" placeholder="选填" /></label>
+              <label class="f">备注<input type="text" id="gNote" placeholder="比如：换牙中" maxlength="60" /></label>
             </div>
             <div class="row-btns"><button class="btn" type="submit">保存记录</button></div>
           </form>
@@ -553,17 +682,36 @@
               </label>
               <label class="f">类型
                 <select id="hType">
-                  <option>疫苗</option><option>驱虫</option><option>洗澡</option><option>体检</option><option>其他</option>
+                  <option>疫苗</option><option>驱虫</option><option>洗澡</option><option>体检</option><option>看病</option><option>其他</option>
                 </select>
               </label>
               <label class="f">日期<input type="date" id="hDate" required /></label>
               <label class="f">下次日期（提醒用）<input type="date" id="hNext" /></label>
             </div>
-            <label class="f" style="margin-top:10px">备注<input type="text" id="hNote" placeholder="如：狂犬疫苗第三针" maxlength="60" /></label>
-            <div class="row-btns"><button class="btn" type="submit">保存记录</button></div>
+            <label class="f" style="margin-top:10px">标题<input type="text" id="hTitle" placeholder="如：狂犬疫苗第一针" maxlength="60" /></label>
+            <label class="f" style="margin-top:10px">备注<input type="text" id="hNote" placeholder="补充说明，选填" maxlength="60" /></label>
+            <div class="row-btns">
+              <button class="btn" type="submit" id="hSubmit">保存记录</button>
+              <button class="btn ghost" type="button" id="hCancel" style="display:none">取消修改</button>
+            </div>
           </form>
         </div>
         <div id="healthList"></div>
+        <div class="card" id="schedCard">
+          <h2 class="sec">💉 疫苗和驱虫时间表</h2>
+          <p class="note">按笨蛋的出生日期 2026-11-04 排 · 来源：WSAVA 通用指南，实际安排以兽医为准。这是计划表，不是健康记录。</p>
+          <div id="schedList"></div>
+        </div>
+        <div class="card" id="vetCard">
+          <h2 class="sec">🩺 兽医核对</h2>
+          <p class="note">宠物医院的兽医把上面的时间表（计划）和你记的健康记录（实际）逐条对了一遍。真打完一针、做完一次驱虫，就在那一项下面点「请兽医确认」：确认后那项标成「兽医已确认」，下面还会给它开一张免疫证。</p>
+          <div id="vetList"></div>
+          <p class="note">说明：这份核对只看你记下来的健康记录，记录里没有的就报「没找到」，不代表一定没做；到底打没打、算不算数，仍以医院的免疫本和兽医面诊为准。时间表是按笨蛋的生日排的，所以这份核对只对笨蛋。</p>
+        </div>
+        <div class="card" id="certCard">
+          <h2 class="sec">📜 免疫证</h2>
+          <div id="certList"></div>
+        </div>
       </section>
 
       <!-- 设置 -->
@@ -579,10 +727,23 @@
             <button class="btn ghost" type="button" id="btnRecheck">重新检查版本</button>
           </div>
           <h3 class="sub">显示设置</h3>
-          <div class="row-btns" style="align-items:center">
-            <button class="btn ghost" type="button" id="wxToggle">🌦 天气角标：开</button>
+          <div class="set-row">
+            <span class="nm">🌦 天气角标</span>
+            <button class="btn ghost small" type="button" id="wxToggle">天气角标：开</button>
           </div>
           <p class="note">天气开关关掉后<b>只藏左上角的天气角标</b>，小院场景保持原样：不切回晴天、不动天空、不停雨雪。角标也可以双击藏起来，藏后点原地的“天气”小圆片恢复。</p>
+          <div class="set-row">
+            <span class="nm">🏷 场景名牌</span>
+            <button class="btn ghost small" type="button" id="tagsToggle">名牌：显示</button>
+          </div>
+          <div class="set-row">
+            <span class="nm">🏡 3D 场景</span>
+            <button class="btn ghost small" type="button" id="sceneToggle">隐藏场景</button>
+          </div>
+          <p class="note">隐藏场景后 3D 不再渲染，省电省性能；想看小院时点场景原位的「显示小院」或这里的按钮就回来。场景右上角也有「隐藏场景」按钮。</p>
+          <h3 class="sub">音效设置</h3>
+          <p class="note">每种音效单独调音量、单独静音，改完立刻生效，存在这台设备里。</p>
+          <div id="sfxSettings"></div>
           <h3 class="sub">数据存在哪里</h3>
           <p class="note">日记、成长、健康和档案都保存在<b>这台设备的浏览器本地（localStorage）</b>里，不经过任何服务器。好处是离线也能用、打开 GitHub Pages 或装进 IPA 壳都能直接记；代价是<b>换手机、换浏览器或清掉浏览器数据，记录不会自动跟过去</b>。想搬家时，用下面的导出把数据存成文件，再在新设备上导入。</p>
           <div class="row-btns">
@@ -622,6 +783,11 @@
           <input type="range" id="poProg" min="0" max="1000" value="0" aria-label="播放进度" />
           <span id="poDur">0:00</span>
         </div>
+        <div class="prog-row">
+          <span>亮度</span>
+          <input type="range" id="poBright" min="30" max="150" value="100" aria-label="播放器亮度" />
+          <span id="poBrightVal">100%</span>
+        </div>
         <div class="rc-grid">
           <button type="button" id="rcPower">⏻ 电源</button>
           <button type="button" id="rcPlay" class="main">⏸ 暂停</button>
@@ -648,21 +814,39 @@
     /* ================= 数据层（localStorage） ================= */
     var LS_KEY = 'xiaogou-static-v1';
     function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+    function defaultSfx(){
+      return {
+        bark:{ v:85, m:false }, eat:{ v:85, m:false },
+        music:{ v:85, m:false }, act:{ v:85, m:false }
+      };
+    }
     function defaultData(){
       return {
         profiles:{
-          bendan:{ name:'笨蛋', breed:'中华田园犬', birthday:'2026-11-03', homeDate:'2026-12-03', weight:8, coat:'浅金色毛、大圆头、垂耳、白胸白爪、黑鼻子、嘴边灰黑毛' },
-          goudan:{ name:'狗蛋', breed:'中华田园犬', birthday:'', homeDate:'', weight:'', coat:'全身黑色' }
+          bendan:{ name:'笨蛋', breed:'中华田园犬', birthday:'2026-11-04', homeDate:'2026-12-03', weight:8, coat:'浅金色毛、大圆头、垂耳、白胸白爪、黑鼻子、嘴边灰黑毛', gender:'', notes:'', photo:'' },
+          goudan:{ name:'狗蛋', breed:'中华田园犬', birthday:'', homeDate:'', weight:'', coat:'全身黑色', gender:'', notes:'', photo:'' }
         },
         diary:[], growth:{ bendan:[], goudan:[] }, health:[],
-        settings:{ weather:true }
+        vetConf:{}, favs:[],
+        settings:{ weather:true, tags:true, sceneHidden:false, sfx:defaultSfx() }
       };
     }
     var DB;
     try{ DB = JSON.parse(localStorage.getItem(LS_KEY)) || defaultData(); }
     catch(e){ DB = defaultData(); }
     if(!DB.profiles) DB = defaultData();
-    if(!DB.settings) DB.settings={ weather:true };
+    if(!DB.settings) DB.settings={ weather:true, tags:true, sceneHidden:false, sfx:defaultSfx() };
+    if(!DB.settings.sfx) DB.settings.sfx=defaultSfx();
+    if(!DB.vetConf) DB.vetConf={};
+    if(!DB.favs) DB.favs=[];
+    ['bendan','goudan'].forEach(function(k){
+      var p=DB.profiles[k]; if(!p) return;
+      if(p.gender==null) p.gender='';
+      if(p.notes==null) p.notes='';
+      if(p.photo==null) p.photo='';
+    });
+    /* 笨蛋生日以原版为准：旧默认值 2026-11-03 是静态版写错的，一次性改正为原版的 2026-11-04 */
+    if(DB.profiles.bendan && DB.profiles.bendan.birthday==='2026-11-03'){ DB.profiles.bendan.birthday='2026-11-04'; }
     function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }catch(e){} }
     function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
     function daysBetween(a,b){ if(!a||!b) return null; var d=(new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000; return isNaN(d)?null:Math.round(d); }
@@ -675,6 +859,23 @@
       if(m<24) return m+' 个月';
       return (Math.floor(m/12))+' 岁 '+(m%12)+' 个月';
     }
+    /* 把选的图片压成小图存本地（长边压到 maxW，JPEG），避免 localStorage 被原图撑爆 */
+    function fileToDataURL(file, maxW, cb){
+      if(!file){ cb(null); return; }
+      var url=URL.createObjectURL(file), img=new Image();
+      img.onload=function(){
+        try{
+          var sc=Math.min(1, maxW/Math.max(img.width, img.height));
+          var c=document.createElement('canvas');
+          c.width=Math.max(1, Math.round(img.width*sc)); c.height=Math.max(1, Math.round(img.height*sc));
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          cb(c.toDataURL('image/jpeg', 0.82));
+        }catch(e){ URL.revokeObjectURL(url); cb(null); }
+      };
+      img.onerror=function(){ URL.revokeObjectURL(url); cb(null); };
+      img.src=url;
+    }
     function $(id){ return document.getElementById(id); }
 
     /* ================= 合成音效（Web Audio，无外链音频） ================= */
@@ -684,39 +885,56 @@
       if(AC && AC.state==='suspended') AC.resume();
       return AC;
     }
-    function tone(freq, t0, dur, type, vol, slideTo){
+    /* 音效分类音量：bark 叫声 / eat 吃食 / music 音乐 / act 动作，设置页可逐类调音量和静音 */
+    function sfxVol(cat, vol){
+      var s=DB.settings && DB.settings.sfx && DB.settings.sfx[cat];
+      if(!s) return vol;
+      if(s.m) return 0;
+      return vol*(s.v==null?85:s.v)/100;
+    }
+    function tone(freq, t0, dur, type, vol, slideTo, cat){
       var c=ac(); if(!c) return;
+      vol=sfxVol(cat||'act', vol==null?0.15:vol);
+      if(vol<=0.001) return;
       var o=c.createOscillator(), g=c.createGain(), now=c.currentTime+t0;
       o.type=type||'sine'; o.frequency.setValueAtTime(freq, now);
       if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, now+dur);
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.exponentialRampToValueAtTime(vol||0.15, now+0.02);
+      g.gain.exponentialRampToValueAtTime(vol, now+0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, now+dur);
       o.connect(g); g.connect(c.destination); o.start(now); o.stop(now+dur+0.05);
     }
-    function noiseBurst(t0, dur, vol, freq){
+    function noiseBurst(t0, dur, vol, freq, cat){
       var c=ac(); if(!c) return;
+      vol=sfxVol(cat||'act', vol==null?0.2:vol);
+      if(vol<=0.001) return;
       var len=Math.max(1,(dur*c.sampleRate)|0), buf=c.createBuffer(1,len,c.sampleRate), d=buf.getChannelData(0);
       for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
       var src=c.createBufferSource(); src.buffer=buf;
       var f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq||900; f.Q.value=0.8;
-      var g=c.createGain(); g.gain.value=vol||0.2;
+      var g=c.createGain(); g.gain.value=vol;
       src.connect(f); f.connect(g); g.connect(c.destination); src.start(c.currentTime+t0);
     }
     var SFX = {
-      bark:function(){ noiseBurst(0,0.13,0.35,700); tone(320,0,0.12,'square',0.12,140); },
+      bark:function(){ noiseBurst(0,0.13,0.35,700,'bark'); tone(320,0,0.12,'square',0.12,140,'bark'); },
       barkMulti:function(n){ for(var i=0;i<(n||3);i++){ (function(k){ setTimeout(function(){ SFX.bark(); }, k*260); })(i); } },
-      pop:function(){ tone(520,0,0.09,'sine',0.14,880); },
-      chime:function(){ tone(880,0,0.16,'sine',0.12); tone(1318,0.09,0.22,'sine',0.1); },
-      munch:function(){ for(var i=0;i<4;i++) noiseBurst(i*0.16,0.07,0.2,500); },
-      snore:function(){ tone(90,0,0.5,'sine',0.1,60); tone(90,0.7,0.5,'sine',0.08,60); },
-      splash:function(){ noiseBurst(0,0.3,0.18,1200); noiseBurst(0.15,0.25,0.12,800); },
-      dig:function(){ for(var i=0;i<5;i++) noiseBurst(i*0.11,0.08,0.16,400); },
-      yawn:function(){ tone(300,0,0.5,'sine',0.1,520); },
-      step:function(){ noiseBurst(0,0.05,0.06,300); },
-      jingle:function(){ var n=[523,659,784,659,523,659,784,1046]; for(var i=0;i<n.length;i++) tone(n[i],i*0.16,0.18,'triangle',0.13); },
-      taichi:function(){ tone(392,0,0.4,'sine',0.08); tone(330,0.4,0.4,'sine',0.08); tone(262,0.8,0.5,'sine',0.08); },
-      tv:function(){ tone(440,0,0.12,'square',0.05); tone(554,0.14,0.12,'square',0.05); tone(659,0.28,0.16,'square',0.05); }
+      whine:function(){ tone(680,0,0.45,'sine',0.11,420,'bark'); tone(620,0.5,0.4,'sine',0.09,380,'bark'); },
+      pup:function(){ tone(920,0,0.16,'sine',0.1,640,'bark'); tone(880,0.22,0.2,'sine',0.09,600,'bark'); },
+      call:function(){ tone(490,0,0.55,'sawtooth',0.05,740,'act'); tone(490,0.75,0.65,'sawtooth',0.05,780,'act'); },
+      boing:function(){ tone(280,0,0.2,'sine',0.14,720,'act'); },
+      bounce:function(){ tone(420,0,0.09,'sine',0.12,180,'act'); tone(420,0.14,0.09,'sine',0.09,180,'act'); },
+      water:function(){ noiseBurst(0,0.4,0.1,1500,'act'); noiseBurst(0.3,0.35,0.07,1100,'act'); },
+      pop:function(){ tone(520,0,0.09,'sine',0.14,880,'act'); },
+      chime:function(){ tone(880,0,0.16,'sine',0.12,null,'act'); tone(1318,0.09,0.22,'sine',0.1,null,'act'); },
+      munch:function(){ for(var i=0;i<4;i++) noiseBurst(i*0.16,0.07,0.2,500,'eat'); },
+      snore:function(){ tone(90,0,0.5,'sine',0.1,60,'act'); tone(90,0.7,0.5,'sine',0.08,60,'act'); },
+      splash:function(){ noiseBurst(0,0.3,0.18,1200,'act'); noiseBurst(0.15,0.25,0.12,800,'act'); },
+      dig:function(){ for(var i=0;i<5;i++) noiseBurst(i*0.11,0.08,0.16,400,'act'); },
+      yawn:function(){ tone(300,0,0.5,'sine',0.1,520,'act'); },
+      step:function(){ noiseBurst(0,0.05,0.06,300,'act'); },
+      jingle:function(){ var n=[523,659,784,659,523,659,784,1046]; for(var i=0;i<n.length;i++) tone(n[i],i*0.16,0.18,'triangle',0.13,null,'music'); },
+      taichi:function(){ tone(392,0,0.4,'sine',0.08,null,'music'); tone(330,0.4,0.4,'sine',0.08,null,'music'); tone(262,0.8,0.5,'sine',0.08,null,'music'); },
+      tv:function(){ tone(440,0,0.12,'square',0.05,null,'act'); tone(554,0.14,0.12,'square',0.05,null,'act'); tone(659,0.28,0.16,'square',0.05,null,'act'); }
     };
 
     /* ================= 气泡 ================= */
@@ -740,10 +958,19 @@
     }
 
     /* ================= 档案 + 命令面板（标签页：点谁原地立刻换，无滑动/高度动画、连点不吞） ================= */
-    var DOG_CMDS=['过来','坐下','站立','叫','跑','转圈','吃','睡觉','捡','跳舞','摇尾巴','吃鸡腿','伸懒腰','打哈欠','刨土','看电视'];
-    var HUMAN_CMDS=['伸展运动','打雪仗','扫雪','挂彩灯','喂小狗','喝茶聊天','看电视','听收音机','打太极'];
+    var DOG_CMDS=['过来','坐下','站起来','连叫几声','叫一声','哼唧','奶叫','跑一圈','转圈圈','吃鸡腿','去吃饭','睡觉觉','接球玩','钓一条鱼','钓鱼','跳舞','摇尾巴','伸懒腰','打哈欠','刨土','打滚','跳高高','坐沙发看电视','躺沙发看电视','边看电视边吃零食','变小','变大'];
+    var HUMAN_CMDS=['招手','说话','跳舞','喝茶','历历','伸展运动','打雪仗','扫雪','挂彩灯','喂小狗','看电视','听收音机','打太极'];
+    var FUN_ITEMS=[
+      { cmd:'fish', label:'一起钓鱼' }, { cmd:'catch', label:'一起钓一条鱼' },
+      { cmd:'play', label:'一起玩球' }, { cmd:'chicken', label:'一起吃鸡腿' },
+      { cmd:'dance', label:'一起跳舞' }, { cmd:'run', label:'一起跑一圈' },
+      { cmd:'wag', label:'一起摇尾巴' }, { cmd:'watchtv', label:'一起看电视' }
+    ];
+    var BAIT_ITEMS=[
+      { kind:'bread', label:'撒面包屑' }, { kind:'worm', label:'撒虫子' }, { kind:'pellet', label:'撒鱼粮' }
+    ];
     var WHO_ORDER=['bendan','goudan','xiaohua'];
-    var TAB_ORDER=['bendan','goudan','xiaohua','radio','tv'];
+    var TAB_ORDER=['bendan','goudan','xiaohua','fun','radio','tv'];
     var curTab='bendan';
     var radioPaneOn=false;
 
@@ -758,22 +985,31 @@
       }
       var p=DB.profiles[key];
       var days = p.homeDate ? daysBetween(p.homeDate, todayStr()) : null;
-      return '<div class="profile"><div class="avatar '+(key==='bendan'?'gold':'black')+'">🐶</div><dl>'
+      var avatarInner = p.photo ? '<img src="'+p.photo+'" alt="'+esc(p.name)+'的照片" />' : '🐶';
+      return '<div class="profile"><div class="avatar '+(key==='bendan'?'gold':'black')+'">'+avatarInner+'</div><dl>'
         +'<dt>名字</dt><dd>'+esc(p.name)+'</dd>'
         +'<dt>品种</dt><dd>'+esc(p.breed||'未填')+'</dd>'
+        +(p.gender?'<dt>性别</dt><dd>'+esc(p.gender)+'</dd>':'')
         +'<dt>年龄</dt><dd>'+fmtAge(p.birthday)+'</dd>'
         +'<dt>到家</dt><dd>'+(p.homeDate? esc(p.homeDate)+(days!=null?'（已到家 '+days+' 天）':'') : '未填')+'</dd>'
         +'<dt>体重</dt><dd>'+(p.weight!==''&&p.weight!=null? esc(p.weight)+' kg':'未填')+'</dd>'
-        +'<dt>毛色</dt><dd>'+esc(p.coat||'未填')+'</dd></dl></div>'
+        +'<dt>毛色</dt><dd>'+esc(p.coat||'未填')+'</dd>'
+        +(p.notes?'<dt>备注</dt><dd>'+esc(p.notes)+'</dd>':'')
+        +'</dl></div>'
         +'<form class="profile-edit" data-dog="'+key+'" style="margin-top:12px">'
         +'<div class="form-grid">'
         +'<label class="f">名字<input type="text" name="name" value="'+esc(p.name)+'" maxlength="12" /></label>'
         +'<label class="f">品种<input type="text" name="breed" value="'+esc(p.breed||'')+'" maxlength="20" /></label>'
+        +'<label class="f">性别<select name="gender"><option value=""'+(p.gender===''?' selected':'')+'>未填写</option><option value="弟弟"'+(p.gender==='弟弟'?' selected':'')+'>弟弟</option><option value="妹妹"'+(p.gender==='妹妹'?' selected':'')+'>妹妹</option></select></label>'
         +'<label class="f">生日<input type="date" name="birthday" value="'+esc(p.birthday||'')+'" /></label>'
         +'<label class="f">到家日期<input type="date" name="homeDate" value="'+esc(p.homeDate||'')+'" /></label>'
         +'<label class="f">体重（kg）<input type="number" name="weight" step="0.1" min="0" max="200" value="'+esc(p.weight==null?'':p.weight)+'" /></label>'
         +'<label class="f">毛色/特征<input type="text" name="coat" value="'+esc(p.coat||'')+'" maxlength="60" /></label>'
-        +'</div><div class="row-btns"><button class="btn small" type="submit">保存档案</button></div></form>'
+        +'<label class="f">照片<input type="file" class="profile-photo" data-dog="'+key+'" accept="image/*" /></label>'
+        +'</div>'
+        +(p.photo?'<div class="photo-preview open"><img src="'+p.photo+'" alt="'+esc(p.name)+'的照片" /><button class="btn ghost small profile-photo-rm" type="button" data-dog="'+key+'">移除照片</button></div>':'')
+        +'<label class="f" style="margin-top:10px">备注（性格、喜好、来历…）<textarea name="notes" maxlength="200" placeholder="比如：在村口捡到的，特别黏人，最爱啃小骨头">'+esc(p.notes||'')+'</textarea></label>'
+        +'<div class="row-btns"><button class="btn small" type="submit">保存档案</button></div></form>'
         +'<div class="cmd-grid">'+DOG_CMDS.map(function(c){ return '<button type="button" data-cmd="'+c+'" data-who="'+key+'">'+c+'</button>'; }).join('')
         +'<button type="button" class="wide" data-cmd="随机动作" data-who="'+key+'">🎲 随机动作</button></div>';
     }
@@ -796,6 +1032,23 @@
           if(window.runCommand) window.runCommand(this.getAttribute('data-who'), this.getAttribute('data-cmd'));
         });
       }
+      var photoIns=document.querySelectorAll('.profile-photo');
+      for(var q=0;q<photoIns.length;q++){
+        photoIns[q].addEventListener('change', function(){
+          var key=this.getAttribute('data-dog'), f=this.files && this.files[0];
+          if(!f) return;
+          fileToDataURL(f, 320, function(durl){
+            if(durl){ DB.profiles[key].photo=durl; save(); renderSlides(); say('照片存进档案啦。'); }
+            else say('这张照片没读出来，换一张试试。');
+          });
+        });
+      }
+      var photoRms=document.querySelectorAll('.profile-photo-rm');
+      for(var r2=0;r2<photoRms.length;r2++){
+        photoRms[r2].addEventListener('click', function(){
+          DB.profiles[this.getAttribute('data-dog')].photo=''; save(); renderSlides();
+        });
+      }
       var forms=document.querySelectorAll('.profile-edit');
       for(var j=0;j<forms.length;j++){
         forms[j].addEventListener('submit', function(ev){
@@ -803,17 +1056,43 @@
           var key=this.getAttribute('data-dog'), f=new FormData(this), p=DB.profiles[key];
           p.name=f.get('name')||p.name; p.breed=f.get('breed'); p.birthday=f.get('birthday');
           p.homeDate=f.get('homeDate'); p.coat=f.get('coat');
+          p.gender=f.get('gender')||''; p.notes=f.get('notes')||'';
           var w=f.get('weight'); p.weight=(w===''||w==null)?'':parseFloat(w);
           save(); renderSlides(); say('档案保存好啦。');
           if(window.renameDog) window.renameDog();
         });
       }
     }
+    function renderFunPane(){
+      var fg=$('funGrid');
+      if(fg) fg.innerHTML=FUN_ITEMS.map(function(it){
+        return '<button type="button" data-fun="'+it.cmd+'">'+it.label+'</button>';
+      }).join('');
+      var bg=$('baitGrid');
+      if(bg) bg.innerHTML=BAIT_ITEMS.map(function(it){
+        return '<button type="button" data-bait="'+it.kind+'">'+it.label+'</button>';
+      }).join('');
+      var fbtns=document.querySelectorAll('[data-fun]');
+      for(var i=0;i<fbtns.length;i++) fbtns[i].addEventListener('click', function(){
+        ac();
+        if(window.runFunCommand) window.runFunCommand(this.getAttribute('data-fun'));
+      });
+      var bbtns=document.querySelectorAll('[data-bait]');
+      for(var j=0;j<bbtns.length;j++) bbtns[j].addEventListener('click', function(){
+        ac();
+        if(window.runBait) window.runBait(this.getAttribute('data-bait'));
+      });
+    }
+    $('btnReleaseFish').addEventListener('click', function(){
+      ac();
+      if(window.releaseTankFish) window.releaseTankFish();
+    });
     function updateGreet(){
       var g=$('cmdGreet'); if(!g) return;
       if(curTab==='bendan') g.textContent='🐶 '+DB.profiles.bendan.name+'：汪！我准备好啦，点下面的按钮指挥我。';
       else if(curTab==='goudan') g.textContent='🐶 '+DB.profiles.goudan.name+'：汪！我也准备好啦，点下面的按钮指挥我。';
       else if(curTab==='xiaohua') g.textContent='🧑 小华：老板去外地了，我在家照看两只狗。有事点下面的按钮叫我。';
+      else if(curTab==='fun') g.textContent='🎉 一起玩：两只狗一起上，还能往鱼塘里撒饵喂鱼。';
       else if(curTab==='radio') g.textContent='🎵 收音机：搜歌放歌都在这里，浏览器直连五个源试播。';
       else if(curTab==='tv') g.textContent='📺 电视：点播和电视台都在这里，点开就是全屏播放器。';
     }
@@ -855,8 +1134,44 @@
     })();
 
     /* ================= 日记 ================= */
-    var editDiaryId=null;
+    var MOODS=['开心','调皮','乖巧','黏人','贪吃','犯困','生病','第一次'];
+    var editDiaryId=null, diaryMood='', diaryPhoto='';
     $('dDate').value=todayStr();
+    (function(){
+      $('dMoods').innerHTML=MOODS.map(function(m){ return '<button type="button" data-mood="'+m+'">'+m+'</button>'; }).join('');
+      var bs=$('dMoods').querySelectorAll('[data-mood]');
+      for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){
+        var m=this.getAttribute('data-mood');
+        diaryMood = diaryMood===m ? '' : m;
+        var all=$('dMoods').querySelectorAll('[data-mood]');
+        for(var j=0;j<all.length;j++) all[j].classList.toggle('on', all[j].getAttribute('data-mood')===diaryMood);
+      });
+    })();
+    function diaryPhotoUI(){
+      $('dPhotoPrev').classList.toggle('open', !!diaryPhoto);
+      if(diaryPhoto) $('dPhotoImg').src=diaryPhoto;
+    }
+    $('dPhoto').addEventListener('change', function(){
+      var f=this.files && this.files[0]; if(!f) return;
+      fileToDataURL(f, 720, function(durl){
+        if(durl){ diaryPhoto=durl; diaryPhotoUI(); }
+        else say('这张照片没读出来，换一张试试。');
+      });
+      this.value='';
+    });
+    $('dPhotoRm').addEventListener('click', function(){ diaryPhoto=''; diaryPhotoUI(); });
+    function diaryErr(msg){
+      var e=$('dErr');
+      e.textContent=msg||''; e.classList.toggle('open', !!msg);
+    }
+    function resetDiaryForm(){
+      editDiaryId=null; diaryMood=''; diaryPhoto='';
+      $('diaryForm').reset(); $('dDate').value=todayStr();
+      var all=$('dMoods').querySelectorAll('[data-mood]');
+      for(var j=0;j<all.length;j++) all[j].classList.remove('on');
+      diaryPhotoUI(); diaryErr('');
+      $('dSubmit').textContent='写进日记'; $('dCancel').style.display='none';
+    }
     function renderDiary(){
       var list=$('diaryList');
       var arr=DB.diary.slice().sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:(b.created||0)-(a.created||0)); });
@@ -864,15 +1179,20 @@
       list.innerHTML=arr.map(function(d){
         return '<div class="item"><div class="top"><span class="date">'+esc(d.date)+'</span>'
           +(d.title?'<span class="tag">'+esc(d.title)+'</span>':'')
+          +(d.mood?'<span class="tag red">'+esc(d.mood)+'</span>':'')
           +'</div><div class="body">'+esc(d.body)+'</div>'
+          +(d.photo?'<img class="diary-photo" src="'+d.photo+'" alt="日记配图" />':'')
           +'<div class="ops"><button type="button" data-edit="'+d.id+'">修改</button><button type="button" data-del="'+d.id+'">删除</button></div></div>';
       }).join('');
       var eb=list.querySelectorAll('[data-edit]'), db=list.querySelectorAll('[data-del]'), i;
       for(i=0;i<eb.length;i++) eb[i].addEventListener('click', function(){
-        var d=DB.diary.filter(function(x){ return x.id===this.getAttribute('data-edit'); }, this)[0];
         var rec=null; for(var k=0;k<DB.diary.length;k++) if(DB.diary[k].id===this.getAttribute('data-edit')) rec=DB.diary[k];
         if(!rec) return;
         editDiaryId=rec.id; $('dDate').value=rec.date; $('dTitle').value=rec.title||''; $('dBody').value=rec.body;
+        diaryMood=rec.mood||''; diaryPhoto=rec.photo||'';
+        var all=$('dMoods').querySelectorAll('[data-mood]');
+        for(var j=0;j<all.length;j++) all[j].classList.toggle('on', all[j].getAttribute('data-mood')===diaryMood);
+        diaryPhotoUI(); diaryErr('');
         $('dSubmit').textContent='保存修改'; $('dCancel').style.display=''; window.scrollTo({top:0,behavior:'smooth'});
       });
       for(i=0;i<db.length;i++) db[i].addEventListener('click', function(){
@@ -884,19 +1204,17 @@
     $('diaryForm').addEventListener('submit', function(ev){
       ev.preventDefault();
       var date=$('dDate').value, title=$('dTitle').value.trim(), body=$('dBody').value.trim();
-      if(!date||!body) return;
+      if(!title){ diaryErr('给这篇日记写个标题吧'); $('dTitle').focus(); return; }
+      if(!date||!body){ diaryErr('日期和内容也要填上'); return; }
+      diaryErr('');
       if(editDiaryId){
-        for(var i=0;i<DB.diary.length;i++) if(DB.diary[i].id===editDiaryId){ DB.diary[i].date=date; DB.diary[i].title=title; DB.diary[i].body=body; }
-        editDiaryId=null; $('dSubmit').textContent='写进日记'; $('dCancel').style.display='none';
+        for(var i=0;i<DB.diary.length;i++) if(DB.diary[i].id===editDiaryId){ DB.diary[i].date=date; DB.diary[i].title=title; DB.diary[i].body=body; DB.diary[i].mood=diaryMood; DB.diary[i].photo=diaryPhoto; }
       } else {
-        DB.diary.push({ id:'d'+Date.now(), date:date, title:title, body:body, created:Date.now() });
+        DB.diary.push({ id:'d'+Date.now(), date:date, title:title, body:body, mood:diaryMood, photo:diaryPhoto, created:Date.now() });
       }
-      save(); this.reset(); $('dDate').value=todayStr(); renderDiary(); say('日记记好啦。');
+      save(); resetDiaryForm(); renderDiary(); say('日记记好啦。');
     });
-    $('dCancel').addEventListener('click', function(){
-      editDiaryId=null; $('diaryForm').reset(); $('dDate').value=todayStr();
-      $('dSubmit').textContent='写进日记'; this.style.display='none';
-    });
+    $('dCancel').addEventListener('click', function(){ resetDiaryForm(); });
 
     /* ================= 成长 ================= */
     var growthDog='bendan';
@@ -936,13 +1254,20 @@
       if(arr.length){
         var last=arr[arr.length-1];
         var since=daysBetween(last.date, todayStr());
-        sum.textContent='最近一次：'+last.date+'，体重 '+last.weight+' kg'+(last.height?'，肩高 '+last.height+' cm':'')+(since!=null?'（距今 '+since+' 天）':'');
+        var gainTxt='';
+        if(arr.length>=2){
+          var gain=last.weight-arr[0].weight;
+          gainTxt='从第一次记录（'+arr[0].date+'，'+arr[0].weight+' kg）到现在，一共长了 '+(Math.round(gain*10)/10)+' kg。';
+        }
+        sum.textContent='最近一次：'+last.date+'，体重 '+last.weight+' kg'+(last.height?'，肩高 '+last.height+' cm':'')+(since!=null?'（距今 '+since+' 天）':'')+(gainTxt?' '+gainTxt:'');
       } else sum.textContent='';
       var list=$('growthList');
       list.innerHTML=arr.slice().reverse().map(function(r){
         return '<div class="item"><div class="top"><span class="date">'+esc(r.date)+'</span><span class="tag">体重 '+esc(r.weight)+' kg</span>'
           +(r.height?'<span class="tag">肩高 '+esc(r.height)+' cm</span>':'')
-          +'</div><div class="ops"><button type="button" data-gdel="'+r.id+'">删除</button></div></div>';
+          +'</div>'
+          +(r.note?'<div class="body">'+esc(r.note)+'</div>':'')
+          +'<div class="ops"><button type="button" data-gdel="'+r.id+'">删除</button></div></div>';
       }).join('');
       var db=list.querySelectorAll('[data-gdel]');
       for(var i=0;i<db.length;i++) db[i].addEventListener('click', function(){
@@ -951,21 +1276,33 @@
         save(); renderGrowth();
       });
     }
+    $('growthToggle').addEventListener('click', function(){
+      var f=$('growthForm');
+      var open=f.style.display!=='none';
+      f.style.display=open?'none':'';
+      this.textContent=open?'＋ 记一次':'收起';
+    });
     $('growthForm').addEventListener('submit', function(ev){
       ev.preventDefault();
       var w=parseFloat($('gWeight').value); if(isNaN(w)) return;
       var h=$('gHeight').value===''?null:parseFloat($('gHeight').value);
-      DB.growth[growthDog].push({ id:'g'+Date.now(), date:$('gDate').value, weight:w, height:h });
+      DB.growth[growthDog].push({ id:'g'+Date.now(), date:$('gDate').value, weight:w, height:h, note:$('gNote').value.trim() });
       save(); this.reset(); $('gDate').value=todayStr(); renderGrowth(); say('成长记录保存好啦。');
     });
 
     /* ================= 健康 ================= */
     $('hDate').value=todayStr();
+    var editHealthId=null;
+    function resetHealthForm(){
+      editHealthId=null;
+      $('healthForm').reset(); $('hDate').value=todayStr();
+      $('hSubmit').textContent='保存记录'; $('hCancel').style.display='none';
+    }
     function renderHealth(){
       var list=$('healthList');
       var arr=DB.health.slice().sort(function(a,b){ return a.date<b.date?1:-1; });
-      if(!arr.length){ list.innerHTML='<div class="card empty">还没有健康记录。疫苗、驱虫、洗澡、体检都可以记在这里。</div>'; return; }
-      list.innerHTML=arr.map(function(r){
+      if(!arr.length){ list.innerHTML='<div class="card empty">还没有健康记录。疫苗、驱虫、洗澡、体检、看病都可以记在这里。</div>'; }
+      else list.innerHTML=arr.map(function(r){
         var dueCls='', dueTxt='';
         if(r.next){
           var d=daysBetween(todayStr(), r.next);
@@ -976,28 +1313,251 @@
         return '<div class="item'+dueCls+'"><div class="top"><span class="date">'+esc(r.date)+'</span>'
           +'<span class="tag">'+esc(DB.profiles[r.dog]?DB.profiles[r.dog].name:r.dog)+'</span>'
           +'<span class="tag red">'+esc(r.type)+'</span>'+dueTxt+'</div>'
+          +(r.title?'<div class="body" style="font-weight:700">'+esc(r.title)+'</div>':'')
           +(r.note?'<div class="body">'+esc(r.note)+'</div>':'')
           +(r.next?'<div class="meta">下次日期：'+esc(r.next)+'</div>':'')
-          +'<div class="ops"><button type="button" data-hdel="'+r.id+'">删除</button></div></div>';
+          +'<div class="ops"><button type="button" data-hedit="'+r.id+'">修改</button><button type="button" data-hdel="'+r.id+'">删除</button></div></div>';
       }).join('');
-      var db=list.querySelectorAll('[data-hdel]');
-      for(var i=0;i<db.length;i++) db[i].addEventListener('click', function(){
+      var eb=list.querySelectorAll('[data-hedit]'), db=list.querySelectorAll('[data-hdel]'), i;
+      for(i=0;i<eb.length;i++) eb[i].addEventListener('click', function(){
+        var rec=null; for(var k=0;k<DB.health.length;k++) if(DB.health[k].id===this.getAttribute('data-hedit')) rec=DB.health[k];
+        if(!rec) return;
+        editHealthId=rec.id;
+        $('hDog').value=rec.dog; $('hType').value=rec.type; $('hDate').value=rec.date;
+        $('hNext').value=rec.next||''; $('hTitle').value=rec.title||''; $('hNote').value=rec.note||'';
+        $('hSubmit').textContent='保存修改'; $('hCancel').style.display='';
+        showPage('health'); window.scrollTo({top:0,behavior:'smooth'});
+      });
+      for(i=0;i<db.length;i++) db[i].addEventListener('click', function(){
         var id=this.getAttribute('data-hdel');
         DB.health=DB.health.filter(function(x){ return x.id!==id; });
-        save(); renderHealth();
+        save(); renderHealthAll();
       });
     }
     $('healthForm').addEventListener('submit', function(ev){
       ev.preventDefault();
-      DB.health.push({ id:'h'+Date.now(), dog:$('hDog').value, type:$('hType').value, date:$('hDate').value, next:$('hNext').value||null, note:$('hNote').value.trim() });
-      save(); this.reset(); $('hDate').value=todayStr(); renderHealth(); say('健康记录保存好啦。');
+      var rec={ dog:$('hDog').value, type:$('hType').value, date:$('hDate').value, next:$('hNext').value||null, title:$('hTitle').value.trim(), note:$('hNote').value.trim() };
+      if(editHealthId){
+        for(var i=0;i<DB.health.length;i++) if(DB.health[i].id===editHealthId){ for(var k in rec) DB.health[i][k]=rec[k]; }
+      } else {
+        rec.id='h'+Date.now();
+        DB.health.push(rec);
+      }
+      save(); resetHealthForm(); renderHealthAll(); say('健康记录保存好啦。');
     });
+    $('hCancel').addEventListener('click', function(){ resetHealthForm(); });
+
+    /* ---------- 疫苗和驱虫时间表（按笨蛋生日 2026-11-04、依 WSAVA 通用指南排，和原版同一份） ---------- */
+    var SCHEDULE=[
+      { group:'核心疫苗', intro:'犬瘟、细小、腺病毒；每针间隔 3–4 周，以兽医为准', items:[
+        { date:'2026-12-16', label:'第一针（6 周龄）', status:'upcoming' },
+        { date:'2027-01-13', label:'第二针（10 周龄）', status:'upcoming' },
+        { date:'2027-02-10', label:'第三针（14 周龄）', status:'upcoming' },
+        { date:'2027-02-24', label:'16 周龄评估', note:'由兽医评估是否需要再打一针', status:'vet' }
+      ]},
+      { group:'驱虫', intro:'12 周龄前每 2 周一次，之后每月一次至 6 月龄', items:[
+        { date:'2026-11-18', label:'2 周龄', note:'已过期，需兽医确认补做时间', status:'overdue' },
+        { date:'2026-12-02', label:'4 周龄', note:'已过期，需兽医确认补做时间', status:'overdue' },
+        { date:'2026-12-16', label:'6 周龄', status:'upcoming' },
+        { date:'2026-12-30', label:'8 周龄', status:'upcoming' },
+        { date:'2027-01-13', label:'10 周龄', status:'upcoming' },
+        { date:'2027-01-27', label:'12 周龄', status:'upcoming' },
+        { date:'2027-02-27', label:'每月一次', status:'upcoming' },
+        { date:'2027-03-27', label:'每月一次', status:'upcoming' },
+        { date:'2027-04-27', label:'每月一次', status:'upcoming' },
+        { date:'2027-05-04', label:'6 月龄', status:'upcoming' }
+      ]},
+      { group:'狂犬疫苗', items:[
+        { date:'2026-12-04', label:'第一针已打（镇上的宠物诊所）', note:'打针时约 4 周半，常规狂犬接种在 12 周龄以后；加强针不自动安排，需兽医确认这针是否有效、何时补打/加强', status:'vet' }
+      ]}
+    ];
+    function renderSchedule(){
+      var today=todayStr();
+      $('schedList').innerHTML=SCHEDULE.map(function(g){
+        return '<div class="sched-group">'+esc(g.group)+'</div>'
+          +(g.intro?'<p class="note" style="margin:0 0 6px">'+esc(g.intro)+'</p>':'')
+          +g.items.map(function(it){
+            var overdue=it.status==='overdue'||(it.status==='upcoming'&&it.date<today);
+            var inDays=(it.status==='upcoming'&&it.date>=today)?daysBetween(today,it.date):null;
+            var badge=overdue?'<span class="badge red">已过期</span>'
+              : it.status==='vet'?'<span class="badge orange">需兽医确认</span>'
+              : inDays!=null?'<span class="badge grey">'+(inDays===0?'今天':'还有 '+inDays+' 天')+'</span>':'';
+            return '<div class="sched-item'+(overdue?' overdue':it.status==='vet'?' vetneed':'')+'"><div class="grow">'
+              +'<div class="lb">'+esc(it.label)+'</div><div class="dt">'+esc(it.date)+'</div>'
+              +(it.note?'<div class="dt">'+esc(it.note)+'</div>':'')
+              +'</div>'+badge+'</div>';
+          }).join('');
+      }).join('');
+    }
+    /* ---------- 兽医核对（计划 × 笨蛋的健康记录逐条对，和原版同一套规则） ---------- */
+    function isPlanRecord(r){
+      var t=(r.title||'')+' '+(r.note||'');
+      return t.indexOf('计划')>=0 || t.indexOf('不是已完成')>=0;
+    }
+    function buildVetFindings(){
+      var records=DB.health.filter(function(r){ return r.dog==='bendan'; });
+      var today=todayStr(), used={}, findings=[];
+      function match(pred, date, windowDays){
+        var best=null, bestDiff=1e9;
+        records.forEach(function(r){
+          if(used[r.id]||isPlanRecord(r)||!pred(r)) return;
+          var diff=Math.abs(daysBetween(date, r.date));
+          if(diff!=null && diff<=windowDays && diff<bestDiff){ best=r; bestDiff=diff; }
+        });
+        if(best) used[best.id]=true;
+        return best;
+      }
+      function groupItems(name){
+        for(var i=0;i<SCHEDULE.length;i++) if(SCHEDULE[i].group===name) return SCHEDULE[i].items;
+        return [];
+      }
+      groupItems('狂犬疫苗').forEach(function(item){
+        var rec=match(function(r){ return r.type==='疫苗' && ((r.title||'').indexOf('狂犬')>=0); }, item.date, 45);
+        if(rec) findings.push({ kind:'confirm', key:'rabies-'+item.date, shotDate:rec.date, confirmable:true,
+          title:'狂犬疫苗 · '+item.label,
+          detail:'健康记录里有这一条：'+rec.date+'「'+(rec.title||rec.note||'疫苗')+'」。不过打针时才 4 周半，常规狂犬接种在 12 周龄以后——这针算不算数、什么时候加强，去了医院当面问兽医，别自己推算。问完点下面「请兽医确认」，兽医点头这项就标成已确认，还能开一张免疫证。' });
+        else findings.push({ kind:'missing', key:'rabies-'+item.date, shotDate:item.date, confirmable:true,
+          title:'狂犬疫苗 · '+item.label,
+          detail:'时间表上写着 '+item.date+' 打了这一针，但健康记录里没找到这一条。下次去医院带上免疫本，让兽医对着本子核对；兽医确认了，就点下面「请兽医确认」把这一项落实。' });
+      });
+      var coreNext=false;
+      groupItems('核心疫苗').forEach(function(item){
+        if(item.status==='vet'){
+          findings.push({ kind:'confirm', key:'core-vet-'+item.date, shotDate:item.date, confirmable:true,
+            title:'核心疫苗 · '+item.label,
+            detail:item.date+'，'+(item.note||'由兽医评估')+'。这一项本来就没有固定答案，听兽医的；评估完点下面「请兽医确认」把结论落实。' });
+          return;
+        }
+        var rec=match(function(r){ return r.type==='疫苗' && (r.title||'').indexOf('狂犬')<0; }, item.date, 21);
+        if(rec) findings.push({ kind:'done', key:'core-'+item.date, shotDate:rec.date, confirmable:true,
+          title:'核心疫苗 · '+item.label,
+          detail:'健康记录里有：'+rec.date+'「'+(rec.title||rec.note||'疫苗')+'」，和计划对上了。去医院时让兽医再点下面「请兽医确认」，这一针就正式落实、还能开免疫证。' });
+        else if(item.date<today) findings.push({ kind:'missing', key:'core-'+item.date, shotDate:item.date, confirmable:true,
+          title:'核心疫苗 · '+item.label,
+          detail:'计划是 '+item.date+'，日子已经过了，健康记录里却没找到这一针。可能打了没记，也可能还没打——去医院时先问兽医，别直接补打；确认打过了就点下面「请兽医确认」。' });
+        else if(!coreNext){
+          coreNext=true;
+          var inDays=daysBetween(today, item.date);
+          findings.push({ kind:'next', key:'core-'+item.date, shotDate:null, confirmable:false,
+            title:'核心疫苗 · '+item.label,
+            detail:item.date+(inDays===0?'，就是今天':'，还有 '+inDays+' 天')+'。这是笨蛋接下来要打的针，提前跟医院约好时间。打完回来，让兽医确认这一项。' });
+        }
+      });
+      var dewormNext=false;
+      groupItems('驱虫').forEach(function(item){
+        var rec=match(function(r){ return r.type==='驱虫'; }, item.date, 7);
+        if(rec) findings.push({ kind:'done', key:'deworm-'+item.date, shotDate:rec.date, confirmable:true,
+          title:'驱虫 · '+item.label,
+          detail:'健康记录里有：'+rec.date+'「'+(rec.title||rec.note||'驱虫')+'」，和计划对上了。让兽医点下面「请兽医确认」就能落实这一项。' });
+        else if(item.date<today) findings.push({ kind:'missing', key:'deworm-'+item.date, shotDate:item.date, confirmable:true,
+          title:'驱虫 · '+item.label+'（原定 '+item.date+'）',
+          detail:'健康记录里没找到这一次。驱虫漏了不用慌，但别自己定补做时间——下次去医院让兽医看体重和月龄后再定；补做完点下面「请兽医确认」落实。' });
+        else if(!dewormNext){
+          dewormNext=true;
+          var inDays2=daysBetween(today, item.date);
+          findings.push({ kind:'next', key:'deworm-'+item.date, shotDate:null, confirmable:false,
+            title:'驱虫 · '+item.label,
+            detail:item.date+(inDays2===0?'，就是今天':'，还有 '+inDays2+' 天')+'。做完回来让兽医确认这一项。' });
+        }
+      });
+      return findings;
+    }
+    var VET_BADGE={ done:['对上了',''], confirm:['要兽医确认','orange'], missing:['没找到记录','red'], next:['下一项','grey'] };
+    function renderVet(){
+      var records=DB.health.filter(function(r){ return r.dog==='bendan'; });
+      var planRecs=records.filter(isPlanRecord);
+      var findings=buildVetFindings();
+      var html='';
+      if(planRecs.length) html+='<p class="note">先说清楚：健康记录里有 '+planRecs.length+' 条是计划提醒（'+planRecs.map(function(r){ return '「'+esc(r.title||r.note||'')+'」'; }).join('、')+'），那是提醒下次要做什么的，不算已经做过，兽医没有拿它们对「已完成」。</p>';
+      if(!records.length) html+='<p class="note">健康记录里还没有笨蛋的记录，兽医暂时核对不出已经做过的，只能照时间表往下看。真去打了针、做了驱虫，回来记一条，下次核对就能对上了。</p>';
+      html+=findings.map(function(f){
+        var conf=DB.vetConf[f.key];
+        var badge=conf?'<span class="badge">兽医已确认</span>':'<span class="badge '+VET_BADGE[f.kind][1]+'">'+VET_BADGE[f.kind][0]+'</span>';
+        var btn='';
+        if(conf) btn='<div class="row-btns" style="margin-top:8px"><span class="note" style="margin:0">兽医已于 '+esc(conf.confirmedDate)+' 确认这一项，免疫证在下面。</span><button class="btn ghost small" type="button" data-vetun="'+f.key+'">取消确认</button></div>';
+        else if(f.confirmable) btn='<div class="row-btns" style="margin-top:8px"><button class="btn small" type="button" data-vetok="'+f.key+'">请兽医确认</button></div>';
+        return '<div class="vet-item"><div class="grow"><div class="lb">'+esc(f.title)+'</div><div class="dt">'+esc(f.detail)+'</div>'+btn+'</div>'+badge+'</div>';
+      }).join('');
+      $('vetList').innerHTML=html;
+      var ok=document.querySelectorAll('[data-vetok]'), un=document.querySelectorAll('[data-vetun]'), i;
+      for(i=0;i<ok.length;i++) ok[i].addEventListener('click', function(){
+        var key=this.getAttribute('data-vetok'), f=null;
+        findings.forEach(function(x){ if(x.key===key) f=x; });
+        if(!f) return;
+        DB.vetConf[key]={ itemKey:key, itemTitle:f.title, dogName:DB.profiles.bendan.name, shotDate:f.shotDate, confirmedDate:todayStr() };
+        save(); renderVet(); renderCerts(); say('兽医确认好啦，免疫证开出来了。');
+      });
+      for(i=0;i<un.length;i++) un[i].addEventListener('click', function(){
+        delete DB.vetConf[this.getAttribute('data-vetun')];
+        save(); renderVet(); renderCerts();
+      });
+    }
+    /* ---------- 免疫证（数据就是兽医确认记录本身，能存成图片带走） ---------- */
+    function renderCerts(){
+      var confs=Object.keys(DB.vetConf).map(function(k){ return DB.vetConf[k]; });
+      if(!confs.length){
+        $('certList').innerHTML='<p class="note">还没有证。上面核对卡里哪一项打完了、兽医确认了，这里就给它开一张免疫证，狗名、打的什么针、哪天打的、兽医哪天确认的都写在证上，能存成图片。</p>';
+        return;
+      }
+      $('certList').innerHTML=confs.map(function(c){
+        return '<div class="cert"><div class="cert-head"><span class="cross"><i class="v"></i><i class="h"></i></span>'
+          +'<span class="cert-title">宠物免疫证</span><span class="stamp">兽医已确认</span></div>'
+          +'<dl><dt>狗狗</dt><dd>'+esc(c.dogName||'小狗')+'</dd>'
+          +'<dt>免疫项目</dt><dd>'+esc(c.itemTitle)+'</dd>'
+          +'<dt>注射日期</dt><dd>'+esc(c.shotDate||'—')+'</dd>'
+          +'<dt>确认兽医</dt><dd>宠物医院兽医</dd>'
+          +'<dt>确认日期</dt><dd>'+esc(c.confirmedDate)+'</dd></dl>'
+          +'<div class="row-btns"><button class="btn small" type="button" data-cert="'+esc(c.itemKey)+'">保存图片</button></div></div>';
+      }).join('');
+      var bs=document.querySelectorAll('[data-cert]');
+      for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){
+        var c=DB.vetConf[this.getAttribute('data-cert')];
+        if(c) saveCertImage(c);
+      });
+    }
+    function saveCertImage(c){
+      var canvas=document.createElement('canvas'); canvas.width=1080; canvas.height=680;
+      var ctx=canvas.getContext('2d'); if(!ctx) return;
+      ctx.fillStyle='#fffdf4'; ctx.fillRect(0,0,1080,680);
+      ctx.strokeStyle='#8a5a33'; ctx.lineWidth=6; ctx.strokeRect(24,24,1032,632);
+      ctx.lineWidth=2; ctx.strokeRect(44,44,992,592);
+      ctx.fillStyle='#c0392b'; ctx.fillRect(120,92,26,78); ctx.fillRect(94,118,78,26);
+      ctx.fillStyle='#3d2b1a'; ctx.font="900 64px 'Noto Serif SC','Songti SC',serif"; ctx.textAlign='center';
+      ctx.fillText('宠物免疫证',540,152);
+      ctx.font='28px sans-serif'; ctx.fillStyle='#7d6a4f';
+      ctx.fillText('宠物医院 · 兽医确认',540,202);
+      var rows=[['狗狗',c.dogName||'小狗'],['免疫项目',c.itemTitle],['注射日期',c.shotDate||'—'],['确认兽医','宠物医院兽医'],['确认日期',c.confirmedDate]];
+      ctx.textAlign='left';
+      rows.forEach(function(row,i){
+        var y=292+i*62;
+        ctx.font='30px sans-serif'; ctx.fillStyle='#7d6a4f'; ctx.fillText(row[0],150,y);
+        ctx.font='600 32px sans-serif'; ctx.fillStyle='#3d2b1a'; ctx.fillText(row[1],330,y);
+        ctx.strokeStyle='rgba(146,110,64,0.3)'; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(150,y+16); ctx.lineTo(930,y+16); ctx.stroke();
+      });
+      ctx.save(); ctx.translate(872,536); ctx.rotate(-0.22);
+      ctx.strokeStyle='rgba(192,57,43,0.85)'; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.arc(0,0,80,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle='rgba(192,57,43,0.9)'; ctx.font='bold 30px sans-serif'; ctx.textAlign='center';
+      ctx.fillText('兽医',0,-8); ctx.fillText('已确认',0,32);
+      ctx.restore();
+      if(canvas.toBlob){
+        canvas.toBlob(function(blob){
+          if(!blob) return;
+          var url=URL.createObjectURL(blob), a=document.createElement('a');
+          a.href=url; a.download='免疫证-'+(c.dogName||'小狗')+'-'+c.itemTitle+'.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+        }, 'image/png');
+      }
+    }
+    function renderHealthAll(){ renderHealth(); renderSchedule(); renderVet(); renderCerts(); }
 
     /* ================= 设置：版本 / 导入导出 ================= */
-    var EMBED_VER={ version:'v1.4.0', notes:'天气改成自动定位当地：打开先用浏览器 GPS 定位，按所在经纬度取当地天气并在角标显示城市名；拒绝定位或拿不到位置时按 IP 估算城市；都失败才回退默认石狮。天气数据按定位坐标从 Open-Meteo 取（全球可用、时区跟随当地），定位在石狮附近时仍用中国天气网石狮站实况交叉核对。角标新增 📍 按钮可重新定位，语音播报改说当地城市。其余不变：同步原版小院 v83 的建模对齐、天气每 5 分钟整页自动刷新、日记/成长/健康存 localStorage，收音机/电视浏览器直连公开接口。' };
+    var EMBED_VER={ version:'v1.5.0', notes:'按检查出的全部差距对齐原版 v83：手势改回单指拖动旋转、双指拖动平移、双指捏合缩放（圆盘和俯仰滑杆保留）；全屏改 iPhone 优先的 CSS 方案，加明确的退出全屏按钮；狗补齐连叫几声、哼唧、奶叫、钓鱼、钓一条鱼、打滚、跳高高、躺沙发看电视、边看电视边吃零食、变小、变大，小华补招手、说话、跳舞、喝茶（和说话分开）、历历，新增「一起」娱乐面板（一起玩 + 撒三种鱼饵 + 鱼缸放生）；东边栅栏外补宠物医院（门前石子路、名牌、兽医，点医院/兽医去健康页），健康页补疫苗和驱虫时间表、兽医核对卡（可请兽医确认）、免疫证（可存图片）；鱼塘改成双击可挪、围栏随塘位重建；狗睡觉有 Zzz 气泡、没事自己在院里走动，小华待机时偶尔招手；渲染换成 sRGB 输出 + ACES 电影色调，光照对齐原版（半球光 0.85、太阳光 1.9、补光 0.35、曝光 1.12）；日记加心情和照片、标题必填；成长加备注、折叠表单、累计增重；健康加「看病」类型、标题、记录可改；档案加照片、性别、备注，笨蛋生日改正为原版的 2026-11-04；收音机加歌单入口（推荐歌单 + 我的歌单），电视加亮度调节和开关指示灯、关机黑屏；设置加显示设置（名牌、隐藏场景）和每种音效单独音量/静音。保留 v1.4.0 的自动定位当地天气、导出导入、localStorage 数据和已保存的家具位置。' };
     function checkVersion(){
       $('verNow').textContent='检查中…';
-      fetch('data:application/json;base64,eyJub3RlcyI6IuWkqeawlOaUueaIkOiHquWKqOWumuS9jeW9k+WcsO+8muaJk+W8gOWFiOeUqOa1j+iniOWZqCBHUFMg5a6a5L2N77yM5oyJ5omA5Zyo57uP57qs5bqm5Y+W5b2T5Zyw5aSp5rCU5bm25Zyo6KeS5qCH5pi+56S65Z+O5biC5ZCN77yb5ouS57ud5a6a5L2N5oiW5ou/5LiN5Yiw5L2N572u5pe25oyJIElQIOS8sOeul+WfjuW4gu+8m+mDveWksei0peaJjeWbnumAgOm7mOiupOefs+eLru+8jOiwgeaJk+W8gOeci+eahOmDveaYr+iHquW3seW9k+WcsOeahOWkqeawlOOAguWkqeawlOaVsOaNruaMieWumuS9jeWdkOagh+S7jiBPcGVuLU1ldGVvIOWPlu+8iOWFqOeQg+WPr+eUqOOAgeaXtuWMuui3n+maj+W9k+WcsO+8ie+8jOWumuS9jeWcqOefs+eLrumZhOi/keaXtuS7jeeUqOS4reWbveWkqeawlOe9keefs+eLruerme+8iDEwMTIzMDUxMO+8ieWunuWGteS6pOWPieaguOWvue+8jOS4i+ayoeS4i+mbqOS4jeS4gOiHtOS7peWunuWGteS4uuWHhuOAguinkuagh+aWsOWiniDwn5ONIOaMiemSruWPr+mHjeaWsOWumuS9je+8jOivremfs+aSreaKpeaUueivtOW9k+WcsOWfjuW4gu+8m+avjyA1IOWIhumSn+aVtOmhteiHquWKqOWIt+aWsO+8iOS9jee9ruS4jeWPmOOAgeWPqumHjeWPluWkqeawlO+8ieOAguWFtuS9meS/neaMgSB2MS4zLjDvvJrlkIzmraXljp/niYjlsI/pmaIgdjgzIOeahOW7uuaooeWvuem9kO+8iOS4pOWPqueLl+OAgeWwj+WNjuOAgeWwj+Wxi+OAgeWIq+WiheOAgeeLl+Wxi+OAgeaXpeiusOahjOOAgei6q+mrmOadhuOAgeWco+ivnuagkeOAgembquS6uuOAgemxvOWhmOWSjOmSk+mxvOWPsOOAgeezluaenOadoee6ueWbtOagj+OAgeeUteinhuWimSvnlLXop4bmn5zjgIHlj4zkurrmspnlj5HjgIHkuq3lrZDjgIHpmaLlrZDlrrblhbfjgIHojLblh6DlpZfoo4XjgIHmoJHlkozngYzmnKjvvIzlvaLnirbmr5TkvovpopzoibLkvY3nva7nhafljp/niYjvvJvpu5jorqTplZzlpLTlm57ljp/niYjlvIDlnLrop4bop5LvvInvvJvmjJbmjpjmnLrmlbTlpZfliKDpmaTvvIjnjqnlhbflnKjljZXni6znmoTnjqnlhbfnqbrpl7TvvIzpnZnmgIHniYjot7PkuI3ov4fljrvvvIzorr7nva7ph4zlpoLlrp7or7TmmI7vvInvvJvml6XorrAv5oiQ6ZW/L+WBpeW6t+S7jeWtmCBsb2NhbFN0b3JhZ2XvvIzmlLbpn7PmnLov55S16KeG5LuN5piv5rWP6KeI5Zmo55u06L+e5YWs5byA5o6l5Y+j44CCIiwicmVwbyI6Imxvb3BndmMvZG9nLWNvdXJ0eWFyZCIsInZlcnNpb24iOiJ2MS40LjAifQ==', { cache:'no-store' })
+      fetch('data:application/json;base64,eyJub3RlcyI6IuaMieajgOafpeWHuueahOWFqOmDqOW3rui3neWvuem9kOWOn+eJiCB2ODPvvJrmiYvlir/mlLnlm57ljZXmjIfmi5bliqjml4vovazjgIHlj4zmjIfmi5bliqjlubPnp7vjgIHlj4zmjIfmjY/lkIjnvKnmlL7vvIjlnIbnm5jlkozkv6/ku7Dmu5HmnYbkv53nlZnvvInvvJvlhajlsY/mlLkgaVBob25lIOS8mOWFiOeahCBDU1Mg5pa55qGI77yM5Yqg5piO56Gu55qE6YCA5Ye65YWo5bGP5oyJ6ZKu77yb54uX6KGl6b2Q6L+e5Y+r5Yeg5aOw44CB5ZO85ZSn44CB5aW25Y+r44CB6ZKT6bG844CB6ZKT5LiA5p2h6bG844CB5omT5rua44CB6Lez6auY6auY44CB6Lq65rKZ5Y+R55yL55S16KeG44CB6L6555yL55S16KeG6L655ZCD6Zu26aOf44CB5Y+Y5bCP44CB5Y+Y5aSn77yM5bCP5Y2O6KGl5oub5omL44CB6K+06K+d44CB6Lez6Iie44CB5Zad6Iy277yI5ZKM6K+06K+d5YiG5byA77yJ44CB5Y6G5Y6G77yM5paw5aKe44CM5LiA6LW344CN5aix5LmQ6Z2i5p2/77yI5LiA6LW3546pICsg5pKS5LiJ56eN6bG86aW1ICsg6bG857y45pS+55Sf77yJ77yb5Lic6L655qCF5qCP5aSW6KGl5a6g54mp5Yy76Zmi77yI6Zeo5YmN55+z5a2Q6Lev44CB5ZCN54mM44CB5YW95Yy777yM54K55Yy76ZmiL+WFveWMu+WOu+WBpeW6t+mhte+8ie+8jOWBpeW6t+mhteihpeeWq+iLl+WSjOmpseiZq+aXtumXtOihqOOAgeWFveWMu+aguOWvueWNoe+8iOWPr+ivt+WFveWMu+ehruiupO+8ieOAgeWFjeeWq+ivge+8iOWPr+WtmOWbvueJh++8ie+8m+mxvOWhmOaUueaIkOWPjOWHu+WPr+aMquOAgeWbtOagj+maj+WhmOS9jemHjeW7uu+8m+eLl+edoeinieaciSBaenog5rCU5rOh44CB5rKh5LqL6Ieq5bex5Zyo6Zmi6YeM6LWw5Yqo77yM5bCP5Y2O5b6F5py65pe25YG25bCU5oub5omL77yb5riy5p+T5o2i5oiQIHNSR0Ig6L6T5Ye6ICsgQUNFUyDnlLXlvbHoibLosIPvvIzlhYnnhaflr7npvZDljp/niYjvvIjljYrnkIPlhYkgMC44NeOAgeWkqumYs+WFiSAxLjnjgIHooaXlhYkgMC4zNeOAgeabneWFiSAxLjEy77yJ77yb5pel6K6w5Yqg5b+D5oOF5ZKM54Wn54mH44CB5qCH6aKY5b+F5aGr77yb5oiQ6ZW/5Yqg5aSH5rOo44CB5oqY5Y+g6KGo5Y2V44CB57Sv6K6h5aKe6YeN77yb5YGl5bq35Yqg44CM55yL55eF44CN57G75Z6L44CB5qCH6aKY44CB6K6w5b2V5Y+v5pS577yb5qGj5qGI5Yqg54Wn54mH44CB5oCn5Yir44CB5aSH5rOo77yM56yo6JuL55Sf5pel5pS55q2j5Li65Y6f54mI55qEIDIwMjYtMTEtMDTvvJvmlLbpn7PmnLrliqDmrYzljZXlhaXlj6PvvIjmjqjojZDmrYzljZUgKyDmiJHnmoTmrYzljZXvvInvvIznlLXop4bliqDkuq7luqbosIPoioLlkozlvIDlhbPmjIfnpLrnga/jgIHlhbPmnLrpu5HlsY/vvJvorr7nva7liqDmmL7npLrorr7nva7vvIjlkI3niYzjgIHpmpDol4/lnLrmma/vvInlkozmr4/np43pn7PmlYjljZXni6zpn7Pph48v6Z2Z6Z+z44CC5L+d55WZIHYxLjQuMCDnmoToh6rliqjlrprkvY3lvZPlnLDlpKnmsJTjgIHlr7zlh7rlr7zlhaXjgIFsb2NhbFN0b3JhZ2Ug5pWw5o2u5ZKM5bey5L+d5a2Y55qE5a625YW35L2N572u44CCIiwicmVwbyI6Imxvb3BndmMvZG9nLWNvdXJ0eWFyZCIsInZlcnNpb24iOiJ2MS41LjAifQ==', { cache:'no-store' })
         .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
         .then(function(v){
           $('verNow').textContent=(v.version||EMBED_VER.version)+'（来自 version.json）';
@@ -1028,7 +1588,8 @@
         try{
           var d=JSON.parse(rd.result);
           if(!d.profiles||!d.diary||!d.growth||!d.health) throw new Error('格式不对');
-          DB=d; if(!DB.settings) DB.settings={ weather:true }; save(); renderSlides(); setTab(curTab); renderDiary(); renderGrowth(); renderHealth(); if(window.applyWxVisibility) window.applyWxVisibility();
+          DB=d; if(!DB.settings) DB.settings={ weather:true, tags:true, sceneHidden:false, sfx:defaultSfx() }; if(!DB.settings.sfx) DB.settings.sfx=defaultSfx(); if(!DB.vetConf) DB.vetConf={}; if(!DB.favs) DB.favs=[];
+          save(); renderSlides(); setTab(curTab); renderDiary(); renderGrowth(); renderHealthAll(); renderSfxSettings(); syncSettingsUI(); if(window.applyWxVisibility) window.applyWxVisibility(); if(window.applyTagsVisibility) window.applyTagsVisibility(); if(window.setSceneHidden) window.setSceneHidden(!!DB.settings.sceneHidden, true);
           $('dataMsg').textContent='导入成功，数据已恢复。';
         }catch(e){ $('dataMsg').textContent='导入失败：这个文件不是小院的数据备份。'; }
       };
@@ -1036,12 +1597,47 @@
     });
     $('btnWipe').addEventListener('click', function(){
       if(this.getAttribute('data-arm')!=='1'){ this.setAttribute('data-arm','1'); this.textContent='再点一次确认清空'; return; }
-      DB=defaultData(); save(); renderSlides(); setTab('bendan'); renderDiary(); renderGrowth(); renderHealth(); if(window.applyWxVisibility) window.applyWxVisibility();
+      DB=defaultData(); save(); renderSlides(); setTab('bendan'); renderDiary(); renderGrowth(); renderHealthAll(); renderSfxSettings(); syncSettingsUI(); resetDiaryForm(); resetHealthForm(); if(window.applyWxVisibility) window.applyWxVisibility(); if(window.applyTagsVisibility) window.applyTagsVisibility(); if(window.setSceneHidden) window.setSceneHidden(false, true);
       this.removeAttribute('data-arm'); this.textContent='清空全部数据';
       $('dataMsg').textContent='已清空，恢复到初始状态。';
     });
 
-    renderSlides(); setTab('bendan'); renderDiary(); renderGrowth(); renderHealth();
+    /* ================= 设置：显示（名牌/场景）+ 音效分类音量 ================= */
+    function renderSfxSettings(){
+      var cats=[['bark','叫声'],['eat','吃食'],['music','音乐'],['act','动作音效']];
+      $('sfxSettings').innerHTML=cats.map(function(c){
+        var s=DB.settings.sfx[c[0]]||{ v:85, m:false };
+        return '<div class="sfx-row"><span class="nm">'+c[1]+'</span>'
+          +'<input type="range" min="0" max="100" value="'+s.v+'" data-sfxv="'+c[0]+'" aria-label="'+c[1]+'音量" />'
+          +'<button type="button" data-sfxm="'+c[0]+'" class="'+(s.m?'off':'')+'">'+(s.m?'已静音':'静音')+'</button></div>';
+      }).join('');
+      var vs=document.querySelectorAll('[data-sfxv]'), ms=document.querySelectorAll('[data-sfxm]'), i;
+      for(i=0;i<vs.length;i++) vs[i].addEventListener('input', function(){
+        var s=DB.settings.sfx[this.getAttribute('data-sfxv')];
+        if(s){ s.v=parseInt(this.value,10); save(); }
+      });
+      for(i=0;i<ms.length;i++) ms[i].addEventListener('click', function(){
+        var s=DB.settings.sfx[this.getAttribute('data-sfxm')];
+        if(s){ s.m=!s.m; save(); renderSfxSettings(); }
+      });
+    }
+    function syncSettingsUI(){
+      var tg=$('tagsToggle');
+      if(tg) tg.textContent='名牌：'+(DB.settings.tags===false?'隐藏':'显示');
+      var st=$('sceneToggle');
+      if(st) st.textContent=DB.settings.sceneHidden?'显示场景':'隐藏场景';
+    }
+    $('tagsToggle').addEventListener('click', function(){
+      DB.settings.tags = DB.settings.tags===false ? true : false;
+      save(); syncSettingsUI();
+      if(window.applyTagsVisibility) window.applyTagsVisibility();
+    });
+    $('sceneToggle').addEventListener('click', function(){
+      if(window.setSceneHidden) window.setSceneHidden(!DB.settings.sceneHidden);
+    });
+    window.syncSettingsUI=syncSettingsUI;
+
+    renderSlides(); setTab('bendan'); renderDiary(); renderGrowth(); renderHealthAll(); renderFunPane(); renderSfxSettings(); syncSettingsUI();
     </script>
     <script>
     'use strict';
@@ -1059,6 +1655,8 @@
     var snowPts=null, rainPts=null, rainLevel=0, lampLights=[], lampHeadMat=null, starMat=null, cloudMatDyn=null, nightGroup=null;
     var clouds=[], seaFoams=[], teaSteam=[];
     var pondPos=new THREE.Vector3(2.0,0,-12.4);
+    var HOSP_POS=new THREE.Vector3(9.6,0,1.95);
+    var HOSP_ANGLE=Math.atan2(HOSP_POS.z, HOSP_POS.x);
     var POND_SCALE=4.1, POND_ANGLE=Math.atan2(pondPos.z, pondPos.x);
     var clock=new THREE.Clock();
     var fogBaseNear=24, fogBaseFar=62;
@@ -1066,7 +1664,11 @@
     var hemiLight=null, sunLight=null, fillLight=null;
 
     function std(color, rough){
-      return new THREE.MeshStandardMaterial({ color:color, roughness:rough==null?0.9:rough, metalness:0 });
+      var m=new THREE.MeshStandardMaterial({ color:color, roughness:rough==null?0.9:rough, metalness:0 });
+      /* 颜色按 sRGB 写、渲染走线性管线（和原版 three 新版一致）：先把色值转成线性，
+         最后由渲染器 sRGB 输出 + ACES 色调映射还原，不发白不过曝 */
+      if(m.color && m.color.convertSRGBToLinear) m.color.convertSRGBToLinear();
+      return m;
     }
     function M(geo, material, parent){
       var m=new THREE.Mesh(geo, material);
@@ -1074,7 +1676,7 @@
       if(parent) parent.add(m);
       return m;
     }
-    function srg(tex){ return tex; } /* r128 线性直出：颜色按原版色值直接显示，不做 sRGB 二次提亮 */
+    function srg(tex){ if(tex) tex.encoding=THREE.sRGBEncoding; return tex; } /* 画布纹理按 sRGB 解码，和原版 colorSpace=SRGB 一致 */
     /* r128 没有 CapsuleGeometry：用圆柱+两颗半球拼一根胶囊，外形和原版一致 */
     function capsule(r, len, material){
       var g=new THREE.Group();
@@ -1559,7 +2161,7 @@
         var seam=M(new THREE.BoxGeometry(0.012,0.24,0.006), std('#1d1f22',0.6), g);
         seam.position.set(sx,0.22,0.283); seam.castShadow=false;
       });
-      return { group:g, canvas:canvas, ctx:canvas.getContext('2d'), tex:tex, screenMat:screenMat };
+      return { group:g, canvas:canvas, ctx:canvas.getContext('2d'), tex:tex, screenMat:screenMat, lamp:lamp };
     }
 
     /* ---------- 室内电视（原版：精装电视柜 + 小摆钟 + 遥控器 + 细边框电视 + 天线） ---------- */
@@ -1820,6 +2422,127 @@
       var roomLight=new THREE.PointLight(0xffc37a, 0.85, 7);
       roomLight.position.set(0.3,1.95,0.3); g.add(roomLight);
       return g;
+    }
+
+    /* ---------- 宠物医院（栅栏外东侧：两层小楼 + 坡屋顶盖雪 + 发光红十字 + 玻璃双门 + 宠物医院招牌） ---------- */
+    function drawHospitalSign(canvas){
+      canvas.width=512; canvas.height=128;
+      var ctx=canvas.getContext('2d'); if(!ctx) return;
+      ctx.fillStyle='#fdfbf5'; ctx.fillRect(0,0,512,128);
+      ctx.fillStyle='#c0392b';
+      ctx.fillRect(52,34,20,60); ctx.fillRect(32,54,60,20);
+      ctx.font="bold 56px 'PingFang SC','Microsoft YaHei',sans-serif";
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#3d2b1a';
+      ctx.fillText('宠物医院', 292, 68);
+    }
+    function buildHospital(){
+      var g=new THREE.Group();
+      var wallMat=std('#fbfbf7',0.6), glassMat=std('#bfe0ee',0.2);
+      var litGlassMat=new THREE.MeshStandardMaterial({ color:'#ffd98a', roughness:0.3, emissive:'#ffca66', emissiveIntensity:0.4 });
+      if(litGlassMat.color.convertSRGBToLinear) litGlassMat.color.convertSRGBToLinear();
+      var redMat=std('#c0392b',0.5);
+      var slab=M(new THREE.BoxGeometry(2.6,0.14,2.35), std('#ddd5c2',0.95), g); slab.position.y=0.07;
+      var step=M(new THREE.BoxGeometry(1.3,0.07,0.3), std('#cfc4ab',0.95), g); step.position.set(0,0.035,1.32); step.castShadow=false;
+      var floor1=M(new THREE.BoxGeometry(2.3,1.05,1.7), wallMat, g); floor1.position.y=0.665;
+      var band=M(new THREE.BoxGeometry(2.42,0.1,1.82), std('#e8e2d2',0.7), g); band.position.y=1.24;
+      var floor2=M(new THREE.BoxGeometry(2.05,0.85,1.5), wallMat, g); floor2.position.y=1.715;
+      var tri=new THREE.Shape();
+      tri.moveTo(-1.22,0); tri.lineTo(1.22,0); tri.lineTo(0,0.8); tri.closePath();
+      var roof=M(new THREE.ExtrudeGeometry(tri,{ depth:1.78, bevelEnabled:false }), std('#4e8a96',0.75), g);
+      roof.position.set(0,2.14,-0.89);
+      var snowTri=new THREE.Shape();
+      snowTri.moveTo(-1.26,0); snowTri.lineTo(1.26,0); snowTri.lineTo(0,0.83); snowTri.closePath();
+      var snowRoof=M(new THREE.ExtrudeGeometry(snowTri,{ depth:1.84, bevelEnabled:false }), std('#f4f8fc',0.85), g);
+      snowRoof.position.set(0,2.16,-0.92); snowRoof.castShadow=false;
+      var pole=M(new THREE.CylinderGeometry(0.03,0.03,0.5,8), std('#8a8f94',0.5), g); pole.position.set(0,3.15,0.25); pole.castShadow=false;
+      var glowCrossMat=new THREE.MeshStandardMaterial({ color:'#e74c3c', roughness:0.4, emissive:'#c0392b', emissiveIntensity:0.55 });
+      var crossV=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.4,0.06), glowCrossMat); crossV.position.set(0,3.55,0.25); g.add(crossV);
+      var crossH=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.11,0.06), glowCrossMat); crossH.position.set(0,3.55,0.25); g.add(crossH);
+      var disc=M(new THREE.CylinderGeometry(0.27,0.27,0.04,24), std('#ffffff',0.5), g);
+      disc.rotation.x=Math.PI/2; disc.position.set(0,2.52,0.9); disc.castShadow=false;
+      var dcV=M(new THREE.BoxGeometry(0.09,0.32,0.03), redMat, g); dcV.position.set(0,2.52,0.93); dcV.castShadow=false;
+      var dcH=M(new THREE.BoxGeometry(0.32,0.09,0.03), redMat, g); dcH.position.set(0,2.52,0.93); dcH.castShadow=false;
+      var signCanvas=document.createElement('canvas'); drawHospitalSign(signCanvas);
+      var signTex=srg(new THREE.CanvasTexture(signCanvas));
+      var signMats=[std('#e8e2d2',0.7),std('#e8e2d2',0.7),std('#e8e2d2',0.7),std('#e8e2d2',0.7), new THREE.MeshStandardMaterial({ map:signTex, roughness:0.6 }), std('#e8e2d2',0.7)];
+      var sign=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.46,0.06), signMats);
+      sign.position.set(0,1.24,0.94); g.add(sign);
+      /* 玻璃双开门 + 门框 + 雨棚 */
+      var frameM=M(new THREE.BoxGeometry(1.14,1.06,0.06), std('#7a8894',0.5), g); frameM.position.set(0,0.67,0.86); frameM.castShadow=false;
+      [-0.26,0.26].forEach(function(dx){
+        var door=M(new THREE.BoxGeometry(0.5,1.0,0.04), glassMat, g); door.position.set(dx,0.67,0.9); door.castShadow=false;
+        var handle=M(new THREE.CylinderGeometry(0.015,0.015,0.22,8), std('#d9b45c',0.35), g);
+        handle.position.set(dx>0?0.05:-0.05,0.67,0.94); handle.castShadow=false;
+      });
+      var canopy=M(new THREE.BoxGeometry(1.5,0.05,0.55), std('#4e8a96',0.75), g); canopy.position.set(0,1.32,1.05);
+      var canopySnow=M(new THREE.BoxGeometry(1.54,0.04,0.59), std('#f4f8fc',0.85), g); canopySnow.position.set(0,1.37,1.05); canopySnow.castShadow=false;
+      /* 窗户：一层两侧、二层三扇（中间一扇亮着暖光） */
+      function hospWin(x,y,z,ry,w,h,lit){
+        var fr=M(new THREE.BoxGeometry(w+0.08,h+0.08,0.05), std('#fffdf4',0.7), g);
+        fr.position.set(x,y,z); fr.rotation.y=ry; fr.castShadow=false;
+        var pa=M(new THREE.BoxGeometry(w,h,0.06), lit?litGlassMat:glassMat, g);
+        pa.position.set(x,y,z); pa.rotation.y=ry; pa.castShadow=false;
+      }
+      hospWin(-0.78,0.72,0.86,0,0.5,0.55,false);
+      hospWin(0.78,0.72,0.86,0,0.5,0.55,false);
+      hospWin(-0.62,1.75,0.76,0,0.42,0.48,false);
+      hospWin(0,1.75,0.76,0,0.42,0.48,true);
+      hospWin(0.62,1.75,0.76,0,0.42,0.48,false);
+      hospWin(1.16,0.72,0,Math.PI/2,0.5,0.55,false);
+      hospWin(-1.16,1.75,0,Math.PI/2,0.4,0.42,false);
+      /* 门口花箱 + 长椅 */
+      [-0.95,0.95].forEach(function(fx){
+        var box=M(new THREE.BoxGeometry(0.44,0.2,0.24), std('#8a5a33',0.85), g); box.position.set(fx,0.24,1.05);
+        var bush=M(new THREE.SphereGeometry(0.15,10,8), std('#4f7a3d',0.95), g); bush.position.set(fx,0.44,1.05); bush.castShadow=false;
+        var fl=M(new THREE.SphereGeometry(0.04,8,6), std('#e77fa2',0.7), g); fl.position.set(fx+0.08,0.55,1.08); fl.castShadow=false;
+      });
+      var bench=M(new THREE.BoxGeometry(0.8,0.06,0.28), std('#8a5a33',0.85), g); bench.position.set(0.95,0.32,1.15); bench.castShadow=false;
+      [-0.3,0.3].forEach(function(bx){
+        var bleg=M(new THREE.BoxGeometry(0.05,0.3,0.24), std('#6e4a29',0.85), g); bleg.position.set(0.95+bx,0.15,1.15); bleg.castShadow=false;
+      });
+      return g;
+    }
+    /* ---------- 兽医（站在宠物医院门口：白大褂 + 听诊器 + 病历夹） ---------- */
+    function buildVet(){
+      var g=new THREE.Group();
+      var skin=std('#eebd93',0.7), coat=std('#f7f5ef',0.7), pants=std('#4a5560',0.9), shoe=std('#3a2e22',0.8), hairMat=std('#33302c',0.95);
+      [-1,1].forEach(function(s){
+        var leg=capsule(0.07,0.4, pants); leg.position.set(s*0.1,0.32,0); g.add(leg);
+        var foot=M(new THREE.BoxGeometry(0.12,0.06,0.24), shoe, g); foot.position.set(s*0.1,0.03,0.04);
+      });
+      var torso=capsule(0.2,0.42, coat); torso.scale.set(1.12,1,0.8); torso.position.y=0.95; g.add(torso);
+      var innerShirt=M(new THREE.BoxGeometry(0.16,0.3,0.02), std('#7fa3b8',0.8), g); innerShirt.position.set(0,1.05,0.155); innerShirt.castShadow=false;
+      var crossBadge=M(new THREE.BoxGeometry(0.05,0.016,0.01), std('#c0392b',0.5), g); crossBadge.position.set(-0.11,1.12,0.16); crossBadge.castShadow=false;
+      var crossBadge2=M(new THREE.BoxGeometry(0.016,0.05,0.01), std('#c0392b',0.5), g); crossBadge2.position.set(-0.11,1.12,0.16); crossBadge2.castShadow=false;
+      /* 听诊器：脖子上一圈管 + 胸前圆听头 */
+      var steth=M(new THREE.TorusGeometry(0.09,0.012,6,16), std('#3a3f45',0.5), g);
+      steth.position.set(0,1.22,0.1); steth.rotation.x=0.5; steth.castShadow=false;
+      var stethHead=M(new THREE.CylinderGeometry(0.032,0.032,0.014,12), std('#d9d9d9',0.3), g);
+      stethHead.rotation.x=Math.PI/2; stethHead.position.set(0.07,1.02,0.17); stethHead.castShadow=false;
+      var armL=new THREE.Group(); armL.position.set(-0.28,1.18,0);
+      var armLM=capsule(0.055,0.3, coat); armLM.position.y=-0.25; armL.add(armLM);
+      var handL=M(new THREE.SphereGeometry(0.052,10,8), skin, armL); handL.position.y=-0.52; handL.castShadow=false;
+      armL.rotation.z=0.15; g.add(armL);
+      var armR=new THREE.Group(); armR.position.set(0.28,1.18,0);
+      var armRM=capsule(0.055,0.3, coat); armRM.position.y=-0.25; armR.add(armRM);
+      var handR=M(new THREE.SphereGeometry(0.052,10,8), skin, armR); handR.position.y=-0.52; handR.castShadow=false;
+      armR.rotation.z=-0.15; armR.rotation.x=-0.5; g.add(armR);
+      var clip=M(new THREE.BoxGeometry(0.2,0.28,0.02), std('#8a5a33',0.7), g);
+      clip.position.set(0.34,0.62,0.1); clip.rotation.z=0.15; clip.castShadow=false;
+      var clipPaper=M(new THREE.BoxGeometry(0.17,0.24,0.024), std('#ffffff',0.9), g);
+      clipPaper.position.set(0.34,0.63,0.1); clipPaper.rotation.z=0.15; clipPaper.castShadow=false;
+      var head=new THREE.Group(); head.position.y=1.52; g.add(head);
+      var skull=M(new THREE.SphereGeometry(0.18,24,18), skin, head); skull.scale.set(0.94,1.02,0.97);
+      var hairTop=M(new THREE.SphereGeometry(0.186,24,16), hairMat, head); hairTop.scale.set(0.97,0.74,1); hairTop.position.y=0.055; hairTop.castShadow=false;
+      [-1,1].forEach(function(s){
+        var eye=M(new THREE.SphereGeometry(0.019,8,6), std('#2a1c10',0.4), head); eye.position.set(s*0.066,0.02,0.163); eye.castShadow=false;
+        var brow=M(new THREE.BoxGeometry(0.052,0.011,0.01), hairMat, head); brow.position.set(s*0.066,0.07,0.166); brow.castShadow=false;
+      });
+      var nose=M(new THREE.SphereGeometry(0.024,10,8), std('#e3ac7c',0.7), head); nose.scale.set(0.8,1,0.9); nose.position.set(0,-0.015,0.172); nose.castShadow=false;
+      var mouth=M(new THREE.TorusGeometry(0.042,0.008,6,14,Math.PI), std('#8a4b32',0.6), head);
+      mouth.position.set(0,-0.052,0.163); mouth.rotation.z=Math.PI; mouth.rotation.x=-0.15; mouth.castShadow=false;
+      var santaHat=buildSantaHat(0.175,0.15,0.28); santaHat.position.set(0.01,0.16,0); head.add(santaHat);
+      return { group:g, armR:armR, head:head };
     }
 
     /* ---------- 院子家具（原版：木长桌 + 圆茶桌 + 围凳 + 两张躺椅） ---------- */
@@ -2222,6 +2945,7 @@
       for(var i=0;i<steps;i++){
         var a=i/steps*Math.PI*2;
         if(Math.abs(angDiff(a, Math.PI/2))<0.22+PICKET_GAP_PAD) continue;
+        if(Math.abs(angDiff(a, HOSP_ANGLE))<0.30+PICKET_GAP_PAD) continue;
         if(Math.abs(angDiff(a, POND_ANGLE))<POND_GAP_HALF+PICKET_GAP_PAD) continue;
         if(pondHalf>0 && Math.abs(angDiff(a, pondAngleNow))<pondHalf+PICKET_GAP_PAD) continue;
         dummy.position.set(Math.cos(a)*R, 0.6, Math.sin(a)*R);
@@ -2237,7 +2961,7 @@
       mats.forEach(function(m, idx){ tips.setMatrixAt(idx, m.clone().multiply(liftM)); });
       fence.add(tips);
       var twoPi=Math.PI*2;
-      var gapRanges=[[Math.PI/2, 0.24],[POND_ANGLE, POND_GAP_HALF]];
+      var gapRanges=[[Math.PI/2, 0.24],[HOSP_ANGLE, 0.30],[POND_ANGLE, POND_GAP_HALF]];
       if(pondHalf>0) gapRanges.push([pondAngleNow, pondHalf]);
       var spans=gapRanges.map(function(gr){
         var s=((gr[0]-gr[1])%twoPi+twoPi)%twoPi;
@@ -2411,24 +3135,28 @@
       if(lampHeadMat) lampHeadMat.emissiveIntensity=night?1.7:0.12;
       if(snowPts) snowPts.visible=!skyKnown || skyKind==='snow';
       if(night){
-        scene.background.set('#0d1430'); scene.fog.color.set('#0d1430');
+        scene.background.set('#0d1430'); scene.background.convertSRGBToLinear();
+        scene.fog.color.set('#0d1430'); scene.fog.color.convertSRGBToLinear();
         fogBaseNear=skyKind==='fog'?10:30; fogBaseFar=skyKind==='fog'?45:110;
-        hemiLight.color.set('#8fb2e8'); hemiLight.groundColor.set('#1d2440'); hemiLight.intensity=0.34;
-        sunLight.color.set('#b9ccff'); sunLight.intensity=0.5;
+        hemiLight.color.set('#8fb2e8'); hemiLight.color.convertSRGBToLinear();
+        hemiLight.groundColor.set('#1d2440'); hemiLight.groundColor.convertSRGBToLinear(); hemiLight.intensity=0.34;
+        sunLight.color.set('#b9ccff'); sunLight.color.convertSRGBToLinear(); sunLight.intensity=0.5;
         fillLight.intensity=0.08;
         if(renderer) renderer.toneMappingExposure=1.05;
         if(starMat) starMat.opacity=(!skyKnown||skyKind==='clear')?0.9:0.25;
-        if(cloudMatDyn) cloudMatDyn.color.set('#2c3a58');
+        if(cloudMatDyn){ cloudMatDyn.color.set('#2c3a58'); cloudMatDyn.color.convertSRGBToLinear(); }
         return;
       }
       function day(bg, fn, ff, hc, hg, hi, sc, si, fi, ex, cloud){
-        scene.background.set(bg); scene.fog.color.set(bg);
+        scene.background.set(bg); scene.background.convertSRGBToLinear();
+        scene.fog.color.set(bg); scene.fog.color.convertSRGBToLinear();
         fogBaseNear=fn; fogBaseFar=ff;
-        hemiLight.color.set(hc); hemiLight.groundColor.set(hg); hemiLight.intensity=hi;
-        sunLight.color.set(sc); sunLight.intensity=si;
+        hemiLight.color.set(hc); hemiLight.color.convertSRGBToLinear();
+        hemiLight.groundColor.set(hg); hemiLight.groundColor.convertSRGBToLinear(); hemiLight.intensity=hi;
+        sunLight.color.set(sc); sunLight.color.convertSRGBToLinear(); sunLight.intensity=si;
         fillLight.intensity=fi;
         if(renderer) renderer.toneMappingExposure=ex;
-        if(cloudMatDyn) cloudMatDyn.color.set(cloud);
+        if(cloudMatDyn){ cloudMatDyn.color.set(cloud); cloudMatDyn.color.convertSRGBToLinear(); }
       }
       switch(skyKind){
         case 'cloudy': day('#b4c6d4',22,58,'#d3e4f2','#7d7460',0.5,'#ffedc4',0.75,0.2,1,'#dfe7ee'); break;
@@ -2438,7 +3166,7 @@
         case 'rain': day('#8fa5b5',15,45,'#b9c9d6','#5d6a63',0.36,'#e6e1d5',0.32,0.12,1,'#93a7b6'); break;
         case 'thunder': day('#75869a',13,42,'#a7b8c9','#4d5850',0.3,'#ddd8cc',0.25,0.1,1,'#7e93a6'); break;
         case 'snow': day('#d3e4f2',20,56,'#e2eefb','#8a8474',0.6,'#fff3da',0.95,0.22,1,'#f4f8fc'); break;
-        default: day('#bfd9ec',24,62,'#d6ecff','#8a7a5a',0.62,'#fff0d4',1.15,0.25,1,'#ffffff');
+        default: day('#bfd9ec',24,62,'#d6ecff','#8a7a5a',0.85,'#fff0d4',1.9,0.35,1.12,'#ffffff');
       }
     }
     function setNight(on){ skyNightOn=on; renderSky(); }
@@ -2456,15 +3184,15 @@
       scene.background=new THREE.Color(0xbfd9ec);
       scene.fog=new THREE.Fog(0xbfd9ec, 24, 62);
       camera=new THREE.PerspectiveCamera(50, 1, 0.1, 200);
-      hemiLight=new THREE.HemisphereLight(0xd6ecff, 0x8a7a5a, 0.62); scene.add(hemiLight);
-      sunLight=new THREE.DirectionalLight(0xfff0d4, 1.15);
+      hemiLight=new THREE.HemisphereLight(0xd6ecff, 0x8a7a5a, 0.85); scene.add(hemiLight);
+      sunLight=new THREE.DirectionalLight(0xfff0d4, 1.9);
       sunLight.position.set(6,10,5); sunLight.castShadow=true;
       sunLight.shadow.mapSize.set(2048,2048);
       sunLight.shadow.camera.left=-19; sunLight.shadow.camera.right=19;
       sunLight.shadow.camera.top=19; sunLight.shadow.camera.bottom=-19;
       sunLight.shadow.camera.far=42; sunLight.shadow.bias=-0.0004;
       scene.add(sunLight);
-      fillLight=new THREE.DirectionalLight(0xbfd9ff, 0.25);
+      fillLight=new THREE.DirectionalLight(0xbfd9ff, 0.35);
       fillLight.position.set(-6,4,-6); scene.add(fillLight);
       scene.userData.sun=sunLight; scene.userData.hemi=hemiLight;
 
@@ -2518,7 +3246,9 @@
       });
       buildSnow(); buildRain();
 
-      scene.add(buildFence(pondPos));
+      var fenceGroup=buildFence(pondPos);
+      scene.add(fenceGroup);
+      scene.userData.fence=fenceGroup;
       /* 树和灌木：三棵树分占西北、东北、东南，灌木沿围栏一角一棵，中央草坪空出来 */
       var tree1=buildTree(1.15); tree1.position.set(-6.4,0,-5.6); scene.add(tree1);
       var tree2=buildTree(0.9); tree2.position.set(5.9,0,-4.0); scene.add(tree2);
@@ -2552,8 +3282,9 @@
       var pond=buildPond();
       pond.group.scale.setScalar(POND_SCALE);
       pond.group.position.copy(pondPos);
+      pond.group.userData.movableKey='pond'; pond.group.userData.movableName='鱼塘';
       scene.add(pond.group);
-      scene.userData.pond=pond.group; scene.userData.pondParts=pond;
+      scene.userData.pond=pond.group; scene.userData.pondParts=pond; scene.userData.pondLawn=pondLawn;
       (function(){
         var beach=new THREE.Mesh(new THREE.BoxGeometry(46,0.03,7.5), std('#e7d3a1',1));
         beach.position.set(2,0.008,-16.4); beach.receiveShadow=true; scene.add(beach);
@@ -2588,6 +3319,34 @@
       var fishDeck=buildFishingDeck();
       fishDeck.position.set(1.37,0,-8.49); fishDeck.rotation.y=-POND_ANGLE-Math.PI/2;
       scene.add(fishDeck);
+      scene.userData.fishDeck=fishDeck;
+      /* 鱼缸：摆在钓鱼台旁边，钓上来的鱼先住在这里（玻璃缸 + 水 + 底砂） */
+      var tank=new THREE.Group();
+      var tankGlass=M(new THREE.BoxGeometry(0.62,0.42,0.44), new THREE.MeshStandardMaterial({ color:'#cfe8f2', roughness:0.1, metalness:0.1, transparent:true, opacity:0.32 }), tank);
+      tankGlass.position.y=0.26; tankGlass.castShadow=false;
+      var tankWater=M(new THREE.BoxGeometry(0.56,0.3,0.38), new THREE.MeshStandardMaterial({ color:'#57b6d9', roughness:0.2, transparent:true, opacity:0.45 }), tank);
+      tankWater.position.y=0.29; tankWater.castShadow=false;
+      var tankSand=M(new THREE.BoxGeometry(0.56,0.05,0.38), std('#d9c9a3',1), tank); tankSand.position.y=0.075; tankSand.castShadow=false;
+      var tankRim=M(new THREE.BoxGeometry(0.66,0.04,0.48), std('#5d7d8c',0.5), tank); tankRim.position.y=0.49; tankRim.castShadow=false;
+      tank.position.set(2.75,0,-7.9); tank.rotation.y=0.4;
+      scene.add(tank);
+      scene.userData.tank=tank;
+      /* 宠物医院（东边栅栏外，门脸朝着小院）+ 门前空地 + 石子路直通门口 */
+      var hospPlaza=new THREE.Mesh(new THREE.CircleGeometry(3.4,36), std('#ddd2ba',1));
+      hospPlaza.rotation.x=-Math.PI/2; hospPlaza.position.set(HOSP_POS.x,0.004,HOSP_POS.z); hospPlaza.receiveShadow=true; scene.add(hospPlaza);
+      var hospital=buildHospital();
+      hospital.position.copy(HOSP_POS);
+      hospital.rotation.y=Math.atan2(-HOSP_POS.x,-HOSP_POS.z);
+      scene.add(hospital);
+      scene.userData.hospital=hospital;
+      stonePath([[4.75,0.94],[5.32,1.06],[5.85,1.18],[6.45,1.3],[7.0,1.42],[7.55,1.53],[8.1,1.64],[8.65,1.75]]);
+      var vet=buildVet();
+      vet.group.position.set(
+        HOSP_POS.x + Math.sin(hospital.rotation.y)*1.75, 0,
+        HOSP_POS.z + Math.cos(hospital.rotation.y)*1.75);
+      vet.group.rotation.y=hospital.rotation.y;
+      scene.add(vet.group);
+      scene.userData.vet=vet.group; scene.userData.vetParts=vet;
       /* 别墅（西北栅栏外）+ 草坪 + 树 + 石子路 */
       var villa=buildVilla(); villa.position.set(-7.9,0,-4.3); villa.rotation.y=1.07; scene.add(villa);
       var villaLawn=new THREE.Mesh(new THREE.CircleGeometry(4.3,36), std('#e9eff5',1));
@@ -2610,6 +3369,7 @@
       scene.add(tv.group);
       scene.userData.tvWall=tv.group; scene.userData.tvCanvas=tv.canvas;
       scene.userData.tvCtx=tv.ctx; scene.userData.tvTex=tv.tex; scene.userData.wallScreen=tv;
+      scene.userData.tvLamp=tv.lamp;
       /* 屋里那台电视和院里这台共用同一块画面 */
       var indoorTv=gateVilla.userData.indoorTv;
       if(indoorTv){ indoorTv.screenMat.map=tv.tex; indoorTv.screenMat.needsUpdate=true; }
@@ -2628,7 +3388,33 @@
     'use strict';
     /* ================= 角色与动画（部件按原版建模：狗 +Z 朝向，坐下走 tilt 转轴） ================= */
     var bendan=null, goudan=null, xiaohua=null, actors=[];
-    var ball=null, bowlB=null, bowlG=null, drumstick=null;
+    var ball=null, bowlB=null, bowlG=null, drumstick=null, drumstick2=null;
+    var zzzB=null, zzzG=null, vetArmT=0;
+    var tankFish=[], fishFlights=[];
+    var baitState={ active:false, t:0, dur:8, kind:'pellet', bit:false, scatter:0 };
+    function makeZzzSprite(){
+      var canvas=document.createElement('canvas'); canvas.width=160; canvas.height=160;
+      var ctx=canvas.getContext('2d');
+      if(ctx){
+        ctx.fillStyle='#7fb6d9';
+        ctx.font="900 84px 'PingFang SC',sans-serif"; ctx.fillText('Z', 18, 96);
+        ctx.font="900 54px 'PingFang SC',sans-serif"; ctx.fillText('z', 84, 62);
+        ctx.font="900 36px 'PingFang SC',sans-serif"; ctx.fillText('z', 122, 36);
+      }
+      var tex=srg(new THREE.CanvasTexture(canvas));
+      var sp=new THREE.Sprite(new THREE.SpriteMaterial({ map:tex, transparent:true, opacity:0, depthWrite:false }));
+      sp.scale.set(0.55,0.55,1);
+      sp.visible=false;
+      return sp;
+    }
+    function makeSimpleFish(color){
+      var g=new THREE.Group();
+      var body=new THREE.Mesh(new THREE.SphereGeometry(0.05,12,10), std(color||'#e2703a',0.55));
+      body.scale.set(0.62,0.52,1.5); body.castShadow=true; g.add(body);
+      var tail=new THREE.Mesh(new THREE.SphereGeometry(0.042,8,6), std(color||'#e2703a',0.55));
+      tail.scale.set(0.22,0.75,1); tail.position.z=-0.1; g.add(tail);
+      return g;
+    }
     /* 存档位置与名牌表必须在 initYardExtras() 调用前就绪 */
     var POS_KEY='xiaogou-static-pos-v2';
     var savedPos={};
@@ -2639,10 +3425,11 @@
     function bootScene(){
     try{
       renderer=new THREE.WebGLRenderer({ antialias:true });
-      /* r128 没有新版 three 的色彩管理：用线性直出 + 无影调映射，材质色值就是屏幕上的颜色，
-         和原版观感一致；再叠 sRGB 输出编码+ACES 会整体发白过曝（审核截图证伪过）。 */
-      renderer.outputEncoding=THREE.LinearEncoding;
-      renderer.toneMapping=THREE.NoToneMapping;
+      /* 和原版同一套渲染管线：sRGB 输出编码 + ACES 电影色调映射，曝光 1.12；
+         材质色值在 std() 里先转线性，纹理在 srg() 里标 sRGB，整条链和原版对齐 */
+      renderer.outputEncoding=THREE.sRGBEncoding;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure=1.12;
       /* 第一帧先用低一档分辨率出画，流畅了在主循环里自动升回清晰档 */
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.25));
       renderer.shadowMap.enabled=true;
@@ -2681,7 +3468,35 @@
       ball.position.set(2.6,0.13,0.6); ball.castShadow=true; scene.add(ball);
       bowlB=makeBowl(1.5,1.5); bowlG=makeBowl(-2.3,3.3);
       drumstick=buildDrumstick(); scene.add(drumstick);
+      drumstick2=buildDrumstick(); scene.add(drumstick2);
+      /* 每只狗一根钓鱼竿（平时藏起来，钓鱼时才拿出来） */
+      [bendan,goudan].forEach(function(d){
+        var rod=new THREE.Group();
+        var pole=M(new THREE.CylinderGeometry(0.011,0.016,1.25,8), std('#8a5a33',0.7), rod);
+        pole.position.set(0,0.28,0.3); pole.rotation.x=1.05; pole.castShadow=false;
+        var lineMat=new THREE.LineBasicMaterial({ color:'#e8e8e8', transparent:true, opacity:0.75 });
+        var lineGeo=new THREE.BufferGeometry();
+        lineGeo.setAttribute('position', new THREE.Float32BufferAttribute([0,0.86,0.86, 0,0.1,1.55],3));
+        var line=new THREE.Line(lineGeo, lineMat); rod.add(line);
+        var bobber=M(new THREE.SphereGeometry(0.028,8,6), std('#d8404f',0.5), rod);
+        bobber.position.set(0,0.1,1.55); bobber.castShadow=false;
+        rod.position.set(0.22,0.32,0.3);
+        rod.visible=false;
+        d.group.add(rod);
+        d.rod=rod; d.bobber=bobber;
+      });
+      /* 睡觉的 Zzz 气泡（两只狗各一份） */
+      zzzB=makeZzzSprite(); scene.add(zzzB);
+      zzzG=makeZzzSprite(); scene.add(zzzG);
+      /* 鱼塘里的鱼按种类打标，撒饵时各有各的反应 */
+      if(scene.userData.pondParts){
+        scene.userData.pondParts.swimmers.forEach(function(sw, i){
+          sw.kind = i<5?'koi' : i<9?'gold' : i<15?'trop' : i<17?'cat':'shark';
+        });
+      }
       initYardExtras();
+      window.applyTagsVisibility();
+      if(DB.settings.sceneHidden) window.setSceneHidden(true, true);
       /* 俯仰滑杆按 (92-值)° 换算极角：把滑杆同步到默认极角，第一次拖动不跳变 */
       $('tiltRange').value=Math.round(92-HOME.pol*180/Math.PI);
       resize();
@@ -2720,13 +3535,19 @@
         var g=u[k], s=savedPos[k];
         if(g && s){ g.position.set(s.x,0,s.z); g.rotation.y=s.rot||0; }
       });
+      /* 鱼塘存档位置：塘、草坪、钓鱼台、鱼缸一起跟过去，围栏按新塘位重建 */
+      if(u.pond && savedPos.pond){
+        u.pond.position.set(savedPos.pond.x, 0, savedPos.pond.z);
+        followPond();
+      }
       /* 地点名牌（位置和原版一致） */
       fixedTag('小华的小屋', -2.2, 4.55, 10.6);
       fixedTag('狗屋', 3.2, 2.9, -4.4);
       fixedTag('日记桌', 5.2, 1.75, -1.6);
       fixedTag('身高杆', 5.3, 2.55, 3.1);
       fixedTag('圣诞树', -4.2, 3.35, 4.2);
-      fixedTag('鱼塘', pondPos.x, 1.5, pondPos.z);
+      addTag('鱼塘', function(){ return u.pond; }, 1.5);
+      fixedTag('宠物医院', HOSP_POS.x, 4.05, HOSP_POS.z);
       fixedTag('大海', 2, 3.4, -21);
       fixedTag('电视墙', -3.4, 2.95, -5.2);
       addTag('亭子', function(){ return u.pavilion; }, 4.45);
@@ -2791,8 +3612,34 @@
         d.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) translate(-50%,-100%)';
       }
     }
-    /* ---------- 双击挪物品（沙发/亭子/院子家具）：拖动挪位 + 转向滑杆，位置存 localStorage ---------- */
+    /* ---------- 双击挪物品（沙发/亭子/院子家具/鱼塘）：拖动挪位 + 转向滑杆，位置存 localStorage ---------- */
     var moveTarget=null;
+    /* 鱼塘挪了位置后的一切跟随：塘心写回 pondPos，草坪/钓鱼台/鱼缸跟过去，围栏按新塘位重建（缺口跟着塘走） */
+    function followPond(){
+      var u=scene.userData;
+      if(!u.pond) return;
+      pondPos.copy(u.pond.position);
+      POND_ANGLE=Math.atan2(pondPos.z, pondPos.x);
+      if(u.pondLawn) u.pondLawn.position.set(pondPos.x, 0.003, pondPos.z);
+      var len=Math.hypot(pondPos.x, pondPos.z)||1;
+      var th=-POND_ANGLE-Math.PI/2;
+      if(u.fishDeck){
+        u.fishDeck.position.set(pondPos.x-(pondPos.x/len)*3.96, 0, pondPos.z-(pondPos.z/len)*3.96);
+        u.fishDeck.rotation.y=th;
+      }
+      if(u.tank){
+        var lx=1.46, lz=0.36;
+        u.tank.position.set(
+          u.fishDeck.position.x + lx*Math.cos(th) + lz*Math.sin(th), 0,
+          u.fishDeck.position.z - lx*Math.sin(th) + lz*Math.cos(th));
+        u.tank.rotation.y=th+0.56;
+      }
+      if(u.fence){
+        scene.remove(u.fence);
+        u.fence=buildFence(pondPos);
+        scene.add(u.fence);
+      }
+    }
     function enterMoveMode(g){
       moveTarget=g;
       $('moveName').textContent=g.userData.movableName||'物品';
@@ -2805,6 +3652,7 @@
       if(moveTarget){
         var k=moveTarget.userData.movableKey;
         if(k){ savedPos[k]={ x:+moveTarget.position.x.toFixed(2), z:+moveTarget.position.z.toFixed(2), rot:+moveTarget.rotation.y.toFixed(3) }; persistPos(); }
+        if(k==='pond'){ followPond(); say('鱼塘挪好啦，围栏和钓鱼台都跟过去了。'); }
       }
       moveTarget=null;
       $('movePanel').classList.remove('open');
@@ -2879,9 +3727,75 @@
       a.group.rotation.y=Math.atan2(x-a.group.position.x, z-a.group.position.z);
     }
     var REPLIES={
-      '过来':'来了来了！','坐下':'坐好啦，等夸。','站立':'站得稳稳的。','叫':'汪！汪汪！','跑':'跑起来啦——','转圈':'转圈圈，转晕啦。',
-      '吃':'吧唧吧唧，真香。','睡觉':'呼……睡个午觉。','捡':'捡回来啦，给你！','跳舞':'一起跳舞！','摇尾巴':'尾巴摇成小风扇。',
-      '吃鸡腿':'鸡腿！最爱鸡腿！','伸懒腰':'伸个大懒腰。','打哈欠':'啊——有点困。','刨土':'刨刨刨，藏骨头。','看电视':'坐好看电视。','随机动作':'看我的！'
+      '过来':'来了来了！','坐下':'坐好啦，等夸。','站起来':'站得稳稳的。','连叫几声':'汪汪汪汪汪！一口气连着叫了好几声。','叫一声':'汪！汪汪！',
+      '哼唧':'哼唧了一声，在撒娇呢。','奶叫':'呜～呜～奶声奶气的。','跑一圈':'撒开腿跑起来啦！','转圈圈':'转了个圈圈，差点把自己转晕。',
+      '吃鸡腿':'鸡腿！最爱鸡腿！','去吃饭':'吧唧吧唧，真香。','睡觉觉':'回狗屋门口睡觉觉了，呼噜打得可香了。','接球玩':'捡回来啦，给你！',
+      '钓一条鱼':'上钩啦！小鱼飞进旁边的鱼缸里住下了。','钓鱼':'坐下开钓啦，浮漂一动一动的。','跳舞':'一起跳舞！','摇尾巴':'尾巴摇成小风扇。',
+      '伸懒腰':'伸个大懒腰。','打哈欠':'啊——有点困。','刨土':'刨刨刨，藏骨头。','打滚':'往地上一躺，骨碌骨碌打了个滚，萌翻啦！',
+      '跳高高':'蹦起来啦，跳得老高老高！','坐沙发看电视':'坐沙发上看电视啦。','躺沙发看电视':'爬上沙发躺平啦，舒舒服服躺着看电视。',
+      '边看电视边吃零食':'抱着零食一口一口啃，眼睛还盯着电视。','变小':'镜头拉远啦，整个小院都看得见了。','变大':'镜头拉近啦，看得清清楚楚。','随机动作':'看我的！'
+    };
+    /* 钓鱼台上的座位：按钓鱼台当前位置现算，两只狗一人一边 */
+    function deckSpot(side){
+      var deck=scene.userData.fishDeck;
+      if(!deck) return new THREE.Vector3(pondPos.x-0.6,0,pondPos.z+3.9);
+      var th=deck.rotation.y, lx=side*0.55, lz=0.15;
+      return new THREE.Vector3(
+        deck.position.x + lx*Math.cos(th) + lz*Math.sin(th), 0,
+        deck.position.z - lx*Math.sin(th) + lz*Math.cos(th));
+    }
+    function facePond(a){
+      faceToward(a, pondPos.x, pondPos.z);
+    }
+    function dogDrumstick(dog){ return dog===goudan?drumstick2:drumstick; }
+    function placeDrumstick(dog){
+      var stick=dogDrumstick(dog); if(!stick) return;
+      stick.visible=true;
+      var fx=Math.sin(dog.group.rotation.y), fz=Math.cos(dog.group.rotation.y);
+      stick.position.set(dog.group.position.x+fx*0.52, dog.group.position.y, dog.group.position.z+fz*0.52);
+      stick.rotation.y=dog.group.rotation.y;
+    }
+    /* 钓到鱼：一条小鱼从塘面飞起来，划出一道弧线落进鱼缸 */
+    function spawnCatchFlight(dog){
+      var tank=scene.userData.tank; if(!tank) return;
+      var dirx=deckSpot(0).x-pondPos.x, dirz=deckSpot(0).z-pondPos.z;
+      var dl=Math.hypot(dirx,dirz)||1;
+      var from=new THREE.Vector3(pondPos.x+dirx/dl*2.0, 0.25, pondPos.z+dirz/dl*2.0);
+      var cols=['#e2703a','#f2ede2','#d94f3d','#e8b93e','#f08a2d'];
+      var fish=makeSimpleFish(cols[(Math.random()*cols.length)|0]);
+      fish.position.copy(from);
+      scene.add(fish);
+      SFX.splash();
+      fishFlights.push({ mesh:fish, from:from, to:new THREE.Vector3(tank.position.x, 0.62, tank.position.z), t:0, dur:1.15, spin:true,
+        onDone:function(){
+          tankFish.push(fish);
+          fish.userData.baseY=0.3+Math.random()*0.06;
+          fish.userData.slot=tankFish.length-1;
+          placeTankFish();
+          SFX.splash();
+          var tc=$('funTankCount'); if(tc) tc.textContent=tankFish.length;
+          say('鱼进缸啦！鱼缸里现在有 '+tankFish.length+' 条鱼。');
+        } });
+    }
+    function placeTankFish(){
+      var tank=scene.userData.tank; if(!tank) return;
+      tankFish.forEach(function(f, i){
+        f.position.set(tank.position.x-0.18+(i%3)*0.18, f.userData.baseY||0.3, tank.position.z-0.08+((i/3)|0)*0.16);
+        f.rotation.set(0, 0.6, 0);
+        f.scale.setScalar(0.85);
+      });
+    }
+    window.releaseTankFish=function(){
+      var fish=tankFish.pop();
+      if(!fish){ say('鱼缸里还没有鱼，先去钓一条吧。'); return; }
+      var from=fish.position.clone();
+      var dirx=deckSpot(0).x-pondPos.x, dirz=deckSpot(0).z-pondPos.z;
+      var dl=Math.hypot(dirx,dirz)||1;
+      var to=new THREE.Vector3(pondPos.x+dirx/dl*1.8, 0.2, pondPos.z+dirz/dl*1.8);
+      fishFlights.push({ mesh:fish, from:from, to:to, t:0, dur:1.15, spin:true,
+        onDone:function(){ scene.remove(fish); SFX.splash(); say('鱼放生回鱼塘啦，游得可欢了。'); } });
+      var tc=$('funTankCount'); if(tc) tc.textContent=tankFish.length;
+      placeTankFish();
     };
     window.runCommand=function(who, cmd){
       if(!bendan){ say('3D 场景没启动，这个命令暂时用不了。'); return; }
@@ -2891,43 +3805,133 @@
       if(who==='xiaohua'){ humanCommand(cmd); return; }
       var dog=dogByName(who), other=dogByName(who==='bendan'?'goudan':'bendan');
       var nm=DB.profiles[who].name;
+      var side=who==='bendan'?-1:1;
       switch(cmd){
         case '过来': walkTo(dog, new THREE.Vector3(xiaohua.group.position.x+0.9,0,xiaohua.group.position.z+0.6), 'walk', 10, 1.6); break;
         case '坐下': setAction(dog,'sit',3.5); break;
-        case '站立': setAction(dog,'stand',3); break;
-        case '叫': setAction(dog,'bark',1.6); SFX.barkMulti(3); break;
-        case '跑': walkTo(dog, new THREE.Vector3((Math.random()-0.5)*11,0,(Math.random()-0.5)*9), 'run', 9, 3.4); break;
-        case '转圈': setAction(dog,'spin',2.6); SFX.pop(); break;
-        case '吃': walkTo(dog, (who==='bendan'?bowlB:bowlG).position.clone().add(new THREE.Vector3(0.45,0,0)), 'walkToEat', 12, 1.5); break;
-        case '睡觉': setAction(dog,'sleep',5); SFX.snore(); break;
-        case '捡':
+        case '站起来': setAction(dog,'stand',3); break;
+        case '连叫几声': setAction(dog,'bark',3.4); SFX.barkMulti(6); break;
+        case '叫一声': setAction(dog,'bark',1.6); SFX.barkMulti(2); break;
+        case '哼唧': setAction(dog,'whine',2.8); SFX.whine(); break;
+        case '奶叫': setAction(dog,'whine',2.4); SFX.pup(); break;
+        case '跑一圈': walkTo(dog, new THREE.Vector3((Math.random()-0.5)*11,0,(Math.random()-0.5)*9), 'run', 9, 3.4); break;
+        case '转圈圈': setAction(dog,'spin',2.6); SFX.pop(); break;
+        case '吃鸡腿': placeDrumstick(dog); setAction(dog,'eatleg',3.5); SFX.munch(); break;
+        case '去吃饭': walkTo(dog, (who==='bendan'?bowlB:bowlG).position.clone().add(new THREE.Vector3(0.45,0,0)), 'walkToEat', 12, 1.5); break;
+        case '睡觉觉': walkTo(dog, new THREE.Vector3(3.85,0,-3.15), 'walkToSleep', 12, 1.5); break;
+        case '接球玩':
           dog.action='fetch'; dog.actionT=0; dog.actionDur=14; dog.fetchStage=0;
-          dog.target=ball.position.clone(); dog.target.y=0; dog.speed=3.2; dog.group.position.y=0; break;
+          dog.target=ball.position.clone(); dog.target.y=0; dog.speed=3.2; dog.group.position.y=0; SFX.bounce(); break;
+        case '钓一条鱼': dog.catchFired=false; walkTo(dog, deckSpot(side), 'walkToCatch', 14, 1.7); SFX.water(); break;
+        case '钓鱼': walkTo(dog, deckSpot(side), 'walkToFish', 14, 1.7); SFX.water(); break;
         case '跳舞':
           setAction(dog,'dance',4.5); setAction(other,'dance',4.5);
           other.group.position.set(dog.group.position.x+1.1,0,dog.group.position.z+0.4);
           SFX.jingle(); say('两只狗一起跳舞啦！',3000); return;
         case '摇尾巴': setAction(dog,'wag',3.5); break;
-        case '吃鸡腿':
-          drumstick.visible=true;
-          (function(){
-            var fx=Math.sin(dog.group.rotation.y), fz=Math.cos(dog.group.rotation.y);
-            drumstick.position.set(dog.group.position.x+fx*0.52, 0, dog.group.position.z+fz*0.52);
-            drumstick.rotation.y=dog.group.rotation.y;
-          })();
-          setAction(dog,'eatleg',3.5); SFX.munch(); break;
         case '伸懒腰': setAction(dog,'stretch',3); break;
         case '打哈欠': setAction(dog,'yawn',2.6); SFX.yawn(); break;
         case '刨土': setAction(dog,'dig',3.2); SFX.dig(); break;
-        case '看电视':
+        case '打滚': setAction(dog,'roll',2.4); SFX.dig(); break;
+        case '跳高高': setAction(dog,'jump',1.9); SFX.boing(); break;
+        case '坐沙发看电视':
           walkTo(dog, tvSeatPos(who==='bendan'?0:1), 'walkToTv', 12, 1.6); break;
+        case '躺沙发看电视':
+          walkTo(dog, tvSeatPos(who==='bendan'?0:1), 'walkToTvLie', 12, 1.6); break;
+        case '边看电视边吃零食':
+          walkTo(dog, tvSeatPos(who==='bendan'?0:1), 'walkToTvSnack', 12, 1.6); break;
+        case '变小': zoomMul=2.1; syncDist(); SFX.pop(); break;
+        case '变大': zoomMul=0.45; syncDist(); SFX.pop(); break;
         default: setAction(dog,'wag',2.5);
       }
       say(nm+'：'+(REPLIES[cmd]||'好！'));
     };
+    /* ---------- 「一起」娱乐面板 ---------- */
+    var FUN_REPLIES={
+      fish:'一起跑到钓鱼台上坐下钓鱼啦，一人一根竿，浮漂在鱼塘里一动一动的。',
+      catch:'一人一根竿，双双上钩！两条小鱼从塘里飞起来，落进旁边的鱼缸里了。',
+      play:'一起追球玩啦，你追我赶的。',
+      chicken:'一人一只烤鸡腿，低着头啃得香喷喷。',
+      dance:'一起跳起舞来啦，扭得可欢了！',
+      run:'一起撒开腿在院子里跑起来了！',
+      wag:'一起把尾巴摇得像小风扇。',
+      watchtv:'一起跑到沙发上，一左一右坐好，一起抬头看电视啦。'
+    };
+    window.runFunCommand=function(cmd){
+      if(!bendan){ say('3D 场景没启动，暂时玩不了。'); return; }
+      var a=bendan, b=goudan;
+      var na=DB.profiles.bendan.name, nb=DB.profiles.goudan.name;
+      switch(cmd){
+        case 'fish':
+          walkTo(a, deckSpot(-1), 'walkToFish', 14, 1.7);
+          walkTo(b, deckSpot(1), 'walkToFish', 14, 1.7);
+          SFX.water(); break;
+        case 'catch':
+          a.catchFired=false; b.catchFired=false;
+          walkTo(a, deckSpot(-1), 'walkToCatch', 14, 1.7);
+          walkTo(b, deckSpot(1), 'walkToCatch', 14, 1.7);
+          SFX.water(); break;
+        case 'play':
+          a.action='fetch'; a.actionT=0; a.actionDur=14; a.fetchStage=0;
+          a.target=ball.position.clone(); a.target.y=0; a.speed=3.2; a.group.position.y=0;
+          walkTo(b, ball.position.clone().add(new THREE.Vector3(0.8,0,0.5)), 'run', 8, 3.0);
+          SFX.bounce(); break;
+        case 'chicken':
+          placeDrumstick(a); placeDrumstick(b);
+          setAction(a,'eatleg',3.5); setAction(b,'eatleg',3.5);
+          SFX.munch(); break;
+        case 'dance': setAction(a,'dance',4.5); setAction(b,'dance',4.5); SFX.jingle(); break;
+        case 'run':
+          walkTo(a, new THREE.Vector3((Math.random()-0.5)*11,0,(Math.random()-0.5)*9), 'run', 9, 3.4);
+          walkTo(b, new THREE.Vector3((Math.random()-0.5)*11,0,(Math.random()-0.5)*9), 'run', 9, 3.4);
+          break;
+        case 'wag': setAction(a,'wag',3.5); setAction(b,'wag',3.5); break;
+        case 'watchtv':
+          walkTo(a, tvSeatPos(0), 'walkToTv', 12, 1.6);
+          walkTo(b, tvSeatPos(1), 'walkToTv', 12, 1.6);
+          break;
+      }
+      say(na+'和'+nb+(FUN_REPLIES[cmd]||'一起玩啦！'), 3200);
+    };
+    /* ---------- 撒鱼饵（三种饵，鱼群反应不同） ---------- */
+    var BAIT_REPLIES={
+      bread:'面包屑撒下去了！锦鲤呼啦一下抢过来，金鱼慢悠悠地凑，热带鱼围着啄；鲶鱼在塘底没兴趣，鲨鱼看都不看一眼。',
+      worm:'虫子撒下去了！鲶鱼贴着塘底冲过来抢，锦鲤也来凑热闹——鲨鱼张大嘴一口咬下去，水花四溅，旁边的小鱼吓得四散逃开！',
+      pellet:'鱼粮撒下去了！锦鲤抢得最凶，金鱼慢悠悠，热带鱼成群围上来，鲶鱼也从底下浮上来吃，鲨鱼冲过来张大嘴就是一口！'
+    };
+    window.runBait=function(kind){
+      var pp=scene && scene.userData.pondParts;
+      if(!pp){ say('3D 场景没启动，撒不了饵。'); return; }
+      baitState.active=true; baitState.t=0; baitState.kind=kind; baitState.bit=false; baitState.scatter=0;
+      baitState.dur=kind==='bread'?7:(kind==='worm'?9:8);
+      var len=Math.hypot(pondPos.x, pondPos.z)||1;
+      baitState.x=-(pondPos.x/len)*0.55; baitState.z=-(pondPos.z/len)*0.55;
+      var bg=pp.baitGroup;
+      bg.position.set(baitState.x, 0.048, baitState.z);
+      var mat=bg.children.length?bg.children[0].material:null;
+      if(mat && mat.color) mat.color.set(kind==='bread'?'#e9dcbc':(kind==='worm'?'#c05a3a':'#7d5228'));
+      bg.children.forEach(function(pellet, i){
+        pellet.visible=true;
+        var a=i*2.4, rr=0.03+(i%5)*0.035;
+        pellet.position.set(Math.cos(a)*rr, 0, Math.sin(a)*rr);
+        pellet.scale.set(1, 0.7, kind==='worm'?2.4:1);
+        pellet.rotation.y=a;
+      });
+      SFX.splash();
+      say(BAIT_REPLIES[kind]||'饵撒下去了！', 3600);
+    };
     function humanCommand(cmd){
       var h=xiaohua;
       switch(cmd){
+        case '招手': setAction(h,'wave',2.6); SFX.pop(); say('小华：抬起手朝院里招了招，笑呵呵地打招呼。'); break;
+        case '说话': setAction(h,'chat',4.5); say('小华：'+DB.profiles.bendan.name+'、'+DB.profiles.goudan.name+'，今天也要乖乖的，不许拆家。'); break;
+        case '跳舞': setAction(h,'dance',4.5); SFX.jingle(); say('小华：原地蹦跶起来啦，两只手举得高高的，扭得可欢了！'); break;
+        case '喝茶': walkTo(h, new THREE.Vector3(-5.47,0,-2.88),'walkToTea',12,1.4); SFX.chime(); say('小华：坐下喝杯热茶。'); break;
+        case '历历':
+          h.spinFrom=h.group.rotation.y;
+          setAction(h,'lili',4.4); SFX.call();
+          setTimeout(function(){ say('小华：历历～历历～', 2400); }, 2150);
+          say('小华原地稳稳转了一整圈，又朝院里招招手。'); break;
         case '伸展运动': setAction(h,'stretch',4); SFX.pop(); say('小华：伸展一下，活动活动。'); break;
         case '打雪仗': setAction(h,'snowball',3.6); SFX.splash(); say('小华：看招，雪球来啦！'); break;
         case '扫雪': walkTo(h, new THREE.Vector3(2.2,0,0.6),'walkToSweep',12,1.4); SFX.dig(); say('小华：扫扫雪，院子干净点。'); break;
@@ -2936,7 +3940,6 @@
           walkTo(h, bowlB.position.clone().add(new THREE.Vector3(-0.4,0,0.3)),'walkToFeed',12,1.4);
           setTimeout(function(){ SFX.munch(); if(bendan) setAction(bendan,'eat',3); if(goudan) setAction(goudan,'eat',3); }, 2600);
           say('小华：开饭啦，都过来吃。'); break;
-        case '喝茶聊天': walkTo(h, new THREE.Vector3(-5.47,0,-2.88),'walkToTea',12,1.4); SFX.chime(); say('小华：坐下喝杯热茶。'); break;
         case '看电视': walkTo(h, (scene.userData.sofa? scene.userData.sofa.position.clone() : new THREE.Vector3(-1.6,0,-2.7)),'walkToTvH',12,1.4); SFX.tv(); say('小华：坐沙发上看会儿电视。'); break;
         case '听收音机': setAction(h,'stand',2); say('小华：收音机能听啦，就在下面的面板里搜歌。'); if(window.setCmdTab) window.setCmdTab('radio'); var rc=$('cmdCard'); if(rc) rc.scrollIntoView({behavior:'smooth', block:'center'}); break;
         case '打太极': setAction(h,'taichi',5.5); SFX.taichi(); say('小华：慢慢来，打一套太极。'); break;
@@ -2959,6 +3962,11 @@
           else if(arrived==='walkToLights'){ setAction(a,'hanglights',4); SFX.chime(); }
           else if(arrived==='walkToFeed'){ setAction(a,'feed',3); }
           else if(arrived==='walkToTea'){ setAction(a,'tea',4); }
+          else if(arrived==='walkToSleep'){ setAction(a,'sleep',6); faceToward(a, 3.2, -4.4); SFX.snore(); }
+          else if(arrived==='walkToFish'){ setAction(a,'fishing',8); facePond(a); }
+          else if(arrived==='walkToCatch'){ setAction(a,'catchfish',4.2); facePond(a); }
+          else if(arrived==='walkToTvLie'){ a.group.position.y=SOFA_SEAT_Y+0.04; setAction(a,'watchtvlie',6); a.group.position.y=SOFA_SEAT_Y+0.04; if(scene.userData.tvWall) faceToward(a, scene.userData.tvWall.position.x, scene.userData.tvWall.position.z); SFX.tv(); }
+          else if(arrived==='walkToTvSnack'){ a.group.position.y=SOFA_SEAT_Y; setAction(a,'watchtvsnack',6); a.group.position.y=SOFA_SEAT_Y; placeDrumstick(a); if(scene.userData.tvWall) faceToward(a, scene.userData.tvWall.position.x, scene.userData.tvWall.position.z); SFX.munch(); }
           else if(arrived==='fetch'){
             if(a.fetchStage===0){ a.fetchStage=1; a.target=new THREE.Vector3(xiaohua.group.position.x+0.7,0,xiaohua.group.position.z+0.5); a.speed=3.0; ball.visible=false; setAction(a,'fetch',14); a.actionT=0; }
             else { ball.visible=true; ball.position.set(g.position.x+0.5,0.13,g.position.z+0.3); setAction(a,'wag',2.5); SFX.chime(); }
@@ -2982,8 +3990,9 @@
         }
         /* 复位到待机姿势，再按当前动作叠加 */
         a.tilt.rotation.x=0; a.tilt.rotation.z=0;
-        a.inner.rotation.y=0; a.inner.position.y=-0.1;
+        a.inner.rotation.y=0; a.inner.rotation.z=0; a.inner.position.y=-0.1;
         a.head.rotation.x=0; a.head.rotation.z=0;
+        if(a.rod){ a.rod.visible=(act==='fishing'||act==='catchfish'); if(act!=='catchfish') a.rod.rotation.z=0; }
         a.tongue.visible=(act==='happy'||act==='wag'||act==='eatleg'||act==='dance');
         var wagAmp=0.16, wagFreq=2.2;
         if(act==='wag'||act==='happy'){ wagAmp=0.62; wagFreq=13; }
@@ -2997,9 +4006,12 @@
         a.ears[0].rotation.x=0.06*Math.sin(a.t*2.1); a.ears[1].rotation.x=0.06*Math.cos(a.t*1.9);
         var sitK=false;
         switch(act){
-          case 'sit': case 'watchtv': sitK=true; break;
+          case 'sit': case 'watchtv': case 'fishing': case 'catchfish': sitK=true; break;
           case 'bark': a.head.rotation.x=-0.14*Math.abs(Math.sin(a.actionT*9)); a.inner.position.y=-0.1+0.03*Math.abs(Math.sin(a.actionT*9)); break;
+          case 'whine': a.head.rotation.z=0.3*Math.sin(a.actionT*2.1); a.head.rotation.x=-0.1; break;
           case 'spin': g.rotation.y+=dt*7; break;
+          case 'roll': (function(){ var p=Math.min(a.actionT/2.2,1); var e=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2; a.inner.rotation.z=e*Math.PI*2; a.inner.position.y=-0.16+Math.sin(p*Math.PI)*0.06; })(); break;
+          case 'jump': g.position.y=Math.abs(Math.sin(a.actionT*5.6))*0.42; break;
           case 'eat': case 'eatleg': a.head.rotation.x=0.5+0.1*Math.sin(a.actionT*7); break;
           case 'sleep': a.inner.position.y=-0.27; a.tilt.rotation.z=0.12; a.head.rotation.x=0.3; break;
           case 'stretch': a.tilt.rotation.x=0.3; a.head.rotation.x=-0.25; break;
@@ -3008,20 +4020,47 @@
           case 'dance': a.inner.position.y=-0.1+Math.abs(Math.sin(a.actionT*6.2))*0.22; a.inner.rotation.y=Math.sin(a.actionT*3.1)*0.35; break;
           case 'happy': a.inner.position.y=-0.1+Math.abs(Math.sin(a.actionT*10))*0.07; break;
           case 'sniff': a.head.rotation.x=0.45; break;
+          case 'fishing': if(a.bobber) a.bobber.position.y=0.1+Math.sin(a.t*2.4)*0.025; break;
+          case 'catchfish':
+            if(a.bobber) a.bobber.position.y=0.1+Math.sin(a.t*3.2)*0.03;
+            if(a.actionT>=1.5 && !a.catchFired){ a.catchFired=true; spawnCatchFlight(a); }
+            if(a.catchFired && a.rod) a.rod.rotation.z=Math.sin(a.actionT*18)*0.045;
+            break;
+          case 'watchtvlie': a.tilt.rotation.x=-1.12; a.head.rotation.x=-0.55; break;
+          case 'watchtvsnack': a.tilt.rotation.x=-0.52; a.head.rotation.x=0.3+0.13*Math.sin(a.actionT*6.5); break;
         }
         if(sitK){ a.tilt.rotation.x=-0.52; a.head.rotation.x=-0.15; }
-        if(!act && !moving && Math.random()<dt*0.25){ setAction(a, Math.random()<0.5?'sniff':'idle2', 2.5); }
+        if(!act && !moving){
+          /* 自主活动：大多时候闻闻看看，偶尔自己在院里溜达一圈（下大雨躲雨时不出去） */
+          if(Math.random()<dt*0.22){ setAction(a, Math.random()<0.5?'sniff':'idle2', 2.5); }
+          else if(!shelterOn && Math.random()<dt*0.055){
+            var wang=Math.random()*Math.PI*2, wrr=1.8+Math.random()*3.6;
+            walkTo(a, new THREE.Vector3(Math.cos(wang)*wrr,0,Math.sin(wang)*wrr), 'walk', 10, 1.0);
+          }
+        }
       } else {
         var hAmp=moving?0.5:0, hFreq=9;
         for(var hi2=0;hi2<a.legs.length;hi2++){
           a.legs[hi2].rotation.x=hAmp*Math.sin(a.t*hFreq+hi2*Math.PI);
         }
         a.upper.position.y=0; a.upper.rotation.y=0; a.upper.rotation.z=0; a.upper.rotation.x=0;
+        a.head.rotation.x=0; a.head.rotation.z=0;
         a.arms[0].rotation.x=0; a.arms[0].rotation.z=0.12;
         a.arms[1].rotation.x=0; a.arms[1].rotation.z=-0.12;
         if(moving){ a.arms[0].rotation.x=0.4*Math.sin(a.t*8); a.arms[1].rotation.x=-0.4*Math.sin(a.t*8); }
         else { a.arms[0].rotation.x=0.05*Math.sin(a.t*1.6); a.arms[1].rotation.x=0.05*Math.cos(a.t*1.6); }
         switch(act){
+          case 'wave': a.arms[1].rotation.z=2.35+0.35*Math.sin(a.actionT*9); a.arms[1].rotation.x=0; break;
+          case 'chat': a.head.rotation.x=0.09*Math.sin(a.actionT*3.2); a.arms[0].rotation.x=-0.45+0.16*Math.sin(a.actionT*2.4); a.arms[1].rotation.x=-0.3+0.16*Math.cos(a.actionT*2.1); break;
+          case 'dance': a.upper.rotation.y=0.42*Math.sin(a.actionT*4.4); a.upper.position.y=Math.abs(Math.sin(a.actionT*5.6))*0.09; a.arms[0].rotation.z=-2.4+0.3*Math.sin(a.actionT*4.4); a.arms[1].rotation.z=2.4+0.3*Math.cos(a.actionT*4.4); break;
+          case 'lili':
+            if(a.actionT<2.3){
+              var lp=Math.min(a.actionT/2.3,1), le=lp<0.5?2*lp*lp:1-Math.pow(-2*lp+2,2)/2;
+              g.rotation.y=(a.spinFrom||0)+le*Math.PI*2;
+            } else {
+              a.arms[1].rotation.z=2.35+0.35*Math.sin((a.actionT-2.3)*9); a.arms[1].rotation.x=0;
+            }
+            break;
           case 'stretch': a.arms[0].rotation.z=-2.5+0.2*Math.sin(a.actionT*2.4); a.arms[1].rotation.z=2.5-0.2*Math.sin(a.actionT*2.4); a.upper.position.y=0.04*Math.sin(a.actionT*2.4); break;
           case 'snowball': a.arms[1].rotation.x=-2.1*Math.abs(Math.sin(a.actionT*3.4)); a.arms[0].rotation.x=0.7*Math.sin(a.actionT*3.4); break;
           case 'sweep': a.arms[0].rotation.x=-0.65; a.arms[1].rotation.x=-0.5; a.upper.rotation.z=0.13*Math.sin(a.actionT*3.2); break;
@@ -3031,6 +4070,8 @@
           case 'watchtv': a.upper.position.y=-0.3; a.legs[0].rotation.x=-1.15; a.legs[1].rotation.x=-1.15; break;
           case 'taichi': a.arms[0].rotation.z=-1.1+0.5*Math.sin(a.actionT*1.5); a.arms[1].rotation.z=1.1+0.5*Math.cos(a.actionT*1.5); a.upper.rotation.y=0.3*Math.sin(a.actionT*0.75); break;
         }
+        /* 小华待机：手头没活时偶尔朝院里招招手 */
+        if(!act && !moving && Math.random()<dt*0.05){ setAction(a,'wave',2.4); }
       }
     }
 
@@ -3058,21 +4099,57 @@
       camAz=HOME.az; camPol=HOME.pol; zoomMul=1; syncDist(); camTarget.set(HOME.tx,HOME.ty,HOME.tz);
       $('tiltRange').value=Math.round(92-HOME.pol*180/Math.PI); say('视角复位啦。');
     });
-    $('btnFs').addEventListener('click', function(){
+    /* 全屏：iPhone 优先——先试浏览器全屏接口，不行就用 CSS 铺满；退出两种都认，
+       全屏里另有明确的「退出全屏」按钮（.fs 时才显示） */
+    var fsCssOn=false;
+    function fsActive(){ return !!document.fullscreenElement || fsCssOn; }
+    function applyFsClass(){
+      $('sceneShell').classList.toggle('fs', fsActive());
+      setTimeout(resize, 120);
+    }
+    function enterFs(){
       var shell=$('sceneShell');
-      if(document.fullscreenElement){ document.exitFullscreen(); }
-      else if(shell.requestFullscreen){ shell.requestFullscreen().catch(function(){}); }
-      shell.classList.toggle('fs', !document.fullscreenElement);
-      setTimeout(resize, 350);
-    });
+      fsCssOn=true; /* 先按 CSS 方案占位，全屏接口成功后 fullscreenchange 会再确认 */
+      applyFsClass();
+      if(shell.requestFullscreen){
+        var p=shell.requestFullscreen();
+        if(p && p.catch) p.catch(function(){ /* 接口被拒（多见于 iPhone）：保持 CSS 全屏 */ });
+      }
+    }
+    function exitFs(){
+      fsCssOn=false;
+      if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+      applyFsClass();
+    }
+    $('btnFs').addEventListener('click', function(){ if(fsActive()) exitFs(); else enterFs(); });
+    $('btnExitFs').addEventListener('click', function(){ exitFs(); });
     document.addEventListener('fullscreenchange', function(){
-      $('sceneShell').classList.toggle('fs', !!document.fullscreenElement);
-      setTimeout(resize, 100);
+      if(document.fullscreenElement){ fsCssOn=false; /* 接口全屏接管了，CSS 标记撤下 */ }
+      applyFsClass();
     });
-    /* 拖动平移 + 捏合缩放（场景建好后由 bootScene 调用绑定） */
+    /* 隐藏场景：收起 3D 不渲染，省电省性能；显示小院按钮接回来 */
+    window.setSceneHidden=function(on, silent){
+      DB.settings.sceneHidden=!!on;
+      save();
+      $('sceneShell').style.display=on?'none':'';
+      var hint=document.querySelector('.scene-hint');
+      if(hint) hint.style.display=on?'none':'';
+      $('sceneShowBar').classList.toggle('open', !!on);
+      if(window.syncSettingsUI) window.syncSettingsUI();
+      if(!on) setTimeout(resize, 60);
+      if(!silent) say(on?'场景藏起来啦，想看点「显示小院」。':'小院回来啦。');
+    };
+    $('btnHideScene').addEventListener('click', function(){ window.setSceneHidden(true); });
+    $('btnShowScene').addEventListener('click', function(){ window.setSceneHidden(false); });
+    /* 名牌显隐（设置里的显示设置） */
+    window.applyTagsVisibility=function(){
+      $('tagLayer').style.display = DB.settings.tags===false ? 'none' : '';
+    };
+    /* 手势（和原版同一套映射）：单指拖动旋转视角、双指拖动平移、双指捏合缩放；
+       挪物品模式下单指改为拖动物品。圆盘和俯仰滑杆照旧保留。 */
     function bindPointerControls(){
       if(!renderer) return;
-      var el=renderer.domElement, pts={}, lastPinch=0, moved=0, downT=0;
+      var el=renderer.domElement, pts={}, lastPinch=0, lastMid=null, moved=0, downT=0;
       el.addEventListener('pointerdown', function(e){ pts[e.pointerId]={x:e.clientX,y:e.clientY}; moved=0; downT=Date.now(); el.setPointerCapture(e.pointerId); });
       el.addEventListener('pointermove', function(e){
         if(!pts[e.pointerId]) return;
@@ -3080,33 +4157,42 @@
         var ids=Object.keys(pts);
         if(ids.length===2){
           var a=pts[ids[0]], b=pts[ids[1]], d=Math.hypot(a.x-b.x,a.y-b.y);
+          var mid={ x:(a.x+b.x)/2, y:(a.y+b.y)/2 };
           if(lastPinch>0){ zoomMul=Math.max(0.3, Math.min(3.2, zoomMul*(lastPinch/d))); syncDist(); }
-          lastPinch=d; moved=99;
+          lastPinch=d;
+          if(lastMid){
+            var mdx=mid.x-lastMid.x, mdy=mid.y-lastMid.y;
+            var s2=camDist*0.0016;
+            var fx2=Math.sin(camAz), fz2=Math.cos(camAz), rx2=Math.cos(camAz), rz2=-Math.sin(camAz);
+            camTarget.x-= (rx2*mdx - fx2*mdy)*s2; camTarget.z-= (rz2*mdx - fz2*mdy)*s2;
+            camTarget.x=Math.max(-5.5,Math.min(5.5,camTarget.x));
+            camTarget.z=Math.max(-5.5,Math.min(5.5,camTarget.z));
+          }
+          lastMid=mid; moved=99;
         } else if(ids.length===1 && moveTarget){
           var gp=groundPoint(e);
           if(gp){
+            var lim=moveTarget.userData.movableKey==='pond'?15.5:7.6;
             var gr=Math.hypot(gp.x,gp.z);
-            if(gr>7.6){ gp.x*=7.6/gr; gp.z*=7.6/gr; }
+            if(gr>lim){ gp.x*=lim/gr; gp.z*=lim/gr; }
             moveTarget.position.set(gp.x,0,gp.z);
           }
           moved=99;
         } else if(ids.length===1){
           var dx=e.clientX-prev.x, dy=e.clientY-prev.y;
           moved+=Math.abs(dx)+Math.abs(dy);
-          var s=camDist*0.0016;
-          var fx=Math.sin(camAz), fz=Math.cos(camAz), rx=Math.cos(camAz), rz=-Math.sin(camAz);
-          camTarget.x-= (rx*dx - fx*dy)*s; camTarget.z-= (rz*dx - fz*dy)*s;
-          camTarget.x=Math.max(-5.5,Math.min(5.5,camTarget.x));
-          camTarget.z=Math.max(-5.5,Math.min(5.5,camTarget.z));
+          camAz-=dx*0.0052;
+          camPol=Math.max(0.24, Math.min(1.3, camPol+dy*0.0042));
+          $('tiltRange').value=Math.round(92-camPol*180/Math.PI);
         }
       });
       function up(e){
         delete pts[e.pointerId];
-        if(Object.keys(pts).length<2) lastPinch=0;
+        if(Object.keys(pts).length<2){ lastPinch=0; lastMid=null; }
         if(moved<6 && Date.now()-downT<350) handleTap(e);
       }
       el.addEventListener('pointerup', up);
-      el.addEventListener('pointercancel', function(e){ delete pts[e.pointerId]; lastPinch=0; });
+      el.addEventListener('pointercancel', function(e){ delete pts[e.pointerId]; lastPinch=0; lastMid=null; });
       el.addEventListener('wheel', function(e){ e.preventDefault(); zoomMul=Math.max(0.3, Math.min(3.2, zoomMul*(e.deltaY>0?1.09:0.92))); syncDist(); }, {passive:false});
       el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
     }
@@ -3137,9 +4223,22 @@
       var dB=hitDist(bendan.group), dG=hitDist(goudan.group), dH=hitDist(u.house), dT=hitDist(u.tree), dP=hitDist(u.pond);
       var dS=hitDist(u.sofa), dPv=hitDist(u.pavilion), dF=hitDist(u.furniture);
       var dTv=hitDist(u.tvWall), dDh=hitDist(u.doghouse), dDesk=hitDist(u.desk), dPost=hitDist(u.post);
-      var best=Math.min(dB,dG,dH,dT,dP,dS,dPv,dTv,dDh,dDesk,dPost,dF);
+      var dHosp=hitDist(u.hospital), dVet=hitDist(u.vet);
+      var best=Math.min(dB,dG,dH,dT,dP,dS,dPv,dTv,dDh,dDesk,dPost,dF,dHosp,dVet);
       if(best>1e8) return;
       var now=Date.now();
+      if(best===dHosp||best===dVet){
+        showPage('health');
+        var vc=$('vetCard'); if(vc) setTimeout(function(){ vc.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+        say(best===dVet?'兽医：带狗狗来打针、做驱虫，或者对一对疫苗记录，都在这儿。':'这是宠物医院，兽医就在门口。健康记录、疫苗时间表和兽医核对都在健康页。');
+        return;
+      }
+      if(best===dP){
+        if(lastObjTap.obj===u.pond && now-lastObjTap.t<450){ enterMoveMode(u.pond); lastObjTap={obj:null,t:0}; return; }
+        lastObjTap={obj:u.pond,t:now};
+        showPage('health'); SFX.splash(); say('鱼塘里的鱼游得正欢。再点一下鱼塘，就能拖着它挪位置，围栏会跟着重建。');
+        return;
+      }
       if(best===dS||best===dPv||best===dF){
         var g2=best===dS?u.sofa:(best===dPv?u.pavilion:u.furniture);
         if(lastObjTap.obj===g2 && now-lastObjTap.t<450){ enterMoveMode(g2); lastObjTap={obj:null,t:0}; }
@@ -3165,7 +4264,6 @@
       if(best===dDesk){ showPage('diary'); say('在日记桌前记日记吧。'); }
       else if(best===dPost){ showPage('growth'); say('到身高杆量一量，长高了没？'); }
       else if(best===dT){ showPage('growth'); say('圣诞树下量一量，长高了没？'); }
-      else if(best===dP){ showPage('health'); SFX.splash(); say('鱼塘里的鱼游得正欢。健康记录在这边。'); }
     }
 
     /* ---------- 电视墙屏幕绘制（画布 512×288，按 256×144 逻辑尺寸画，2 倍铺满整屏） ---------- */
@@ -3174,6 +4272,15 @@
       if(!u.tvCtx) return;
       var ctx=u.tvCtx, mode=window.__tvMode||'cartoon';
       ctx.setTransform(2,0,0,2,0,0);
+      /* 开关指示灯 + 亮度：关机时屏幕全黑、指示灯变红；亮度乘在屏幕材质上 */
+      if(u.wallScreen && u.wallScreen.screenMat) u.wallScreen.screenMat.color.setScalar(window.__tvBrightness==null?1:window.__tvBrightness);
+      if(window.__tvPowerOn===false){
+        ctx.fillStyle='#000000'; ctx.fillRect(0,0,256,144);
+        u.tvTex.needsUpdate=true;
+        if(u.tvLamp) u.tvLamp.material.color.set('#d8404f');
+        return;
+      }
+      if(u.tvLamp) u.tvLamp.material.color.set('#7dd87d');
       if(mode==='video'){
         if(window.__videoDrawable==null && window.__checkVideoDrawable) window.__checkVideoDrawable();
         if(window.__videoDrawable && window.__tvVideoEl && window.__tvVideoEl.readyState>=2){
@@ -3230,17 +4337,52 @@
     function loop(){
       requestAnimationFrame(loop);
       if(!renderer) return;
+      if(DB.settings && DB.settings.sceneHidden) return; /* 场景藏起来时不渲染，省电 */
       var dt=Math.min(clock.getDelta(), 0.05), t=clock.elapsedTime;
       for(var i=0;i<actors.length;i++) animateActor(actors[i], dt);
-      /* 鱼塘里的鱼（塘本地坐标，绕塘心游，尾巴左右摆）+ 水纹 */
+      /* 鱼塘里的鱼（塘本地坐标，绕塘心游，尾巴左右摆）+ 水纹；撒了饵就按种类围过来抢 */
       var pp=scene.userData.pondParts;
       if(pp){
+        if(baitState.active){
+          baitState.t+=dt;
+          if(!baitState.bit && baitState.kind!=='bread' && baitState.t>2.2){
+            baitState.bit=true; baitState.scatter=1.1; SFX.splash();
+          }
+          if(baitState.scatter>0) baitState.scatter-=dt;
+          if(baitState.t>=baitState.dur){
+            baitState.active=false;
+            pp.baitGroup.children.forEach(function(pl){ pl.visible=false; });
+          }
+        }
         for(var fi=0;fi<pp.swimmers.length;fi++){
           var sw=pp.swimmers[fi];
           var th=sw.phase+t*sw.speed;
-          sw.group.position.set(Math.cos(th)*sw.r, sw.yBase+0.006*Math.sin(t*2+sw.bobPhase), Math.sin(th)*sw.r);
           var sgn=sw.speed>=0?1:-1;
-          sw.group.rotation.y=Math.atan2(-Math.sin(th)*sgn, Math.cos(th)*sgn);
+          var px=Math.cos(th)*sw.r, pz=Math.sin(th)*sw.r;
+          var hx=-Math.sin(th)*sgn, hz=Math.cos(th)*sgn;
+          if(baitState.active && sw.kind){
+            var mode='ignore';
+            if(sw.kind==='koi') mode='rush';
+            else if(sw.kind==='gold') mode='slow';
+            else if(sw.kind==='trop') mode='gather';
+            else if(sw.kind==='cat') mode=baitState.kind==='worm'?'rush':(baitState.kind==='pellet'?'slow':'ignore');
+            else if(sw.kind==='shark') mode=baitState.kind==='bread'?'ignore':'bite';
+            if(mode==='bite'){
+              var bk=Math.min(1, baitState.t*0.8);
+              px=px+(baitState.x-px)*bk; pz=pz+(baitState.z-pz)*bk;
+              hx=baitState.x-px+0.001; hz=baitState.z-pz;
+            } else if(mode!=='ignore'){
+              var br=mode==='rush'?0.16:(mode==='gather'?0.27:0.32);
+              var bph=sw.phase+t*(sw.speed*3+0.9);
+              var bx=baitState.x+Math.cos(bph)*br, bz=baitState.z+Math.sin(bph)*br;
+              var kk=mode==='slow'?Math.min(1,baitState.t*0.7):Math.min(1,baitState.t*1.6);
+              if(baitState.scatter>0) kk*=Math.max(0, 1-baitState.scatter);
+              px=px+(bx-px)*kk; pz=pz+(bz-pz)*kk;
+              hx=hx+(-Math.sin(bph)-hx)*kk; hz=hz+(Math.cos(bph)-hz)*kk;
+            }
+          }
+          sw.group.position.set(px, sw.yBase+0.006*Math.sin(t*2+sw.bobPhase), pz);
+          sw.group.rotation.y=Math.atan2(hx, hz);
           sw.fin.rotation.y=Math.sin(t*sw.tailRate+sw.phase)*0.55;
         }
         for(var ri2=0;ri2<pp.ripples.length;ri2++){
@@ -3283,7 +4425,43 @@
         var wisp=teaSteam[wi];
         wisp.position.y=wisp.userData.baseY+Math.sin(t*1.4+wi*1.3)*0.025;
       }
-      if(drumstick && drumstick.visible && bendan && !bendan.action && !goudan.action) drumstick.visible=false;
+      if(drumstick && drumstick.visible && bendan && !bendan.action) drumstick.visible=false;
+      if(drumstick2 && drumstick2.visible && goudan && !goudan.action) drumstick2.visible=false;
+      /* 钓到/放生的鱼在空中划弧线 */
+      for(var ffi=fishFlights.length-1;ffi>=0;ffi--){
+        var fl=fishFlights[ffi];
+        fl.t+=dt;
+        var fp=Math.min(fl.t/fl.dur,1);
+        fl.mesh.position.lerpVectors(fl.from, fl.to, fp);
+        fl.mesh.position.y+=Math.sin(fp*Math.PI)*1.15;
+        if(fl.spin) fl.mesh.rotation.y+=dt*7;
+        if(fp>=1){ fishFlights.splice(ffi,1); if(fl.onDone) fl.onDone(); }
+      }
+      /* 鱼缸里的鱼轻轻摆尾 */
+      for(var tfi=0;tfi<tankFish.length;tfi++){
+        var tfm=tankFish[tfi];
+        tfm.rotation.y=0.6+Math.sin(t*2+tfi*1.7)*0.35;
+        tfm.position.y=(tfm.userData.baseY||0.3)+Math.sin(t*1.8+tfi)*0.015;
+      }
+      /* 睡觉的 Zzz 气泡：浮在睡着的狗头顶，一明一暗 */
+      [[bendan,zzzB],[goudan,zzzG]].forEach(function(pair){
+        var d=pair[0], sp=pair[1];
+        if(!d||!sp) return;
+        var sleeping=d.action==='sleep';
+        sp.visible=sleeping;
+        if(sleeping){
+          sp.position.set(d.group.position.x+0.3, d.group.position.y+1.02+0.12*Math.sin(t*1.6), d.group.position.z+0.1);
+          sp.material.opacity=0.55+0.35*Math.sin(t*2.2);
+        }
+      });
+      /* 兽医待机：站在医院门口，时不时招手喊小狗过来检查 */
+      var vp=scene.userData.vetParts;
+      if(vp && vp.armR){
+        vetArmT+=dt;
+        var vetWaving=(vetArmT%9)<2.2;
+        vp.armR.rotation.z=vetWaving? -2.3+0.3*Math.sin(t*8) : -0.15;
+        vp.armR.rotation.x=vetWaving? 0 : -0.5;
+      }
       /* 雾距跟着缩放倍数等比变：拉近时雾同步拉近，不糊细节 */
       var zk=camDist/HOME.dist, fs=Math.max(zk,0.45);
       scene.fog.near=fogBaseNear*fs; scene.fog.far=fogBaseFar*fs;
@@ -3468,6 +4646,10 @@
       radioIdx=-1;
       renderRadioResults();
       radioBusy=false;
+      if(favPlayPending){
+        favPlayPending=false;
+        if(radioSongs.length){ playRadioSong(0); return; }
+      }
       if(!radioSongs.length){
         $('radioResults').innerHTML='<div class="empty">五个源都没搜到「'+esc(kw)+'」。看上面的源状态：有的是接口不让浏览器直连，有的是这个网络下被限制——不是假装搜过。</div>';
       }
@@ -3665,6 +4847,43 @@
       var chips=document.querySelectorAll('#paneWrap .chip-row button');
       for(var i=0;i<chips.length;i++) chips[i].addEventListener('click', function(){ radioSearch(this.getAttribute('data-q')); });
     })();
+    /* ---------- 我的歌单（存在本地，点歌名就搜出来放） ---------- */
+    var favPlayPending=false;
+    function renderFavList(){
+      var box=$('favList');
+      if(!box) return;
+      var favs=(DB && DB.favs)||[];
+      if(!favs.length){
+        box.innerHTML='<p class="note">「我的歌单」还是空的。搜首歌放起来，点播放条里的「＋ 加入歌单」就存进来了。</p>';
+        return;
+      }
+      box.innerHTML='<p class="note" style="margin-bottom:6px">我的歌单（'+favs.length+' 首）：</p>'+favs.map(function(f, i){
+        return '<div class="fav-row"><span class="grow"><span class="t">'+esc(f.title)+'</span><br /><span class="a">'+esc(f.artist||'')+'</span></span>'
+          +'<button type="button" data-favplay="'+i+'">▶ 放</button>'
+          +'<button type="button" data-favdel="'+i+'">删</button></div>';
+      }).join('');
+      var ps=box.querySelectorAll('[data-favplay]'), ds=box.querySelectorAll('[data-favdel]'), i;
+      for(i=0;i<ps.length;i++) ps[i].addEventListener('click', function(){
+        var f=DB.favs[parseInt(this.getAttribute('data-favplay'),10)];
+        if(!f) return;
+        favPlayPending=true;
+        radioSearch((f.title+' '+(f.artist||'')).trim());
+      });
+      for(i=0;i<ds.length;i++) ds[i].addEventListener('click', function(){
+        DB.favs.splice(parseInt(this.getAttribute('data-favdel'),10),1);
+        save(); renderFavList();
+      });
+    }
+    $('rbFav').addEventListener('click', function(){
+      if(radioIdx<0 || !radioSongs[radioIdx]){ $('rbStatus').textContent='先放一首歌，再把它加入歌单。'; return; }
+      var s=radioSongs[radioIdx];
+      var exists=DB.favs.some(function(f){ return f.title===s.title && f.artist===s.artist; });
+      if(exists){ $('rbStatus').textContent='《'+s.title+'》已经在歌单里了。'; return; }
+      DB.favs.push({ title:s.title, artist:s.artist });
+      save(); renderFavList();
+      $('rbStatus').textContent='《'+s.title+'》已加入「我的歌单」。';
+    });
+    renderFavList();
     window.__radioSearch=radioSearch;
 
     /* ================= 电视：39 个点播源 ================= */
@@ -4126,6 +5345,29 @@
       window.__tvCard=null;
       window.__tvMode='cartoon';
     }
+    /* ---------- 院里电视：电源 + 亮度 + 开关指示灯（电视面板顶部那排） ---------- */
+    window.__tvPowerOn=true;
+    window.__tvBrightness=1;
+    function syncTvPowerUI(){
+      var on=window.__tvPowerOn!==false;
+      $('tvPowerBtn').textContent=on?'⏻ 院里电视：开':'⏻ 院里电视：关';
+      $('tvLampTag').textContent=on?'指示灯：绿（开）':'指示灯：红（关）';
+    }
+    $('tvPowerBtn').addEventListener('click', function(){
+      window.__tvPowerOn=window.__tvPowerOn===false?true:false;
+      if(!window.__tvPowerOn) tvScreenOff();
+      syncTvPowerUI();
+    });
+    $('tvBright').addEventListener('input', function(){
+      window.__tvBrightness=parseInt(this.value,10)/100;
+    });
+    syncTvPowerUI();
+    /* 全屏播放器亮度：直接调视频画面亮度 */
+    $('poBright').addEventListener('input', function(){
+      var v=parseInt(this.value,10);
+      video.style.filter='brightness('+(v/100)+')';
+      $('poBrightVal').textContent=v+'%';
+    });
     </script>
     <script>
     'use strict';
