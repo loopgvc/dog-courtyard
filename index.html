@@ -400,9 +400,10 @@
           </div>
           <div class="wx-badge glass" id="wxBadge" style="display:none" title="双击可以藏起来">
             <div class="wx-txt">
-              <div class="wx-main"><span id="wxTime">--:--</span> · 石狮 <span id="wxTemp">--°</span> <span id="wxCond">天气加载中</span></div>
-              <div class="wx-sub" id="wxSub">正在取石狮实时天气…</div>
+              <div class="wx-main"><span id="wxTime">--:--</span> · <span id="wxCity">定位中</span> <span id="wxTemp">--°</span> <span id="wxCond">天气加载中</span></div>
+              <div class="wx-sub" id="wxSub">正在定位你所在的位置…</div>
             </div>
+            <button type="button" class="wx-btn" id="wxLocate" title="重新定位当地天气">📍</button>
             <button type="button" class="wx-btn" id="wxSpeak" title="语音播报天气">🔊</button>
           </div>
           <button type="button" class="wx-pill" id="wxPill" style="display:none">天气</button>
@@ -592,7 +593,7 @@
           </div>
           <p class="note" id="dataMsg"></p>
           <h3 class="sub">收音机 / 电视 / 天气的现状</h3>
-          <p class="note">收音机和电视是<b>浏览器直连</b>：收音机直接连网易云、QQ、酷狗、酷我、iTunes 五个公开接口搜歌试播（只放在线原版，没有合成曲顶替），电视直连 39 个点播源和每日扫描的直播列表，都不用服务器。每个源通不通、为什么失败，会在面板的源状态里如实显示；被接口跨域或风控挡住的源不会假装搜到东西。天气由同目录的 weather.json 取石狮实时天气：<b>主源是中国天气网石狮站（101230510）的实况观测</b>，由 GitHub Actions 每 10 分钟在服务端取好写进 weather.json（浏览器直连中国天气网会被它的 Referer 检查拦住拿 403，所以改成读这个定时文件），Open-Meteo 只作备用和交叉核对——两边对下没下雨说法不一致时以实况为准，不让院里下不存在的雨；每 5 分钟自动刷新一次，三个源都取不到就如实显示取不到，不编天气。挖掘机和其它玩具不在小院里，它们在 Muse 里单独的「玩具空间」里玩，这个静态版跳不过去，所以这边没有放假入口。</p>
+          <p class="note">收音机和电视是<b>浏览器直连</b>：收音机直接连网易云、QQ、酷狗、酷我、iTunes 五个公开接口搜歌试播（只放在线原版，没有合成曲顶替），电视直连 39 个点播源和每日扫描的直播列表，都不用服务器。每个源通不通、为什么失败，会在面板的源状态里如实显示；被接口跨域或风控挡住的源不会假装搜到东西。天气<b>自动定位当地</b>：打开页面先问浏览器要位置（GPS），拿到后按你所在的经纬度取当地实时天气，角标上会显示城市名；拒绝定位或浏览器拿不到位置时，改按 IP 大概估算所在城市；两种都失败才回退到默认的石狮，谁打开看的都是自己当地的天气。天气数据由浏览器直连 Open-Meteo 按定位坐标取（全球可用）；定位落在石狮附近时，额外用中国天气网石狮站（101230510）的实况观测交叉核对，下没下雨说法不一致时以实况为准，不让院里下不存在的雨。点角标上的 📍 可以重新定位。每 5 分钟自动刷新一次（位置不变，只重取天气），取不到就如实显示取不到，不编天气。定位只在你这台设备的浏览器里用，不上传、不保存。挖掘机和其它玩具不在小院里，它们在 Muse 里单独的「玩具空间」里玩，这个静态版跳不过去，所以这边没有放假入口。</p>
         </div>
       </section>
 
@@ -993,10 +994,10 @@
     });
 
     /* ================= 设置：版本 / 导入导出 ================= */
-    var EMBED_VER={ version:'v1.3.1', notes:'天气取不到的根因修了：中国天气网会按 Referer/Origin 拦浏览器跨域请求，静态页直连永远 403；改成读同目录 weather.json，由 GitHub Actions 每 10 分钟在服务端带正确 Referer 取好写死（.github/workflows/weather.yml），页面 5 分钟刷新一次读它；直连中国天气网和 Open-Meteo 仍作后备，过期的 weather.json 也留着当最后兜底。其余与 v1.3.0 一致：同步原版小院 v83，建模对齐，挖掘机已移出。' };
+    var EMBED_VER={ version:'v1.4.0', notes:'天气改成自动定位当地：打开先用浏览器 GPS 定位，按所在经纬度取当地天气并在角标显示城市名；拒绝定位或拿不到位置时按 IP 估算城市；都失败才回退默认石狮。天气数据按定位坐标从 Open-Meteo 取（全球可用、时区跟随当地），定位在石狮附近时仍用中国天气网石狮站实况交叉核对。角标新增 📍 按钮可重新定位，语音播报改说当地城市。其余不变：同步原版小院 v83 的建模对齐、天气每 5 分钟整页自动刷新、日记/成长/健康存 localStorage，收音机/电视浏览器直连公开接口。' };
     function checkVersion(){
       $('verNow').textContent='检查中…';
-      fetch('data:application/json;base64,eyJub3RlcyI6IuWQjOatpeWOn+eJiOWwj+mZoiB2ODPvvIzph43ngrnmmK/lu7rmqKHlr7npvZDvvJrkuKTlj6rni5fvvIjnrKjom4vmtYXph5Hmr5vlpKflnIblpLTlnoLogLPnmb3og7jnmb3niKrpu5HpvLvlpLTlmLTlkajngbDpu5Hmr5vkuInmrrXlsL7lt7Tnmb3lsL7lsJbjgIHni5fom4vlhajpu5HmiLTpu5HpobnlnIjvvIzluKbmr5vlj5HnurnnkIbvvInjgIHlsI/ljY7jgIHlsI/ljY7nmoTlsI/lsYvvvIjmlZ7lvIDmraPpnaIr5YWo5aWX5a625YW377yJ44CB5Yir5aKF44CB54uX5bGL44CB5pel6K6w5qGM44CB6Lqr6auY5p2G44CB5Zyj6K+e5qCR44CB6Zuq5Lq644CB6bG85aGY77yI6ZSm6bKkL+mHkemxvC/ng63luKbpsbwv6bK26bG8L+myqOmxvO+8ieWSjOmSk+mxvOWPsOOAgeezluaenOadoee6ueWbtOagj++8iOe8uuWPo+aMieWhmOS9jeeOsOeul+OAgeafseWtkOeri+WcqOaymeWcn+WciOS4iu+8ieOAgeaCrOa1rueUteinhuWimSvnsr7oo4XnlLXop4bmn5zjgIHnuqLmo5Xlj4zkurrmspnlj5HjgIHkuq3lrZDjgIHpmaLlrZDlrrblhbfjgIHojLblh6DlpZfoo4XjgIHmoJHlkozngYzmnKjvvIzlhajpg6jnhafljp/niYjnmoTlvaLnirbjgIHlpKflsI/mr5TkvovjgIHpopzoibLjgIHmnZDotKjlkozlnKPor57oo4XppbDph43lgZrvvIzmkYbmlL7kvY3nva7lkozmnJ3lkJHkuZ/mjInljp/niYjvvJvpu5jorqTplZzlpLTlm57ljp/niYjlvIDlnLrop4bop5LvvIjovazop5IgMC41NeOAgeaegeinkue6piA1N8Kw44CB6Led56a7IDEy77yJ77yM5LiA5omT5byA5bCx6IO95a6M5pW055yL6KeB5pW05Liq5bCP6Zmi44CB55S16KeG5aKZ5q2j5a+56ZWc5aS044CB5Lit5aSu6I2J5Z2q56m65Ye65p2l77yb5YWJ57q/44CB5aSp56m65oyJ5aSp5rCU5YiG5qGj44CB5Zyw6Z2i6Zuq57q555CG6YO96Lef5Y6f54mI5LiA6Ie044CC5oyW5o6Y5py65pW05aWX5Yig6Zmk77yI6L2m5L2T44CB5ZCN54mM44CB5pGH5p2G44CB5Zub5Liq5Yqo5L2c5oyJ6ZKu5ZKM6am+6am25Luj56CB6YO95Yig5bmy5YeA77yb546p5YW35ZyoIE11c2Ug6YeM5Y2V54us55qE546p5YW356m66Ze077yM6Z2Z5oCB54mI6Lez5LiN6L+H5Y6777yM6K6+572u6YeM5aaC5a6e6K+05piO77yM5rKh5pyJ5YGH5YWl5Y+j77yJ44CC5aSp5rCU5o2i5oiQ5Y6f54mI5YGa5rOV77ya5Lit5Zu95aSp5rCU572R55+z54uu56uZ77yIMTAxMjMwNTEw77yJ5a6e5Ya15Li65Li75rqQ77yMT3Blbi1NZXRlbyDlpIfnlKjlubbkuqTlj4nmoLjlr7nvvIzkuKTmupDlr7nkuIvmsqHkuIvpm6jor7Tms5XkuI3kuIDoh7Tml7bku6Xlrp7lhrXkuLrlh4bvvJvliLfmlrDmj5DliLDmlbTpobXnuqfliKvvvIzmr48gNSDliIbpkp/oh6rliqjlj5bkuIDmrKHvvIzol4/lnLrmma/jgIHnnIvml6XorrAv5oiQ6ZW/L+WBpeW6t+aXtuS5n+S4jeWBnOOAguWkqeawlOinkuagh+e8qeWbnuW3puS4iuinkuWwj+inkuagh++8jOS4jeWGjeebluS9j+WcuuaZr++8m+WQjeeJjOmhtumDqOiuqeW8gOmhtuagj+aMiemSruOAgeS4jemHjeWPoOOAgei0tOi+ueiHquWKqOW+gOmHjOaUtuOAguaJk+W8gOWFiOWHuueUu+mdouWGjeihpeaVsOaNruOAguWFtuS9meS/neaMge+8muW4g+WxgOOAgeeUteinhuWimeOAgeWbtOagj+OAgeS6reWtkOOAgemdouadv+agh+etvumhteOAgeaymeWPkS/kuq3lrZAv6Zmi5a2Q5a625YW35Y+M5Ye75Y+v5oyq44CB57yp5pS+5LiN57OK44CB546755KD5qih57OK6ZmN5qGj44CB5oyJ5L2P6K+06K+d5bey5YWz5o6J77yb5pel6K6wL+aIkOmVvy/lgaXlurfku43lrZggbG9jYWxTdG9yYWdl77yM5pS26Z+z5py6L+eUteinhuS7jeaYr+a1j+iniOWZqOebtOi/nuWFrOW8gOaOpeWPo+OAgiIsInJlcG8iOiJsb29wZ3ZjL2RvZy1jb3VydHlhcmQiLCJ2ZXJzaW9uIjoidjEuMy4wIn0=', { cache:'no-store' })
+      fetch('data:application/json;base64,eyJub3RlcyI6IuWkqeawlOaUueaIkOiHquWKqOWumuS9jeW9k+WcsO+8muaJk+W8gOWFiOeUqOa1j+iniOWZqCBHUFMg5a6a5L2N77yM5oyJ5omA5Zyo57uP57qs5bqm5Y+W5b2T5Zyw5aSp5rCU5bm25Zyo6KeS5qCH5pi+56S65Z+O5biC5ZCN77yb5ouS57ud5a6a5L2N5oiW5ou/5LiN5Yiw5L2N572u5pe25oyJIElQIOS8sOeul+WfjuW4gu+8m+mDveWksei0peaJjeWbnumAgOm7mOiupOefs+eLru+8jOiwgeaJk+W8gOeci+eahOmDveaYr+iHquW3seW9k+WcsOeahOWkqeawlOOAguWkqeawlOaVsOaNruaMieWumuS9jeWdkOagh+S7jiBPcGVuLU1ldGVvIOWPlu+8iOWFqOeQg+WPr+eUqOOAgeaXtuWMuui3n+maj+W9k+WcsO+8ie+8jOWumuS9jeWcqOefs+eLrumZhOi/keaXtuS7jeeUqOS4reWbveWkqeawlOe9keefs+eLruerme+8iDEwMTIzMDUxMO+8ieWunuWGteS6pOWPieaguOWvue+8jOS4i+ayoeS4i+mbqOS4jeS4gOiHtOS7peWunuWGteS4uuWHhuOAguinkuagh+aWsOWiniDwn5ONIOaMiemSruWPr+mHjeaWsOWumuS9je+8jOivremfs+aSreaKpeaUueivtOW9k+WcsOWfjuW4gu+8m+avjyA1IOWIhumSn+aVtOmhteiHquWKqOWIt+aWsO+8iOS9jee9ruS4jeWPmOOAgeWPqumHjeWPluWkqeawlO+8ieOAguWFtuS9meS/neaMgSB2MS4zLjDvvJrlkIzmraXljp/niYjlsI/pmaIgdjgzIOeahOW7uuaooeWvuem9kO+8iOS4pOWPqueLl+OAgeWwj+WNjuOAgeWwj+Wxi+OAgeWIq+WiheOAgeeLl+Wxi+OAgeaXpeiusOahjOOAgei6q+mrmOadhuOAgeWco+ivnuagkeOAgembquS6uuOAgemxvOWhmOWSjOmSk+mxvOWPsOOAgeezluaenOadoee6ueWbtOagj+OAgeeUteinhuWimSvnlLXop4bmn5zjgIHlj4zkurrmspnlj5HjgIHkuq3lrZDjgIHpmaLlrZDlrrblhbfjgIHojLblh6DlpZfoo4XjgIHmoJHlkozngYzmnKjvvIzlvaLnirbmr5TkvovpopzoibLkvY3nva7nhafljp/niYjvvJvpu5jorqTplZzlpLTlm57ljp/niYjlvIDlnLrop4bop5LvvInvvJvmjJbmjpjmnLrmlbTlpZfliKDpmaTvvIjnjqnlhbflnKjljZXni6znmoTnjqnlhbfnqbrpl7TvvIzpnZnmgIHniYjot7PkuI3ov4fljrvvvIzorr7nva7ph4zlpoLlrp7or7TmmI7vvInvvJvml6XorrAv5oiQ6ZW/L+WBpeW6t+S7jeWtmCBsb2NhbFN0b3JhZ2XvvIzmlLbpn7PmnLov55S16KeG5LuN5piv5rWP6KeI5Zmo55u06L+e5YWs5byA5o6l5Y+j44CCIiwicmVwbyI6Imxvb3BndmMvZG9nLWNvdXJ0eWFyZCIsInZlcnNpb24iOiJ2MS40LjAifQ==', { cache:'no-store' })
         .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
         .then(function(v){
           $('verNow').textContent=(v.version||EMBED_VER.version)+'（来自 version.json）';
@@ -4128,9 +4129,14 @@
     </script>
     <script>
     'use strict';
-    /* ================= 石狮实时天气（浏览器直连，无服务器） ================= */
+    /* ================= 当地实时天气（自动定位，浏览器直连，无服务器） =================
+       定位顺序：浏览器 GPS 定位 → IP 估算城市 → 默认石狮。
+       天气按定位坐标从 Open-Meteo 取（全球可用）；落在石狮附近时再用中国天气网石狮站实况交叉核对。 */
     var WX=null, wxHidden=false, wxSpeaking=false;
-    /* Open-Meteo 的 WMO 代码 → 现象（和原版同一张表，只作备用源用） */
+    var WX_HOME={ lat:24.728, lon:118.708, city:'石狮' };
+    var wxLoc={ lat:WX_HOME.lat, lon:WX_HOME.lon, city:WX_HOME.city, how:'默认' };
+    var wxLocPromise=null;
+    /* Open-Meteo 的 WMO 代码 → 现象（和原版同一张表） */
     function wxMapCode(code){
       if(code===0) return { text:'晴', kind:'clear' };
       if(code===1) return { text:'晴间多云', kind:'cloudy' };
@@ -4188,15 +4194,16 @@
     $('wxPill').addEventListener('click', function(){ wxHidden=false; window.applyWxVisibility(); });
     function renderWxBadge(){
       $('wxTime').textContent=wxClock();
+      var cityEl=$('wxCity'); if(cityEl) cityEl.textContent=(WX&&WX.city)?WX.city:(wxLoc.city||'定位中');
       if(!WX){
         $('wxTemp').textContent='--°';
         $('wxCond').textContent='天气取不到';
-        $('wxSub').textContent='天气源都没连上，场景保持原样，不编天气。';
+        $('wxSub').textContent='当地天气没连上，场景保持原样，不编天气。点 📍 可重试定位。';
         return;
       }
       $('wxTemp').textContent=Math.round(WX.temp)+'°';
       $('wxCond').textContent=WX.cond;
-      $('wxSub').textContent='风 '+(WX.wind==null?'—':WX.wind+' km/h')+' · 湿度 '+(WX.hum==null?'—':WX.hum+'%')+' · '+(WX.isDay?'白天':'夜里')+'（数据：'+WX.src+'）';
+      $('wxSub').textContent='风 '+(WX.wind==null?'—':WX.wind+' km/h')+' · 湿度 '+(WX.hum==null?'—':WX.hum+'%')+' · '+(WX.isDay?'白天':'夜里')+'（'+WX.how+'定位 · 数据：'+WX.src+'）';
     }
     function applyWxToScene(){
       if(!WX) return;
@@ -4211,72 +4218,124 @@
       /* 雨/雷阵雨才躲雨，毛毛雨不用躲（和原版一致） */
       if(window.__setShelter) window.__setShelter(WX.kind==='rain'||WX.kind==='thunder');
     }
-    /* 主源：中国天气网石狮站实况（d1.weather.com.cn/sk_2d/101230510.html，返回 var dataSK={...}）。
-       注意：这个接口会按 Referer/Origin 拦浏览器跨域请求，静态页在 github.io 上直连永远拿 403，
-       所以主入口改成读同目录的 weather.json——由 GitHub Actions 每 10 分钟在服务端带正确
-       Referer 取好写死，同源一定能取到；直连只作天气文件还没生成或过期时的后备。 */
-    function wxFromSK(sk){
-      var temp=parseFloat(sk.temp);
-      if(!isFinite(temp)) throw new Error('主源数据不对');
-      var hum=parseInt(String(sk.SD||'').replace('%',''),10);
-      var wind=parseFloat(String(sk.wse||'').replace('km/h',''));
-      return {
-        temp:temp,
-        hum:isFinite(hum)?hum:null,
-        wind:isFinite(wind)?Math.round(wind):null,
-        cond:String(sk.weather||'').trim()||'—',
-        kind:wxKindFromText(sk.weather),
-        isDay:!String(sk.weathercode||'').startsWith('n'),
-        src:'中国天气网'
-      };
+    /* ---------- 定位：GPS → IP 估算 → 默认石狮 ---------- */
+    function wxNearHome(lat, lon){
+      return Math.abs(lat-WX_HOME.lat)<0.45 && Math.abs(lon-WX_HOME.lon)<0.45;
     }
-    function fetchWxCN(file){
-      if(file && file.dataSK) return Promise.resolve(wxFromSK(file.dataSK));
-      return fetchText('https://d1.weather.com.cn/sk_2d/101230510.html', 9000).then(function(t){
-        var jt=String(t).replace(/^\s*var\s+dataSK\s*=\s*/, '').replace(/;\s*$/, '');
-        return wxFromSK(JSON.parse(jt));
+    function wxGpsPosition(){
+      return new Promise(function(resolve, reject){
+        if(!('geolocation' in navigator)){ reject(new Error('no-geo')); return; }
+        var done=false;
+        var to=setTimeout(function(){ if(!done){ done=true; reject(new Error('geo-timeout')); } }, 9000);
+        try{
+          navigator.geolocation.getCurrentPosition(
+            function(p){ if(done) return; done=true; clearTimeout(to); resolve(p); },
+            function(e){ if(done) return; done=true; clearTimeout(to); reject(e); },
+            { timeout:8500, maximumAge:10*60*1000 }
+          );
+        }catch(e){ if(!done){ done=true; clearTimeout(to); reject(e); } }
       });
     }
-    function wxFromOM(d){
-      var c=d.current;
-      if(!c||typeof c.temperature_2m!=='number') throw new Error('备用源数据不对');
-      var m=wxMapCode(c.weather_code);
-      return {
-        temp:c.temperature_2m,
-        hum:typeof c.relative_humidity_2m==='number'?c.relative_humidity_2m:null,
-        wind:typeof c.wind_speed_10m==='number'?Math.round(c.wind_speed_10m):null,
-        cond:m.text, kind:m.kind, isDay:c.is_day!==0, src:'Open-Meteo'
-      };
+    /* 经纬度 → 城市名（BigDataCloud 免费反查，浏览器直连、免 key）；查不到就用坐标兜底显示 */
+    function wxReverseCity(lat, lon){
+      return fetchJSON('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&localityLanguage=zh', 6000)
+        .then(function(d){
+          var name=String((d&&(d.city||d.locality||d.principalSubdivision))||'').trim();
+          if(!name) throw new Error('no-city');
+          return name.replace(/(市|地区)$/,'')||name;
+        });
     }
-    /* 备用源：Open-Meteo（石狮经纬度），模式插值，天气变了会拖着老现象不放，只作兜底和交叉核对 */
-    function fetchWxOM(file){
-      if(file && file.openMeteo) return Promise.resolve(wxFromOM(file.openMeteo));
-      return fetchJSON('https://api.open-meteo.com/v1/forecast?latitude=24.728&longitude=118.708&current=temperature_2m,weather_code,is_day,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FShanghai', 9000).then(wxFromOM);
+    /* IP 估算：两个免费接口轮流试，拿到经纬度和城市名即可 */
+    function wxIpLocation(){
+      return fetchJSON('https://ipwho.is/', 6000).then(function(d){
+        if(!d || d.success===false || typeof d.latitude!=='number' || typeof d.longitude!=='number') throw new Error('ipwho-bad');
+        return { lat:d.latitude, lon:d.longitude, city:String(d.city||d.region||'').trim() };
+      }).catch(function(){
+        return fetchJSON('https://ipapi.co/json/', 6000).then(function(d){
+          if(!d || typeof d.latitude!=='number' || typeof d.longitude!=='number') throw new Error('ipapi-bad');
+          return { lat:d.latitude, lon:d.longitude, city:String(d.city||d.region||'').trim() };
+        });
+      });
+    }
+    function wxResolveLocation(force){
+      if(wxLocPromise && !force) return wxLocPromise;
+      wxLocPromise=(async function(){
+        /* 1) 浏览器 GPS 定位（需要用户允许；拒绝/超时/不支持就往下走） */
+        try{
+          var p=await wxGpsPosition();
+          var lat=p.coords.latitude, lon=p.coords.longitude;
+          if(typeof lat==='number' && typeof lon==='number' && isFinite(lat) && isFinite(lon)){
+            var city='';
+            try{ city=await wxReverseCity(lat, lon); }catch(e){}
+            if(!city && wxNearHome(lat, lon)) city=WX_HOME.city;
+            wxLoc={ lat:lat, lon:lon, city:city||'当前位置', how:'GPS' };
+            return wxLoc;
+          }
+        }catch(e){ /* 拒绝定位很常见，继续用 IP 估算 */ }
+        /* 2) IP 估算城市（精度到城市级，够看当地天气） */
+        try{
+          var ip=await wxIpLocation();
+          wxLoc={ lat:ip.lat, lon:ip.lon, city:ip.city||'当前位置', how:'IP' };
+          return wxLoc;
+        }catch(e){}
+        /* 3) 都失败：默认石狮，至少天气是真的 */
+        wxLoc={ lat:WX_HOME.lat, lon:WX_HOME.lon, city:WX_HOME.city, how:'默认' };
+        return wxLoc;
+      })();
+      return wxLocPromise;
+    }
+    /* 中国天气网石狮站实况（d1.weather.com.cn/sk_2d/101230510.html，返回 var dataSK={...}）。
+       只有定位落在石狮附近时才用它做交叉核对；其它城市没有对应站号，用不了。 */
+    function fetchWxCN(){
+      return fetchText('https://d1.weather.com.cn/sk_2d/101230510.html', 9000).then(function(t){
+        var jt=String(t).replace(/^\s*var\s+dataSK\s*=\s*/, '').replace(/;\s*$/, '');
+        var sk=JSON.parse(jt);
+        var temp=parseFloat(sk.temp);
+        if(!isFinite(temp)) throw new Error('主源数据不对');
+        var hum=parseInt(String(sk.SD||'').replace('%',''),10);
+        var wind=parseFloat(String(sk.wse||'').replace('km/h',''));
+        return {
+          temp:temp,
+          hum:isFinite(hum)?hum:null,
+          wind:isFinite(wind)?Math.round(wind):null,
+          cond:String(sk.weather||'').trim()||'—',
+          kind:wxKindFromText(sk.weather),
+          isDay:!String(sk.weathercode||'').startsWith('n'),
+          src:'中国天气网'
+        };
+      });
+    }
+    /* Open-Meteo 按任意经纬度取当地天气（全球可用，时区跟随当地） */
+    function fetchWxOM(lat, lon){
+      return fetchJSON('https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&current=temperature_2m,weather_code,is_day,relative_humidity_2m,wind_speed_10m&timezone=auto', 9000).then(function(d){
+        var c=d.current;
+        if(!c||typeof c.temperature_2m!=='number') throw new Error('天气源数据不对');
+        var m=wxMapCode(c.weather_code);
+        return {
+          temp:c.temperature_2m,
+          hum:typeof c.relative_humidity_2m==='number'?c.relative_humidity_2m:null,
+          wind:typeof c.wind_speed_10m==='number'?Math.round(c.wind_speed_10m):null,
+          cond:m.text, kind:m.kind, isDay:c.is_day!==0, src:'Open-Meteo'
+        };
+      });
     }
     var wxLastGood=null;
     async function loadWeather(){
-      /* 先读同目录 weather.json（Actions 每 10 分钟更新，带 fetchedAt）；
-         新鲜（90 分钟内）才当主源用；过期了也不扔，留着当最后兜底。 */
-      var file=null, fileFresh=null;
-      try{
-        file=JSON.parse(await fetchText('weather.json?'+Date.now(), 9000));
-        if(file && file.fetchedAt && (Date.now()-Date.parse(file.fetchedAt) < 90*60*1000)) fileFresh=file;
-      }catch(e){ file=null; }
-      var res=await Promise.all([
-        fetchWxCN(fileFresh).catch(function(){ return null; }),
-        fetchWxOM(fileFresh).catch(function(){ return null; })
-      ]);
-      var cn=res[0], om=res[1], picked=null;
-      /* 交叉核对：两源都拿到时用主源（实况）；只有主源现象认不出来时才借备用源的现象；
-         对「下没下雨」说法不一致时以实况为准，不让院里下不存在的雨。主源拿不到才用备用源兜底。 */
+      var loc=await wxResolveLocation(false);
+      var nearHome=wxNearHome(loc.lat, loc.lon);
+      var jobs=[ fetchWxOM(loc.lat, loc.lon).catch(function(){ return null; }) ];
+      if(nearHome) jobs.push(fetchWxCN().catch(function(){ return null; }));
+      var res=await Promise.all(jobs);
+      var om=res[0], cn=nearHome?res[1]:null, picked=null;
+      /* 石狮附近：两源都拿到时以中国天气网实况为准（下没下雨不一致听实况的）；
+         只有实况现象认不出来时才借 Open-Meteo 的现象。其它城市直接用 Open-Meteo。 */
       if(cn && om) picked=(cn.kind==='unknown' && om.kind!=='unknown')?om:cn;
       else picked=cn||om;
-      /* 两个活源都拿不到时，用过期的 weather.json 顶一下，总比「取不到」强 */
-      if(!picked && file){
-        try{ if(file.dataSK) picked=wxFromSK(file.dataSK); }catch(e){}
-        if(!picked && file.openMeteo){ try{ picked=wxFromOM(file.openMeteo); }catch(e){} }
+      if(picked){
+        picked.city=nearHome?WX_HOME.city:loc.city;
+        picked.how=loc.how;
+        WX=picked; wxLastGood=picked;
       }
-      if(picked){ WX=picked; wxLastGood=picked; }
       else if(wxLastGood){ WX=wxLastGood; }
       else { WX=null; }
       renderWxBadge();
@@ -4291,13 +4350,22 @@
       }
       if(!('speechSynthesis' in window)){ $('wxSub').textContent='这台设备不支持语音播报。'; return; }
       if(!WX){ $('wxSub').textContent='天气还没取到，暂时没法播报。'; return; }
-      var u=new SpeechSynthesisUtterance('石狮现在'+WX.cond+'，温度'+Math.round(WX.temp)+'度'+(WX.wind==null?'':'，风速'+WX.wind+'公里每小时')+(WX.hum==null?'':'，湿度百分之'+WX.hum)+'。');
+      var u=new SpeechSynthesisUtterance((WX.city||'当地')+'现在'+WX.cond+'，温度'+Math.round(WX.temp)+'度'+(WX.wind==null?'':'，风速'+WX.wind+'公里每小时')+(WX.hum==null?'':'，湿度百分之'+WX.hum)+'。');
       u.lang='zh-CN';
       u.onend=function(){ wxSpeaking=false; btn.textContent='🔊'; };
       u.onerror=function(){ wxSpeaking=false; btn.textContent='🔊'; };
       wxSpeaking=true; btn.textContent='⏹';
       try{ speechSynthesis.cancel(); speechSynthesis.speak(u); }
       catch(e){ wxSpeaking=false; btn.textContent='🔊'; }
+    });
+    /* 📍 重新定位：清掉缓存的定位结果，重新走 GPS → IP → 默认，并立刻重取当地天气 */
+    $('wxLocate').addEventListener('click', function(){
+      wxLocPromise=null;
+      wxLastGood=null;
+      var cityEl=$('wxCity'); if(cityEl) cityEl.textContent='定位中';
+      $('wxCond').textContent='重新定位中';
+      $('wxSub').textContent='正在重新定位你所在的位置…';
+      wxResolveLocation(true).then(function(){ loadWeather(); });
     });
     window.applyWxVisibility();
     renderWxBadge();
