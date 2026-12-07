@@ -1,0 +1,25 @@
+# 每 10 分钟取一次石狮实时天气，写进 weather.json 供静态页同源读取。
+# 原因：中国天气网 d1.weather.com.cn 会按 Referer/Origin 拦浏览器跨域请求，
+# 静态页在 github.io 上 fetch 永远拿到 403；由 Actions 在服务端带正确 Referer 取，
+# 页面读同目录的 weather.json 就没有跨域问题。Open-Meteo 同时写进去作交叉核对。
+name: update-weather
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Shishi live weather
+        run: python3 .github/scripts/update-weather.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add weather.json
+          git diff --cached --quiet || git commit -m "weather: update Shishi live weather [skip ci]"
+          git push
