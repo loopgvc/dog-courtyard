@@ -754,7 +754,7 @@
           </div>
           <p class="note" id="dataMsg"></p>
           <h3 class="sub">收音机 / 电视 / 天气的现状</h3>
-          <p class="note">收音机和电视是<b>浏览器直连</b>：收音机直接连网易云、QQ、酷狗、酷我、iTunes 五个公开接口搜歌试播（只放在线原版，没有合成曲顶替），电视直连 39 个点播源和每日扫描的直播列表，都不用服务器。每个源通不通、为什么失败，会在面板的源状态里如实显示；被接口跨域或风控挡住的源不会假装搜到东西。天气<b>自动定位当地</b>：打开页面先问浏览器要位置（GPS），拿到后按你所在的经纬度取当地实时天气，角标上会显示城市名；拒绝定位或浏览器拿不到位置时，改按 IP 大概估算所在城市；两种都失败才回退到默认的石狮，谁打开看的都是自己当地的天气。天气数据由浏览器直连 Open-Meteo 按定位坐标取（全球可用）；定位落在石狮附近时，额外用中国天气网石狮站（101230510）的实况观测交叉核对，下没下雨说法不一致时以实况为准，不让院里下不存在的雨。点角标上的 📍 可以重新定位。每 5 分钟自动刷新一次（位置不变，只重取天气），取不到就如实显示取不到，不编天气。定位只在你这台设备的浏览器里用，不上传、不保存。挖掘机和其它玩具不在小院里，它们在 Muse 里单独的「玩具空间」里玩，这个静态版跳不过去，所以这边没有放假入口。</p>
+          <p class="note">收音机和电视是<b>浏览器直连</b>：收音机直接连网易云、QQ、酷狗、酷我、iTunes 五个公开接口搜歌试播（只放在线原版，没有合成曲顶替），电视直连 39 个点播源和每日扫描的直播列表，都不用服务器。每个源通不通、为什么失败，会在面板的源状态里如实显示；被接口跨域或风控挡住的源不会假装搜到东西。天气<b>自动定位当地</b>：打开页面先用上次定位到的位置（24 小时内有效），没有才问浏览器要位置（GPS），拿到后按你所在的经纬度取当地实时天气，角标上会显示城市名；拒绝定位或浏览器拿不到位置时，改按 IP 大概估算所在城市；两种都失败才回退到默认的石狮，谁打开看的都是自己当地的天气。天气数据由浏览器直连 Open-Meteo 按定位坐标取（全球可用）；定位落在石狮附近时，额外用中国天气网石狮站（101230510）的实况观测交叉核对，下没下雨说法不一致时以实况为准，不让院里下不存在的雨。点角标上的 📍 可以重新定位。每 5 分钟自动刷新一次（位置不变，只重取天气），取不到就如实显示取不到，不编天气。位置只存在你这台设备的浏览器里（24 小时），不上传；点 📍 可重新定位。挖掘机和其它玩具不在小院里，它们在 Muse 里单独的「玩具空间」里玩，这个静态版跳不过去，所以这边没有放假入口。</p>
         </div>
       </section>
 
@@ -5372,12 +5372,31 @@
     <script>
     'use strict';
     /* ================= 当地实时天气（自动定位，浏览器直连，无服务器） =================
-       定位顺序：浏览器 GPS 定位 → IP 估算城市 → 默认石狮。
+       定位顺序：24 小时内的位置缓存 → 浏览器 GPS 定位 → IP 估算城市 → 默认石狮。
        天气按定位坐标从 Open-Meteo 取（全球可用）；落在石狮附近时再用中国天气网石狮站实况交叉核对。 */
     var WX=null, wxHidden=false, wxSpeaking=false;
     var WX_HOME={ lat:24.728, lon:118.708, city:'石狮' };
     var wxLoc={ lat:WX_HOME.lat, lon:WX_HOME.lon, city:WX_HOME.city, how:'默认' };
     var wxLocPromise=null;
+    /* 位置缓存：定位结果存到本机浏览器 localStorage 24 小时。重进页面直接用缓存的城市/坐标取天气，
+       不调浏览器定位、不弹权限请求；只有点角标 📍（force=true）才强制重新定位。 */
+    var WX_LOC_CACHE_KEY='wxLocCache';
+    var WX_LOC_CACHE_MS=24*60*60*1000;
+    function wxLocCacheRead(){
+      try{
+        var raw=localStorage.getItem(WX_LOC_CACHE_KEY);
+        if(!raw) return null;
+        var c=JSON.parse(raw);
+        if(!c || typeof c.lat!=='number' || typeof c.lon!=='number' || !isFinite(c.lat) || !isFinite(c.lon)) return null;
+        if(!c.ts || (Date.now()-c.ts)>WX_LOC_CACHE_MS) return null;
+        return c;
+      }catch(e){ return null; }
+    }
+    function wxLocCacheWrite(loc){
+      try{
+        localStorage.setItem(WX_LOC_CACHE_KEY, JSON.stringify({ lat:loc.lat, lon:loc.lon, city:loc.city||'', how:loc.how||'', ts:Date.now() }));
+      }catch(e){}
+    }
     /* Open-Meteo 的 WMO 代码 → 现象（和原版同一张表） */
     function wxMapCode(code){
       if(code===0) return { text:'晴', kind:'clear' };
@@ -5502,6 +5521,14 @@
     function wxResolveLocation(force){
       if(wxLocPromise && !force) return wxLocPromise;
       wxLocPromise=(async function(){
+        /* 0) 24 小时内的位置缓存：重进页面直接用，不弹定位请求（📍 主动点才强制重定位） */
+        if(!force){
+          var cached=wxLocCacheRead();
+          if(cached){
+            wxLoc={ lat:cached.lat, lon:cached.lon, city:cached.city||'当前位置', how:'缓存' };
+            return wxLoc;
+          }
+        }
         /* 1) 浏览器 GPS 定位（需要用户允许；拒绝/超时/不支持就往下走） */
         try{
           var p=await wxGpsPosition();
@@ -5523,7 +5550,7 @@
         /* 3) 都失败：默认石狮，至少天气是真的 */
         wxLoc={ lat:WX_HOME.lat, lon:WX_HOME.lon, city:WX_HOME.city, how:'默认' };
         return wxLoc;
-      })();
+      })().then(function(loc){ wxLocCacheWrite(loc); return loc; });
       return wxLocPromise;
     }
     /* 中国天气网石狮站实况（d1.weather.com.cn/sk_2d/101230510.html，返回 var dataSK={...}）。
