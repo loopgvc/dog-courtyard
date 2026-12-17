@@ -1,6 +1,6 @@
 /*
 [task_local]
-event-interaction https://raw.githubusercontent.com/loopgvc/dog-courtyard/main/qx-node-speed.js?v=3, tag=节点带宽测速, img-url=speedometer.system, enabled=true
+event-interaction https://raw.githubusercontent.com/loopgvc/dog-courtyard/main/qx-node-speed.js?v=4, tag=节点带宽测速, img-url=speedometer.system, enabled=true
 长按节点执行，测该节点下载带宽（约5MB流量）
 */
 const node = (typeof $environment !== "undefined" && $environment.params) || "";
@@ -27,7 +27,7 @@ function finish() {
 
 for (let i = 0; i < total; i++) {
   const req = {
-    url: "https://speed.cloudflare.com/__down?bytes=1000000&t=" + Date.now() + i,
+    url: "https://cachefly.cachefly.net/1mb.test?t=" + Date.now() + i,
     opts: node ? {policy: node} : {}
   };
   $task.fetch(req).then(resp => {
