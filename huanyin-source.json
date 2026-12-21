@@ -1,0 +1,32 @@
+{
+  "name": "幻音",
+  "identifier": "com.ksi.huanyin.source",
+  "subtitle": "幻音更新源",
+  "description": "幻音最新版",
+  "iconURL": "https://raw.githubusercontent.com/loopgvc/dog-courtyard/main/huanyin-source.json",
+  "website": "https://github.com/loopgvc/huanyinfang-ios",
+  "tintColor": "FF2D78",
+  "apps": [
+    {
+      "name": "幻音",
+      "bundleIdentifier": "com.ksi.huanyin",
+      "developerName": "Ksi",
+      "subtitle": "锦鲤鱼池 棱镜歌词",
+      "localizedDescription": "幻音",
+      "iconURL": "https://raw.githubusercontent.com/loopgvc/dog-courtyard/main/huanyin-source.json",
+      "tintColor": "FF2D78",
+      "category": "music",
+      "versions": [
+        {
+          "version": "1.2",
+          "buildVersion": "202612212359",
+          "date": "2026-12-21T15:59:00Z",
+          "downloadURL": "https://github.com/loopgvc/huanyinfang-ios/releases/download/latest/default.ipa",
+          "size": 2299744,
+          "minOSVersion": "17.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
