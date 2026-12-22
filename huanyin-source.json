@@ -19,10 +19,10 @@
       "versions": [
         {
           "version": "1.2",
-          "buildVersion": "202612220422",
-          "date": "2026-12-22T02:37:17Z",
+          "buildVersion": "202612222333",
+          "date": "2026-12-22T15:39:33Z",
           "downloadURL": "https://github.com/loopgvc/huanyinfang-ios/releases/download/latest/default.ipa",
-          "size": 2331473,
+          "size": 2330599,
           "minOSVersion": "17.0"
         }
       ]
