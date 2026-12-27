@@ -1,20 +1,20 @@
 {
-  "fetchedAt": "2026-12-28T04:01:34+08:00",
+  "fetchedAt": "2026-12-28T07:45:46+08:00",
   "dataSK": {
     "nameen": "shishi",
     "cityname": "石狮",
     "city": "101230510",
-    "temp": "6.3",
-    "tempf": "43.3",
-    "WD": "北风",
-    "wde": "N",
+    "temp": "5.6",
+    "tempf": "42.1",
+    "WD": "西北风",
+    "wde": "NW",
     "WS": "2级",
     "wse": "11km/h",
-    "SD": "56%",
-    "sd": "56%",
-    "qy": "1013",
-    "njd": "18km",
-    "time": "03:50",
+    "SD": "68%",
+    "sd": "68%",
+    "qy": "1014",
+    "njd": "14km",
+    "time": "07:30",
     "rain": "0",
     "rain24h": "0",
     "aqi": "31",
@@ -28,7 +28,7 @@
   "openMeteo": {
     "latitude": 24.780315,
     "longitude": 118.68025,
-    "generationtime_ms": 0.15878677368164062,
+    "generationtime_ms": 0.152587890625,
     "utc_offset_seconds": 28800,
     "timezone": "Asia/Shanghai",
     "timezone_abbreviation": "GMT+8",
@@ -43,13 +43,13 @@
       "wind_speed_10m": "km/h"
     },
     "current": {
-      "time": "2026-12-28T04:00",
+      "time": "2026-12-28T07:45",
       "interval": 900,
-      "temperature_2m": 6.9,
-      "weather_code": 0,
-      "is_day": 0,
-      "relative_humidity_2m": 70,
-      "wind_speed_10m": 14.7
+      "temperature_2m": 7.5,
+      "weather_code": 1,
+      "is_day": 1,
+      "relative_humidity_2m": 69,
+      "wind_speed_10m": 13.7
     }
   }
 }
